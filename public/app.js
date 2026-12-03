@@ -5,6 +5,7 @@ const CLI_LABELS = {
   opencode: "OpenCode",
   claude: "Claude Code",
   hermes: "Hermes",
+  dsh: "DeepSeek Harness",
 };
 
 const rowsBody = document.querySelector("[data-rows]");
@@ -17,6 +18,37 @@ const totalTokens = document.querySelector("[data-total-tokens]");
 const lastUpdated = document.querySelector("[data-last-updated]");
 
 const numberFormat = new Intl.NumberFormat("en-US");
+
+const downloadLinks = Array.from(document.querySelectorAll("[data-download]"));
+const primaryDownload = document.querySelector("[data-download-primary]");
+const downloadLabels = {
+  mac: "Download for macOS",
+  "mac-intel": "Download for macOS Intel",
+  windows: "Download for Windows",
+  linux: "Download for Linux",
+};
+const downloadTargets = new Map(
+  downloadLinks.map((link) => [link.dataset.download, { href: link.href, element: link }])
+);
+
+function detectDownloadTarget() {
+  const platform = String(navigator.userAgentData?.platform || navigator.platform || "").toLowerCase();
+  if (platform.includes("win")) return "windows";
+  if (platform.includes("mac")) return "mac";
+  if (platform.includes("linux")) return "linux";
+  return "mac";
+}
+
+function highlightDownloadTarget(key) {
+  const target = downloadTargets.get(key);
+  if (!target || !primaryDownload) return;
+  primaryDownload.href = target.href;
+  primaryDownload.textContent = downloadLabels[key] || "Download";
+  downloadLinks.forEach((link) => link.classList.remove("is-recommended"));
+  primaryDownload.classList.add("is-recommended");
+}
+
+highlightDownloadTarget(detectDownloadTarget());
 
 function formatTokens(value) {
   const tokens = Number(value) || 0;
@@ -142,6 +174,14 @@ async function load() {
 refreshButton.addEventListener("click", load);
 load();
 setInterval(load, 30000);
+
+const helperMessage = document.querySelector("[data-helper-message]");
+for (const button of document.querySelectorAll("[data-protocol-button]")) {
+  button.addEventListener("click", () => {
+    window.location.href = button.dataset.protocol;
+    if (helperMessage) helperMessage.hidden = false;
+  });
+}
 
 // Copy-to-clipboard for the install command. navigator.clipboard needs a secure
 // context, which plain http on a LAN address is not, so fall back to a hidden

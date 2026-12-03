@@ -36,6 +36,27 @@
       </div>
     </section>
 
+    <section class="download-card">
+      <div class="download-copy">
+        <p class="eyebrow">Desktop app</p>
+        <h2>See your Token Wrapped anywhere.</h2>
+        <p class="muted">
+          One click downloads the right build for your machine. Open the downloaded app to
+          generate your all-time wrap locally — no Python or terminal needed.
+        </p>
+      </div>
+      <div class="download-actions">
+        <a class="download-primary" data-download-primary data-download="mac" href="https://github.com/vivek378521/codex-stats/releases/latest/download/CodexStats-macOS-arm64.dmg">Download for macOS</a>
+        <a class="download-secondary" data-download="mac-intel" href="https://github.com/vivek378521/codex-stats/releases/latest/download/CodexStats-macOS-x86_64.dmg">macOS Intel</a>
+        <a class="download-secondary" data-download="windows" href="https://github.com/vivek378521/codex-stats/releases/latest/download/CodexStats-Windows-x64.zip">Download for Windows</a>
+        <a class="download-secondary" data-download="linux" href="https://github.com/vivek378521/codex-stats/releases/latest/download/CodexStats-Linux-x64.tar.gz">Download for Linux</a>
+      </div>
+      <p class="download-note">
+        Browsers cannot silently install desktop apps. Your OS will ask you to open or move the
+        downloaded file. Unsigned builds may need an extra confirmation on first launch.
+      </p>
+    </section>
+
     <section class="panel">
       <div class="panel-head">
         <h2>All-time token totals</h2>
@@ -65,15 +86,22 @@
     </section>
 
     <section class="cta">
-      <h2 class="cta-title">Join the board</h2>
+      <h2 class="cta-title">Calculate your tokens</h2>
       <p class="cta-lede">
         Totals are computed on your machine and signed before upload. Only the aggregate
         is ever sent &mdash; session paths, prompts, and model keys stay local.
       </p>
-      <div class="cta-actions">
-        <code class="cta-cmd" data-install>pipx install codex-stats</code>
-        <button class="cta-copy" type="button" data-copy>Copy</button>
+      <div class="cta-buttons">
+        <button class="cta-primary" type="button" data-protocol-button data-protocol="codexstats://calculate">Calculate my tokens</button>
+        <button class="cta-secondary" type="button" data-protocol-button data-protocol="codexstats://dashboard">Open full dashboard</button>
       </div>
+      <p class="cta-note" data-helper-note>
+        First time? Run <code class="cta-cmd" data-install>pipx install codex-stats &amp;&amp; codex-stats --install-helper</code>
+        <button class="cta-copy" type="button" data-copy>Copy</button>
+      </p>
+      <p class="cta-note" data-helper-message hidden>
+        If nothing opened, install the helper with the command above and try again.
+      </p>
       <p class="cta-links">
         <a href="https://github.com/vivek378521/codex-stats" rel="noopener">codex-stats on GitHub</a>
         <span aria-hidden="true">&middot;</span>
@@ -83,7 +111,6 @@
         <span aria-hidden="true">&middot;</span>
         <a href="/api/log" rel="noopener">audit log</a>
       </p>
-      <p class="cta-note">Needs Python 3.11 or newer. Then run <code>codex-stats</code>.</p>
     </section>
 
     <p class="footer">
