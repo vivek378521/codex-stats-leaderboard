@@ -175,14 +175,6 @@ refreshButton.addEventListener("click", load);
 load();
 setInterval(load, 30000);
 
-const helperMessage = document.querySelector("[data-helper-message]");
-for (const button of document.querySelectorAll("[data-protocol-button]")) {
-  button.addEventListener("click", () => {
-    window.location.href = button.dataset.protocol;
-    if (helperMessage) helperMessage.hidden = false;
-  });
-}
-
 // Copy-to-clipboard for the install command. navigator.clipboard needs a secure
 // context, which plain http on a LAN address is not, so fall back to a hidden
 // textarea and execCommand rather than leaving the button silently dead.
