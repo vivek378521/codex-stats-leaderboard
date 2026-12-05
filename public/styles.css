@@ -384,7 +384,7 @@ tbody tr:hover { background: rgba(15, 118, 110, 0.05); }
 
 /* Kept deliberately small and centred: a call to action, not a second hero. */
 .cta {
-  max-width: 620px;
+  max-width: 700px;
   margin: 0 auto;
   padding: 28px 32px 24px;
   border: 1px solid var(--line);
@@ -442,6 +442,64 @@ tbody tr:hover { background: rgba(15, 118, 110, 0.05); }
 
 .cta-copy:hover { background: var(--panel-strong); }
 
+.cta-commands {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 16px;
+  text-align: left;
+}
+
+.cta-command {
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--bg);
+}
+
+.cta-command-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.cta-command-title span {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.cta-command .cta-install {
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+}
+
+.cta-command .cta-cmd {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 10px 12px;
+  overflow-wrap: anywhere;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.cta-command .cta-copy { flex: 0 0 auto; }
+
+.cta-alt {
+  margin: 0 0 16px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.cta-alt code { color: var(--ink); }
+
 .cta-links {
   display: flex;
   align-items: center;
@@ -458,6 +516,8 @@ tbody tr:hover { background: rgba(15, 118, 110, 0.05); }
   .cta { padding: 24px 18px 20px; }
   .cta-lede { font-size: 15px; }
   .cta-cmd { font-size: 16px; }
+  .cta-command .cta-install { flex-wrap: wrap; }
+  .cta-command .cta-cmd { width: 100%; font-size: 12px; }
 }
 
 .download-card {

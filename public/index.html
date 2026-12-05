@@ -17,8 +17,8 @@
       <h1>Every tool, one board.</h1>
       <p class="lede">
         All-time token totals, read straight from your local coding-agent history by
-        <code>codex-stats</code>. Run <code>codex-stats</code>, then hit
-        <em>Submit to Leaderboard</em> in the dashboard to add yourself.
+        <code>codex-stats</code>. Run the one-liner below to open your Token Wrapped or the
+        full dashboard, then publish from the local confirm dialog.
       </p>
       <div class="hero-meta">
         <div class="stat">
@@ -86,14 +86,30 @@
     </section>
 
     <section class="cta">
-      <h2 class="cta-title">Calculate your tokens</h2>
+      <h2 class="cta-title">See your Token Wrapped</h2>
       <p class="cta-lede">
-        Totals are computed on your machine and signed before upload. Only the aggregate
-        is ever sent &mdash; session paths, prompts, and model keys stay local.
+        One command installs <code>codex-stats</code> if needed, calculates your totals on
+        your machine, and opens the browser flow. Only the aggregate is ever sent &mdash;
+        session paths, prompts, and model keys stay local.
       </p>
-      <p class="cta-install">
-        <code class="cta-cmd" data-install>pipx install codex-stats</code>
-        <button class="cta-copy" type="button" data-copy>Copy</button>
+      <div class="cta-commands">
+        <div class="cta-command">
+          <p class="cta-command-title">Wrapped + submit <span>calculate locally, then publish</span></p>
+          <div class="cta-install">
+            <code class="cta-cmd" data-install="wrapped">curl -fsSL https://codex-stats-leaderboard.vercel.app/wrapped.sh | bash</code>
+            <button class="cta-copy" type="button" data-copy="wrapped">Copy</button>
+          </div>
+        </div>
+        <div class="cta-command">
+          <p class="cta-command-title">Full dashboard <span>Submit to Leaderboard button enabled</span></p>
+          <div class="cta-install">
+            <code class="cta-cmd" data-install="dashboard">curl -fsSL https://codex-stats-leaderboard.vercel.app/run.sh | bash</code>
+            <button class="cta-copy" type="button" data-copy="dashboard">Copy</button>
+          </div>
+        </div>
+      </div>
+      <p class="cta-alt">
+        Prefer pip? <code>pipx install codex-stats</code>
       </p>
       <p class="cta-links">
         <a href="https://github.com/vivek378521/codex-stats" rel="noopener">codex-stats on GitHub</a>

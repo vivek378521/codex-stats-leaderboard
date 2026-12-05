@@ -13,6 +13,28 @@ codex-stats (local Python)            this app                     Turso
   GET /api/leaderboard  ◀──  renders the board
 ```
 
+## One-line runners
+
+The site serves two shell scripts, so "see my Wrapped and submit" is a single command.
+Both install `codex-stats` (with pipx, uv, or an isolated venv) if it is missing, then
+find the binary and run it in the browser.
+
+```bash
+# Token Wrapped: calculate the all-time total and open the publish dialog
+curl -fsSL https://codex-stats-leaderboard.vercel.app/wrapped.sh | bash
+
+# Full dashboard: open it with Submit to Leaderboard enabled
+curl -fsSL https://codex-stats-leaderboard.vercel.app/run.sh | bash
+```
+
+`wrapped.sh` runs `codex-stats --calculate-total`. `run.sh` runs `codex-stats` with
+`CODEX_STATS_ENABLE_LEADERBOARD=1`. Neither publishes anything until you enter a name and
+click **Publish to leaderboard** in the local dialog. Builds without the total-only flow
+(current PyPI releases) fall back to the full dashboard, where the **Token Wrapped** button
+opens the same wrap. Set `CODEX_STATS_FORCE_INSTALL=1` to reinstall/upgrade instead of
+reusing a copy already on `PATH`. Both scripts live in [`public/`](public/) and are served
+as plain static files.
+
 ## Why it is built this way
 
 **The dashboard is never trusted with a number.** The HTML that `codex-stats` writes to a
@@ -29,7 +51,13 @@ steal, and a forged request cannot produce a valid signature.
 cost, CLI breakdown, timestamp, and nonce. Changing any one of them invalidates it. The
 comparison is constant-time.
 
-**Cost is zero.** Turso's free plan allows 100 databases and 5GB of storage, which is
+**The website buttons use the same boundary.** **Calculate my tokens** opens
+`codexstats://calculate`, which runs a total-only path in the installed Python helper and
+opens a local confirm dialog. **Open full dashboard** opens `codexstats://dashboard`. The
+browser still only sends a username; the local helper recomputes and signs the aggregate.
+
+**Cost is zero.**
+ Turso's free plan allows 100 databases and 5GB of storage, which is
 several orders of magnitude more than a leaderboard needs. Note that on the free plan,
 exceeding a limit blocks the database rather than billing you, so there is no surprise
 invoice, but also no overage.
