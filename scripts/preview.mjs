@@ -34,6 +34,7 @@ const CONTENT_TYPES = {
   ".json": "application/json; charset=utf-8",
   ".svg": "image/svg+xml",
   ".ico": "image/x-icon",
+  ".sh": "text/x-shellscript; charset=utf-8",
 };
 
 if (FRESH) {
