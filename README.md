@@ -13,27 +13,21 @@ codex-stats (local Python)            this app                     Turso
   GET /api/leaderboard  ◀──  renders the board
 ```
 
-## One-line runners
+## One-line runner
 
-The site serves two shell scripts, so "see my Wrapped and submit" is a single command.
-Both install `codex-stats` (with pipx, uv, or an isolated venv) if it is missing, then
-find the binary and run it in the browser.
+"See my Wrapped and submit" is a single command. It installs `codex-stats` (with pipx, uv,
+or an isolated venv) if it is missing, opens the full dashboard, and pops Token Wrapped
+automatically.
 
 ```bash
-# Token Wrapped: calculate the all-time total and open the publish dialog
-curl -fsSL https://codex-stats-leaderboard.vercel.app/wrapped.sh | bash
-
-# Full dashboard: open it with Submit to Leaderboard enabled
 curl -fsSL https://codex-stats-leaderboard.vercel.app/run.sh | bash
 ```
 
-`wrapped.sh` runs `codex-stats --calculate-total`. `run.sh` runs `codex-stats` with
-`CODEX_STATS_ENABLE_LEADERBOARD=1`. Neither publishes anything until you enter a name and
-click **Publish to leaderboard** in the local dialog. Builds without the total-only flow
-(current PyPI releases) fall back to the full dashboard, where the **Token Wrapped** button
-opens the same wrap. Set `CODEX_STATS_FORCE_INSTALL=1` to reinstall/upgrade instead of
-reusing a copy already on `PATH`. Both scripts live in [`public/`](public/) and are served
-as plain static files.
+`run.sh` runs `codex-stats` with `CODEX_STATS_ENABLE_LEADERBOARD=1`. Nothing is published
+until you enter a name and click **Publish to leaderboard** in the local dialog. Set
+`CODEX_STATS_FORCE_INSTALL=1` to reinstall/upgrade instead of reusing a copy already on
+`PATH`. The script lives in [`public/`](public/) and is served as a plain static file.
+`wrapped.sh` remains as a legacy alias; it now runs the same dashboard flow.
 
 ## Why it is built this way
 
