@@ -19,36 +19,7 @@ const lastUpdated = document.querySelector("[data-last-updated]");
 
 const numberFormat = new Intl.NumberFormat("en-US");
 
-const downloadLinks = Array.from(document.querySelectorAll("[data-download]"));
-const primaryDownload = document.querySelector("[data-download-primary]");
-const downloadLabels = {
-  mac: "Download for macOS",
-  "mac-intel": "Download for macOS Intel",
-  windows: "Download for Windows",
-  linux: "Download for Linux",
-};
-const downloadTargets = new Map(
-  downloadLinks.map((link) => [link.dataset.download, { href: link.href, element: link }])
-);
-
-function detectDownloadTarget() {
-  const platform = String(navigator.userAgentData?.platform || navigator.platform || "").toLowerCase();
-  if (platform.includes("win")) return "windows";
-  if (platform.includes("mac")) return "mac";
-  if (platform.includes("linux")) return "linux";
-  return "mac";
-}
-
-function highlightDownloadTarget(key) {
-  const target = downloadTargets.get(key);
-  if (!target || !primaryDownload) return;
-  primaryDownload.href = target.href;
-  primaryDownload.textContent = downloadLabels[key] || "Download";
-  downloadLinks.forEach((link) => link.classList.remove("is-recommended"));
-  primaryDownload.classList.add("is-recommended");
-}
-
-highlightDownloadTarget(detectDownloadTarget());
+/* download/copy handled by site.js */
 
 function formatTokens(value) {
   const tokens = Number(value) || 0;
@@ -171,9 +142,11 @@ async function load() {
   }
 }
 
-refreshButton.addEventListener("click", load);
-load();
-setInterval(load, 30000);
+if (refreshButton && rowsBody) {
+  refreshButton.addEventListener("click", load);
+  load();
+  setInterval(load, 30000);
+}
 
 // Copy-to-clipboard for the runner commands. navigator.clipboard needs a secure
 // context, which plain http on a LAN address is not, so fall back to a hidden
@@ -197,11 +170,10 @@ async function copyText(text) {
   }
 }
 
+// Legacy copy buttons (home used to have data-copy; keep for safety).
 for (const copyButton of document.querySelectorAll("[data-copy]")) {
   const command = document.querySelector(`[data-install="${copyButton.dataset.copy}"]`);
-  if (!command) {
-    continue;
-  }
+  if (!command) continue;
   copyButton.addEventListener("click", async () => {
     const text = command.textContent.trim();
     const original = copyButton.textContent;
@@ -211,8 +183,6 @@ for (const copyButton of document.querySelectorAll("[data-copy]")) {
     } catch {
       copyButton.textContent = "Press ⌘C";
     }
-    setTimeout(() => {
-      copyButton.textContent = original;
-    }, 1800);
+    setTimeout(() => { copyButton.textContent = original; }, 1800);
   });
 }
