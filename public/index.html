@@ -3,126 +3,251 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>codex-stats leaderboard</title>
-  <meta name="description" content="All-time coding agent token totals, submitted from codex-stats.">
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/favicon.ico">
-  <link rel="stylesheet" href="/styles.css">
+  <title>codex-stats — Local analytics for your coding agents</title>
+  <meta name="description" content="codex-stats reads local session history from Codex, Claude Code, OpenCode, Hermes, and DeepSeek Harness and turns it into a private dashboard.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#f6efe3">
+  <link rel="canonical" href="https://codex-stats-leaderboard.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="codex-stats">
+  <meta property="og:title" content="codex-stats">
+  <meta property="og:description" content="Local analytics for Codex, Claude Code, OpenCode, Hermes, and DeepSeek.">
+  <meta property="og:url" content="https://codex-stats-leaderboard.vercel.app/">
+  <meta property="og:image" content="https://codex-stats-leaderboard.vercel.app/assets/ss-top-page.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="./favicon.ico" sizes="any">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <main class="page">
-    <section class="hero">
-      <p class="eyebrow">codex-stats</p>
-      <h1>Every tool, one board.</h1>
-      <p class="lede">
-        All-time token totals, read straight from your local coding-agent history by
-        <code>codex-stats</code>. Run the one-liner below to open your Token Wrapped or the
-        full dashboard, then publish from the local confirm dialog.
-      </p>
-      <div class="hero-meta">
-        <div class="stat">
-          <strong data-total-entries>—</strong>
-          <span>submissions</span>
-        </div>
-        <div class="stat">
-          <strong data-total-tokens>—</strong>
-          <span>tokens tracked</span>
-        </div>
-        <div class="stat">
-          <strong data-last-updated>—</strong>
-          <span>last update</span>
-        </div>
-      </div>
-    </section>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page">
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="codex-stats home">
+        <span class="brand-mark" aria-hidden="true">◎</span>
+        <span class="brand-name">codex-stats</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#install">Install</a>
+        <a href="./leaderboard/">Leaderboard</a>
+        <a href="https://github.com/vivek378521/codex-stats" rel="noopener">GitHub</a>
+      </nav>
+    </header>
 
-    <section class="download-card">
-      <div class="download-copy">
-        <p class="eyebrow">Desktop app</p>
-        <h2>See your Token Wrapped anywhere.</h2>
-        <p class="muted">
-          One click downloads the right build for your machine. Open the downloaded app to
-          generate your all-time wrap locally — no Python or terminal needed.
-        </p>
-      </div>
-      <div class="download-actions">
-        <a class="download-primary" data-download-primary data-download="mac" href="https://github.com/vivek378521/codex-stats/releases/latest/download/CodexStats-macOS-arm64.dmg">Download for macOS</a>
-        <a class="download-secondary" data-download="mac-intel" href="https://github.com/vivek378521/codex-stats/releases/latest/download/CodexStats-macOS-x86_64.dmg">macOS Intel</a>
-        <a class="download-secondary" data-download="windows" href="https://github.com/vivek378521/codex-stats/releases/latest/download/CodexStats-Windows-x64.zip">Download for Windows</a>
-        <a class="download-secondary" data-download="linux" href="https://github.com/vivek378521/codex-stats/releases/latest/download/CodexStats-Linux-x64.tar.gz">Download for Linux</a>
-      </div>
-      <p class="download-note">
-        Browsers cannot silently install desktop apps. Your OS will ask you to open or move the
-        downloaded file. Unsigned builds may need an extra confirmation on first launch.
-      </p>
-    </section>
+    <main id="main">
+      <section class="hero-split">
+        <div class="hero-copy">
+          <p class="eyebrow">Local analytics for coding agents</p>
+          <h1>See what your agents are really doing.</h1>
+          <p class="lede">
+            codex-stats reads local session history from Codex, Claude Code, OpenCode, Hermes, and DeepSeek Harness,
+            then opens a private dashboard in your browser.
+          </p>
+          <div class="hero-actions">
+            <a class="button-primary" href="#install">Install</a>
+            <a class="button-ghost" href="./leaderboard/">Leaderboard <span aria-hidden="true">→</span></a>
+          </div>
+          <p class="hero-note">Local-first. No account. No prompt uploads.</p>
+        </div>
+        <div class="hero-visual">
+          <figure class="shot-frame">
+            <img src="./assets/ss-top-page.jpg" alt="codex-stats dashboard top page showing summary, controls, and usage overview" width="2410" height="1534" loading="eager" fetchpriority="high">
+          </figure>
+        </div>
+      </section>
 
-    <section class="panel">
-      <div class="panel-head">
-        <h2>All-time token totals</h2>
-        <p class="muted" data-status>Loading…</p>
+      <div class="proof-strip" aria-label="Highlights">
+        <div class="proof-item"><span class="proof-value">5 tools</span><span class="proof-label">Codex, Claude Code, OpenCode, Hermes, DeepSeek</span></div>
+        <div class="proof-item"><span class="proof-value">Private</span><span class="proof-label">Runs on your machine</span></div>
+        <div class="proof-item"><span class="proof-value">One command</span><span class="proof-label">Generates a local dashboard</span></div>
+        <div class="proof-item"><span class="proof-value">Free</span><span class="proof-label">Open source</span></div>
       </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th class="col-rank">#</th>
-              <th>Name</th>
-              <th class="col-num">Tokens</th>
-              <th>CLIs used</th>
-              <th class="col-num col-extra">Requests</th>
-              <th class="col-num col-extra">Sessions</th>
-              <th class="col-num col-cost">Est. cost</th>
-            </tr>
-          </thead>
-          <tbody data-rows></tbody>
-        </table>
-      </div>
-      <p class="empty" data-empty hidden>No submissions yet. Be the first.</p>
-      <div class="panel-foot">
-        <button class="action-button" type="button" data-refresh>Refresh</button>
-        <span class="muted" data-count></span>
-      </div>
-    </section>
 
-    <section class="cta">
-      <h2 class="cta-title">See your Token Wrapped</h2>
-      <p class="cta-lede">
-        One command installs <code>codex-stats</code> if needed, opens the full dashboard,
-        and pops your Token Wrapped. Publish from the Submit to Leaderboard button. Only
-        the aggregate is ever sent &mdash; session paths, prompts, and model keys stay local.
-      </p>
-      <div class="cta-commands">
-        <div class="cta-command">
-          <p class="cta-command-title">One command <span>installs, opens the dashboard, and pops Token Wrapped</span></p>
-          <div class="cta-install">
-            <code class="cta-cmd" data-install="dashboard">curl -fsSL https://codex-stats-leaderboard.vercel.app/run.sh | bash</code>
-            <button class="cta-copy" type="button" data-copy="dashboard">Copy</button>
+      <section class="detail-strip" aria-label="More dashboard views">
+        <div class="section-head">
+          <p class="eyebrow">More in the dashboard</p>
+          <h2 class="detail-title">The details when you need them.</h2>
+        </div>
+        <div class="detail-grid">
+          <figure class="detail-card">
+            <img src="./assets/ss-efficiency.jpg" alt="Efficiency panel in codex-stats" loading="lazy" width="2398" height="1122">
+            <figcaption>Efficiency</figcaption>
+          </figure>
+          <figure class="detail-card">
+            <img src="./assets/ss-context-hygiene.jpg" alt="Context hygiene panel in codex-stats" loading="lazy" width="2398" height="1216">
+            <figcaption>Context hygiene</figcaption>
+          </figure>
+          <figure class="detail-card">
+            <img src="./assets/ss-waste-ledger.jpg" alt="Waste ledger panel in codex-stats" loading="lazy" width="2398" height="1502">
+            <figcaption>Waste ledger</figcaption>
+          </figure>
+          <figure class="detail-card">
+            <img src="./assets/ss-outcomes.jpg" alt="Outcome and verification panel in codex-stats" loading="lazy" width="2398" height="874">
+            <figcaption>Outcomes &amp; verification</figcaption>
+          </figure>
+          <figure class="detail-card">
+            <img src="./assets/ss-tool-behaviour.jpg" alt="Tool behaviour panel in codex-stats" loading="lazy" width="2398" height="1012">
+            <figcaption>Tool behaviour</figcaption>
+          </figure>
+          <figure class="detail-card">
+            <img src="./assets/ss-tool-trend.jpg" alt="Tool trend panel in codex-stats" loading="lazy" width="1758" height="1186">
+            <figcaption>Tool trend</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="feature-rows" id="features" aria-labelledby="features-title">
+        <div class="section-head">
+          <p class="eyebrow">Features</p>
+          <h2 id="features-title">Clear numbers. Useful context.</h2>
+        </div>
+
+        <article class="feature-row">
+          <div class="feature-copy">
+            <p class="feature-kicker">Summary</p>
+            <h3>The big picture, first.</h3>
+            <p>Totals, active time, top model, and recent usage in one clean view.</p>
+          </div>
+          <div class="feature-visual">
+            <figure class="shot-frame">
+              <img src="./assets/ss-summary.jpg" alt="codex-stats summary view with totals, active time, and top model" loading="lazy" width="2410" height="1346">
+            </figure>
+          </div>
+        </article>
+
+        <article class="feature-row feature-row-reverse">
+          <div class="feature-copy">
+            <p class="feature-kicker">Tool share</p>
+            <h3>See which tool does the work.</h3>
+            <p>Compare Codex, Claude Code, OpenCode, Hermes, and DeepSeek by token share.</p>
+          </div>
+          <div class="feature-visual">
+            <figure class="shot-frame">
+              <img src="./assets/ss-tool-share.jpg" alt="Tool share chart showing token distribution across coding agents" loading="lazy" width="2398" height="1326">
+            </figure>
+          </div>
+        </article>
+
+        <article class="feature-row">
+          <div class="feature-copy">
+            <p class="feature-kicker">Charts &amp; trends</p>
+            <h3>Usage over time.</h3>
+            <p>Track token volume and cost trends across days, weeks, and months.</p>
+          </div>
+          <div class="feature-visual">
+            <figure class="shot-frame">
+              <img src="./assets/ss-charts-trends.jpg" alt="Charts and trends view showing token and cost trends over time" loading="lazy" width="1800" height="1298">
+            </figure>
+          </div>
+        </article>
+
+        <article class="feature-row feature-row-reverse">
+          <div class="feature-copy">
+            <p class="feature-kicker">Activity heatmap</p>
+            <h3>When you code most.</h3>
+            <p>A simple heatmap of daily activity, streaks, and rhythm.</p>
+          </div>
+          <div class="feature-visual">
+            <figure class="shot-frame">
+              <img src="./assets/ss-activity-heatmap.jpg" alt="Activity heatmap showing coding activity by day" loading="lazy" width="1758" height="818">
+            </figure>
+          </div>
+        </article>
+
+        <article class="feature-row">
+          <div class="feature-copy">
+            <p class="feature-kicker">Token Wrapped</p>
+            <h3>A summary worth sharing.</h3>
+            <p>Your all-time totals, in a card you can save or share.</p>
+          </div>
+          <div class="feature-visual">
+            <figure class="shot-frame shot-frame-small">
+              <img src="./assets/ss-token-wrapped.jpg" alt="Token Wrapped summary card showing all-time coding agent stats" loading="lazy" width="1892" height="1496">
+            </figure>
+          </div>
+        </article>
+      </section>
+
+      <section class="install-section" id="install" aria-labelledby="install-title">
+        <div class="install-split">
+          <div class="install-copy">
+            <p class="eyebrow">Install</p>
+            <h2 id="install-title">Get started.</h2>
+            <p class="lede">Run the command, or download the desktop app.</p>
+
+            <div class="install-block">
+              <div class="cmd-row">
+                <code class="cmd" id="cmd-run">curl -fsSL https://codex-stats-leaderboard.vercel.app/run.sh | bash</code>
+                <button class="copy-btn" type="button" data-copy-target="cmd-run">Copy</button>
+              </div>
+              <p class="tiny-note">macOS / Linux. You can inspect <a href="./run.sh">run.sh</a> first.</p>
+            </div>
+
+            <div class="alt-lines">
+              <div class="alt-line"><span class="alt-label">pipx</span><code>pipx install codex-stats</code></div>
+              <div class="alt-line"><span class="alt-label">pip</span><code>python3 -m pip install codex-stats</code></div>
+            </div>
+          </div>
+
+          <div class="install-panel">
+            <p class="panel-label">Desktop app</p>
+            <h3>Download</h3>
+            <p class="muted">No Python required. Unsigned builds may need a one-time OS confirmation.</p>
+            <div class="download-stack">
+              <a class="download-primary" data-download-primary data-download="mac" href="https://github.com/vivek378521/codex-stats/releases/latest/download/CodexStats-macOS-arm64.dmg">Download for macOS</a>
+              <div class="download-alts">
+                <a data-download="mac-intel" href="https://github.com/vivek378521/codex-stats/releases/latest/download/CodexStats-macOS-x86_64.dmg">macOS Intel</a>
+                <a data-download="windows" href="https://github.com/vivek378521/codex-stats/releases/latest/download/CodexStats-Windows-x64.zip">Windows</a>
+                <a data-download="linux" href="https://github.com/vivek378521/codex-stats/releases/latest/download/CodexStats-Linux-x64.tar.gz">Linux</a>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-      <p class="cta-alt">
-        Prefer pip? <code>pipx install codex-stats</code>
-      </p>
-      <p class="cta-links">
-        <a href="https://github.com/vivek378521/codex-stats" rel="noopener">codex-stats on GitHub</a>
-        <span aria-hidden="true">&middot;</span>
-        <a href="https://libraries.io/pypi/codex-stats" rel="noopener">libraries.io</a>
-        <span aria-hidden="true">&middot;</span>
-        <a href="https://pypi.org/project/codex-stats/" rel="noopener">PyPI</a>
-        <span aria-hidden="true">&middot;</span>
-        <a href="/api/log" rel="noopener">audit log</a>
-      </p>
-    </section>
+      </section>
 
-    <p class="footer">
-      For this leaderboard, we rely on your honesty—please don't tamper with the stats.
-      The signing key ships inside <code>codex-stats</code>, so anyone can submit numbers for
-      their own row. The <a href="/api/log">hash-chained log</a> makes edits to past entries
-      detectable, but it cannot tell you the totals were honest, and dropping recent entries
-      from the end would go unnoticed.
-    </p>
-  </main>
-  <script src="/app.js"></script>
+      <section class="faq-section" id="faq" aria-labelledby="faq-title">
+        <div class="faq-split">
+          <div class="section-head">
+            <p class="eyebrow">FAQ</p>
+            <h2 id="faq-title">Details</h2>
+          </div>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>Does it upload my code or prompts?</summary>
+              <p>No. It reads local session files and writes a local HTML dashboard. If you publish to the leaderboard, only aggregate totals are sent.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Which tools are supported?</summary>
+              <p>Codex, Claude Code, OpenCode, Hermes, and DeepSeek Harness.</p>
+            </details>
+            <details class="faq-item">
+              <summary>How is cost calculated?</summary>
+              <p>From token counts using a dated rate snapshot. Recorded costs are used when a tool provides them. Rates can be overridden in <code>~/.config/codex-stats/config.toml</code>.</p>
+            </details>
+            <details class="faq-item">
+              <summary>What is the leaderboard?</summary>
+              <p>An optional public board for all-time totals. One row per machine. <a href="./leaderboard/">View leaderboard</a>.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-left">
+        <div class="footer-brand"><span class="brand-mark" aria-hidden="true">◎</span><span class="brand-name">codex-stats</span></div>
+        <p class="muted">Local analytics for coding agents.</p>
+      </div>
+      <div class="footer-links">
+        <a href="./leaderboard/">Leaderboard</a>
+        <a href="https://github.com/vivek378521/codex-stats" rel="noopener">GitHub</a>
+        <a href="https://pypi.org/project/codex-stats/" rel="noopener">PyPI</a>
+        <a href="/api/log">Audit log</a>
+      </div>
+      <p class="footer-meta muted">Made by <a href="https://peculiarvivek.com" rel="noopener">Vivek</a>.</p>
+    </footer>
+  </div>
+  <script src="./site.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Public Leaderboard — codex-stats</title>
+  <meta name="description" content="Public all-time coding agent token leaderboard powered by codex-stats. See token totals across Codex, Claude Code, OpenCode, Hermes, and DeepSeek Harness, submitted voluntarily from local machines.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#f6efe3">
+  <link rel="canonical" href="https://codex-stats-leaderboard.vercel.app/leaderboard/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="codex-stats">
+  <meta property="og:title" content="codex-stats Public Leaderboard">
+  <meta property="og:description" content="All-time coding agent token totals, submitted voluntarily from codex-stats.">
+  <meta property="og:url" content="https://codex-stats-leaderboard.vercel.app/leaderboard/">
+  <meta property="og:image" content="https://codex-stats-leaderboard.vercel.app/assets/codex-stats-week-summary-card.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="codex-stats Public Leaderboard">
+  <meta name="twitter:description" content="All-time coding agent token totals, submitted voluntarily from codex-stats.">
+  <meta name="twitter:image" content="https://codex-stats-leaderboard.vercel.app/assets/codex-stats-week-summary-card.jpg">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../favicon.ico">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page">
+    <header class="site-header">
+      <a class="brand" href="../" aria-label="codex-stats home">
+        <span class="brand-mark" aria-hidden="true">◎</span>
+        <span class="brand-name">codex-stats</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../#features">Features</a>
+        <a href="../#install">Install</a>
+        <a class="nav-pill" href="./" aria-current="page">Leaderboard</a>
+        <a class="nav-gh" href="https://github.com/vivek378521/codex-stats" rel="noopener">GitHub</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero hero-leaderboard">
+        <p class="eyebrow">Public leaderboard</p>
+        <h1>Every tool, one board.</h1>
+        <p class="lede">
+          All-time token totals, read from local coding-agent history by <code>codex-stats</code> and
+          published only when a user chooses to submit. One row per machine.
+        </p>
+        <div class="hero-meta">
+          <div class="stat">
+            <strong data-total-entries>—</strong>
+            <span>submissions</span>
+          </div>
+          <div class="stat">
+            <strong data-total-tokens>—</strong>
+            <span>tokens tracked</span>
+          </div>
+          <div class="stat">
+            <strong data-last-updated>—</strong>
+            <span>last update</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="board-title">
+        <div class="panel-head">
+          <div>
+            <h2 id="board-title">All-time token totals</h2>
+            <p class="muted" data-status>Loading…</p>
+          </div>
+          <a class="action-link" href="../#install">Get codex-stats</a>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="col-rank">#</th>
+                <th>Name</th>
+                <th class="col-num">Tokens</th>
+                <th>CLIs used</th>
+                <th class="col-num col-extra">Requests</th>
+                <th class="col-num col-extra">Sessions</th>
+                <th class="col-num col-cost">Est. cost</th>
+              </tr>
+            </thead>
+            <tbody data-rows></tbody>
+          </table>
+        </div>
+        <p class="empty" data-empty hidden>No submissions yet. Be the first.</p>
+        <div class="panel-foot">
+          <button class="action-button" type="button" data-refresh>Refresh</button>
+          <span class="muted" data-count></span>
+        </div>
+      </section>
+
+      <section class="cta" aria-labelledby="join-title">
+        <p class="eyebrow">Join the board</p>
+        <h2 class="cta-title" id="join-title">See your Token Wrapped, then publish.</h2>
+        <p class="cta-lede">
+          One command installs <code>codex-stats</code> if needed, opens the dashboard, and pops your Token Wrapped.
+          Publishing happens only after you confirm in the local dialog. Only aggregates are sent.
+        </p>
+        <div class="cta-commands">
+          <div class="cta-command">
+            <p class="cta-command-title">One command <span>installs, opens dashboard, pops Token Wrapped</span></p>
+            <div class="cta-install">
+              <code class="cta-cmd" id="cmd-run">curl -fsSL https://codex-stats-leaderboard.vercel.app/run.sh | bash</code>
+              <button class="cta-copy" type="button" data-copy-target="cmd-run">Copy</button>
+            </div>
+          </div>
+        </div>
+        <p class="cta-alt">Prefer pipx? <code>pipx install codex-stats</code> then run <code>codex-stats</code>.</p>
+        <p class="cta-links">
+          <a href="https://github.com/vivek378521/codex-stats" rel="noopener">codex-stats on GitHub</a>
+          <span aria-hidden="true">&middot;</span>
+          <a href="https://pypi.org/project/codex-stats/" rel="noopener">PyPI</a>
+          <span aria-hidden="true">&middot;</span>
+          <a href="/api/log" rel="noopener">audit log</a>
+        </p>
+      </section>
+
+      <details class="trust-note">
+        <summary>How submissions work (and what this board can/can't prove)</summary>
+        <div class="trust-note-body">
+          <p>Submitting is opt-in. The local codex-stats app reads your local agent history, computes aggregates, and signs the payload. The browser only sends the name you choose; prompts, paths, and raw session content are not submitted.</p>
+          <p>Each machine gets one row (keyed by a local device id). The server accepts only signed submissions and rejects totals that go down for an existing device. An <a href="/api/log">append-style audit log</a> makes past-entry edits detectable.</p>
+          <p>Honest limit: the signing key ships inside the client, so a modified client could inflate its own row. The board is a community signal, not a tamper-proof benchmark.</p>
+        </div>
+      </details>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-left">
+        <span class="brand-name">codex-stats</span>
+        <p class="muted">Local analytics for coding agents.</p>
+      </div>
+      <div class="footer-links">
+        <a href="../">Home</a>
+        <a href="https://github.com/vivek378521/codex-stats" rel="noopener">GitHub</a>
+        <a href="https://pypi.org/project/codex-stats/" rel="noopener">PyPI</a>
+        <a href="/api/log" rel="noopener">Audit log</a>
+      </div>
+      <p class="footer-meta muted">Made by <a href="https://peculiarvivek.com" rel="noopener">Vivek</a>. Not affiliated with OpenAI, Anthropic, or other tool vendors.</p>
+    </footer>
+  </div>
+  <script src="../app.js" defer></script>
+  <script src="../site.js" defer></script>
+</body>
+</html>
