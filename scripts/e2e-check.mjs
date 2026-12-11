@@ -22,6 +22,7 @@ import { entryHash, verifyChain } from "../lib/chain.js";
 
 const KEY = "e2e-shared-key";
 const DB_PATH = join(tmpdir(), `codex-stats-e2e-${process.pid}.db`);
+const DEVICE_HOME_ROOT = join(tmpdir(), `codex-stats-e2e-device-${process.pid}`);
 
 // The codex-stats checkout is expected to sit next to this app. Override with
 // CODEX_STATS_SRC if it lives somewhere else.
@@ -88,13 +89,18 @@ async function callLeaderboard(query = {}) {
 /**
  * Sign a submission with the real Python implementation.
  *
- * `mac` stands in for the submitting machine: the device id is an HMAC of the
- * local MAC address, so two different MACs are two different leaderboard rows.
+ * `mac` stands in for the submitting machine: the device id is persisted per
+ * config dir, so each simulated machine gets its own XDG_CONFIG_HOME and two
+ * different MACs stay separate leaderboard rows.
  */
 function signWithPython({ username, tokens, clis, ts, mac }) {
+  const configHome = mac === undefined ? null : join(DEVICE_HOME_ROOT, mac);
   const script = `
-import json, sys, uuid
+import json, os, sys, uuid
 sys.path.insert(0, ${JSON.stringify(PYTHON_SRC)})
+_config_home = ${JSON.stringify(configHome)}
+if _config_home is not None:
+    os.environ["XDG_CONFIG_HOME"] = _config_home
 _mac = ${mac === undefined ? "None" : JSON.stringify(mac)}
 if _mac is not None:
     uuid.getnode = lambda: int(_mac, 16)
@@ -376,6 +382,11 @@ check("throttled request says why", /too many/i.test(burst[3].body?.error ?? "")
 check("requests under the limit still succeed", burst[0].statusCode === 200 && burst[1].statusCode === 200, JSON.stringify(burst.map((b) => b.statusCode)));
 process.env.RATE_LIMIT_PER_IP = savedLimit;
 
+console.log("\n15. DeepSeek Harness breakdown is accepted");
+const dshRes = await callSubmit(signWithPython({ username: "dsh_user", tokens: 7, clis: { dsh: 7 }, ts: now, mac: "d5b000000006" }));
+check("status 200", dshRes.statusCode === 200, JSON.stringify(dshRes.body));
+
 rmSync(DB_PATH, { force: true });
+rmSync(DEVICE_HOME_ROOT, { recursive: true, force: true });
 console.log(failures === 0 ? "\nAll end-to-end checks passed." : `\n${failures} check(s) failed.`);
 process.exit(failures === 0 ? 0 : 1);
