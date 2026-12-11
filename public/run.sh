@@ -71,24 +71,20 @@ install_codex_stats() {
   fi
 }
 
-ensure_codex_stats() {
-  local bin=""
-  if [ -z "${CODEX_STATS_FORCE_INSTALL:-}" ]; then
-    bin="$(find_codex_stats || true)"
-  fi
-  if [ -z "$bin" ]; then
-    install_codex_stats
-    bin="$(find_codex_stats || true)"
-  fi
-  if [ -z "$bin" ]; then
-    say "codex-stats installed, but the command could not be found."
-    say "Add your user bin directory to PATH and try again."
-    exit 1
-  fi
-  printf '%s\n' "$bin"
-}
+BIN=""
+if [ -z "${CODEX_STATS_FORCE_INSTALL:-}" ]; then
+  BIN="$(find_codex_stats || true)"
+fi
+if [ -z "$BIN" ]; then
+  install_codex_stats
+  BIN="$(find_codex_stats || true)"
+fi
+if [ -z "$BIN" ]; then
+  say "codex-stats installed, but the command could not be found."
+  say "Add your user bin directory to PATH and try again."
+  exit 1
+fi
 
-BIN="$(ensure_codex_stats)"
 say "using $BIN"
 export CODEX_STATS_ENABLE_LEADERBOARD=1
 exec "$BIN"

@@ -58,16 +58,23 @@
         <div class="install-split">
           <div class="install-copy">
             <h2 id="install-title">Run from the terminal</h2>
-            <p class="lede">With Python 3.11 or newer and pipx installed, run these two commands.</p>
+            <p class="lede">On macOS or Linux, run this command to install codex-stats and open your dashboard.</p>
 
             <div class="install-block">
               <div class="cmd-row">
-                <code class="cmd" id="cmd-run">pipx install codex-stats
-codex-stats</code>
+                <code class="cmd" id="cmd-run">curl -fsSL https://codex-stats-leaderboard.vercel.app/run.sh | bash</code>
                 <button class="copy-btn" type="button" data-copy-target="cmd-run">Copy</button>
               </div>
-              <p class="tiny-note">Your report opens in your browser. Run <code>codex-stats</code> again to refresh it.</p>
+              <p class="tiny-note"><a href="./run.sh">Read the installer</a>. It uses pipx, uv, or Python 3.11+ and reuses an existing install.</p>
             </div>
+            <details class="install-block">
+              <summary>Install with pipx</summary>
+              <div class="cmd-row">
+                <code class="cmd" id="cmd-pipx">pipx install codex-stats
+codex-stats</code>
+                <button class="copy-btn" type="button" data-copy-target="cmd-pipx">Copy</button>
+              </div>
+            </details>
           </div>
 
           <div class="install-panel">
