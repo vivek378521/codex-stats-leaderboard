@@ -32,7 +32,6 @@
         <span class="brand-name">codex-stats</span>
       </a>
       <nav class="site-nav" aria-label="Primary">
-        <a href="../#features">Features</a>
         <a href="../#install">Install</a>
         <a class="nav-pill" href="./" aria-current="page">Leaderboard</a>
         <a class="nav-gh" href="https://github.com/vivek378521/codex-stats" rel="noopener">GitHub</a>
@@ -96,21 +95,20 @@
 
       <section class="cta" aria-labelledby="join-title">
         <p class="eyebrow">Join the board</p>
-        <h2 class="cta-title" id="join-title">See your Token Wrapped, then publish.</h2>
+        <h2 class="cta-title" id="join-title">Share your all-time totals.</h2>
         <p class="cta-lede">
-          One command installs <code>codex-stats</code> if needed, opens the dashboard, and pops your Token Wrapped.
-          Publishing happens only after you confirm in the local dialog. Only aggregates are sent.
+          Run this command to open your local dashboard. Choose <strong>Submit to Leaderboard</strong>, enter a name, and confirm to publish your totals.
         </p>
         <div class="cta-commands">
           <div class="cta-command">
-            <p class="cta-command-title">One command <span>installs, opens dashboard, pops Token Wrapped</span></p>
+            <p class="cta-command-title">macOS or Linux</p>
             <div class="cta-install">
               <code class="cta-cmd" id="cmd-run">curl -fsSL https://codex-stats-leaderboard.vercel.app/run.sh | bash</code>
               <button class="cta-copy" type="button" data-copy-target="cmd-run">Copy</button>
             </div>
           </div>
         </div>
-        <p class="cta-alt">Prefer pipx? <code>pipx install codex-stats</code> then run <code>codex-stats</code>.</p>
+        <p class="cta-alt">Prefer pipx? <code>pipx install codex-stats</code> then run <code>codex-stats --calculate-total</code>.</p>
         <p class="cta-links">
           <a href="https://github.com/vivek378521/codex-stats" rel="noopener">codex-stats on GitHub</a>
           <span aria-hidden="true">&middot;</span>

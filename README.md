@@ -13,11 +13,17 @@ codex-stats (local Python)            this app                     Turso
   GET /api/leaderboard  ◀──  renders the board
 ```
 
+## Dashboard demo
+
+The homepage links to `public/demo.html`, a standalone report with fictional sessions. To refresh it, use the two repositories side by side and run the following from the codex-stats checkout.
+
+```bash
+PYTHONPATH=src python3 scripts/build_demo.py > ../codex-stats-leaderboard/public/demo.html
+```
+
 ## One-line runner
 
-"See my Wrapped and submit" is a single command. It installs `codex-stats` (with pipx, uv,
-or an isolated venv) if it is missing, opens the full dashboard, and pops Token Wrapped
-automatically.
+The runner installs codex-stats if needed and opens the dashboard with leaderboard submission enabled.
 
 ```bash
 curl -fsSL https://codex-stats-leaderboard.vercel.app/run.sh | bash
