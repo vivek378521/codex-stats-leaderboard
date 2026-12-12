@@ -1,6 +1,6 @@
 # codex-stats-leaderboard
 
-The public board for [codex-stats](https://github.com/) all-time token totals, plus the
+The public board for [codex-stats](https://github.com/vivek378521/codex-stats) all-time token totals, plus the
 signed endpoint that accepts submissions.
 
 ```
@@ -20,6 +20,16 @@ The homepage links to `public/demo.html`, a standalone report with fictional ses
 ```bash
 PYTHONPATH=src python3 scripts/build_demo.py > ../codex-stats-leaderboard/public/demo.html
 ```
+
+### Homepage tour
+
+The silent 24-second walkthrough uses only the generated demo. The player loads media on demand. After refreshing the demo, use Node 20+, Playwright with Chromium, and FFmpeg with libx264 and libvpx-vp9 to regenerate both formats.
+
+```sh
+node scripts/build-tour.cjs
+```
+
+Check the six scenes and the text description in `public/index.html` when the demo data or layout changes.
 
 ## One-line runner
 
@@ -152,6 +162,12 @@ Responses: `200` accepted, `400` malformed, `401` bad signature or stale timesta
 Public and unauthenticated. `limit` is capped at 100. Rows are returned in
 `total_tokens DESC, created_at ASC` order, so ties go to whoever joined first. The
 `device_id` is never included in the response.
+
+Use `q` to search for part of a username and `agent` to show machines with recorded
+tokens for a particular agent, for example `?q=ada&agent=codex`. Both filters apply
+before pagination. Each row keeps its global rank and all-agent totals. The response
+includes the filtered count in `matches`. The fields `total`, `totalTokens`, `newest`
+and `byAgent` always describe the entire board.
 
 ## Tests
 

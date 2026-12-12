@@ -1,7 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="codex-stats leaderboard">
-  <rect width="32" height="32" rx="8" fill="#fffaf2"/>
-  <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="7.25" fill="none" stroke="#0f766e" stroke-opacity="0.28" stroke-width="1.5"/>
-  <rect x="6.5" y="18" width="5" height="8" rx="1.4" fill="#0f766e"/>
-  <rect x="13.5" y="13" width="5" height="13" rx="1.4" fill="#0f766e"/>
-  <rect x="20.5" y="8" width="5" height="18" rx="1.4" fill="#b45309"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+  <rect width="40" height="40" rx="9" fill="#10152e"/>
+  <path d="M5 32l2-10h7l-2 10z" fill="#62e4dc"/>
+  <path d="M14 32l4-18h7l-4 18z" fill="#9aabff"/>
+  <path d="M23 32l6-26h7l-6 26z" fill="#6574ff"/>
 </svg>

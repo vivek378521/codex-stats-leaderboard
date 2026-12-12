@@ -6,7 +6,7 @@
   <title>codex-stats — Local analytics for your coding agents</title>
   <meta name="description" content="codex-stats reads local session history from Codex, Claude Code, OpenCode, Hermes, and DeepSeek Harness and turns it into a private dashboard.">
   <meta name="robots" content="index,follow,max-image-preview:large">
-  <meta name="theme-color" content="#f6efe3">
+  <meta name="theme-color" content="#10152e">
   <link rel="canonical" href="https://codex-stats-leaderboard.vercel.app/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="codex-stats">
@@ -24,33 +24,51 @@
   <div class="page">
     <header class="site-header">
       <a class="brand" href="./" aria-label="codex-stats home">
-        <span class="brand-mark" aria-hidden="true">◎</span>
+        <span class="brand-mark" aria-hidden="true"></span>
         <span class="brand-name">codex-stats</span>
       </a>
       <nav class="site-nav" aria-label="Primary">
+        <a href="./demo.html">Demo</a>
         <a href="#install">Install</a>
         <a href="./leaderboard/">Leaderboard</a>
-        <a href="https://github.com/vivek378521/codex-stats" rel="noopener">GitHub</a>
+        <a href="https://github.com/vivek378521/codex-stats" rel="noopener">GitHub ↗</a>
       </nav>
     </header>
 
     <main id="main">
       <section class="hero-split">
         <div class="hero-copy">
-          <h1>What did your coding agents cost?</h1>
-          <p class="lede">
-            See your sessions, token usage, and estimated cost in one local dashboard. Compare activity across Codex, Claude Code, OpenCode, Hermes, and DeepSeek Harness.
-          </p>
+          <p class="eyebrow">Local analytics for coding agents</p>
+          <h1>Where did your<br><em>tokens go?</em></h1>
+          <p class="lede">See what your agents cost, which projects drive spend, and how your usage changes over time. Your session history stays on your machine.</p>
           <div class="hero-actions">
-            <a class="button-primary" href="#install">Get codex-stats</a>
-            <a class="button-ghost" href="./demo.html">Try the demo</a>
+            <a class="button-primary" href="#install">Get codex-stats ↓</a>
+            <a class="button-ghost" href="#tour" data-watch>▶ &nbsp;Watch tour</a>
           </div>
-          <p class="hero-note">Your session history stays on your machine.</p>
         </div>
-        <div class="hero-visual" id="features">
-          <figure class="shot-frame">
-            <img src="./assets/usage-summary.jpg" alt="Example week with 18 sessions, 864,000 tokens, and $4.32 in estimated cost" width="1572" height="891" loading="eager" fetchpriority="high">
-          </figure>
+        <div class="art" aria-hidden="true"><canvas width="1320" height="1000"></canvas></div>
+      </section>
+      <section class="preview" id="features" aria-label="Dashboard preview">
+        <div class="agents"><span>Codex</span><span>Claude Code</span><span>OpenCode</span><span>Hermes</span><span>DeepSeek Harness</span></div>
+        <div class="player" id="tour">
+          <video controls playsinline muted preload="none" width="1440" height="900"
+                 aria-label="A 24-second silent tour of codex-stats using fictional activity"
+                 aria-describedby="tour-description" poster="./assets/usage-summary.jpg">
+            <source src="./assets/tour.mp4" type="video/mp4">
+            <source src="./assets/tour.webm" type="video/webm">
+            <a href="./assets/tour.mp4">Download the dashboard tour</a>
+          </video>
+          <button type="button" class="play-tour" hidden>
+            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M6 3L21 12 6 21Z"/></svg>
+            Play tour <span>0:24</span>
+          </button>
+        </div>
+        <div class="tour-links">
+          <details>
+            <summary>Tour description</summary>
+            <p id="tour-description">In this fictional week, 18 sessions used 1,168,000 tokens. The line chart peaks at 296,000 tokens on April 26. Switching to cost and then bars shows daily spend. Expanding the comparison shows that trail-map accounts for $1.96 of the $3.20 increase. Graphs shows the token mix and spending by agent. Token Wrapped creates a shareable image of all-time totals.</p>
+          </details>
+          <a href="./demo.html">Try the interactive demo ↗</a>
         </div>
       </section>
 
@@ -83,6 +101,7 @@ codex-stats</code>
             <div class="download-stack">
               <a class="download-primary" data-download-primary data-download="mac" href="https://github.com/vivek378521/codex-stats/releases/latest/download/CodexStats-macOS-arm64.dmg">Download for macOS</a>
               <div class="download-alts">
+                <a data-download="mac" href="https://github.com/vivek378521/codex-stats/releases/latest/download/CodexStats-macOS-arm64.dmg">macOS Apple Silicon</a>
                 <a data-download="mac-intel" href="https://github.com/vivek378521/codex-stats/releases/latest/download/CodexStats-macOS-x86_64.dmg">macOS Intel</a>
                 <a data-download="windows" href="https://github.com/vivek378521/codex-stats/releases/latest/download/CodexStats-Windows-x64.zip">Windows</a>
                 <a data-download="linux" href="https://github.com/vivek378521/codex-stats/releases/latest/download/CodexStats-Linux-x64.tar.gz">Linux</a>
@@ -121,18 +140,19 @@ codex-stats</code>
 
     <footer class="site-footer">
       <div class="footer-left">
-        <div class="footer-brand"><span class="brand-mark" aria-hidden="true">◎</span><span class="brand-name">codex-stats</span></div>
+        <div class="footer-brand"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">codex-stats</span></div>
         <p class="muted">Local analytics for coding agents.</p>
       </div>
       <div class="footer-links">
         <a href="./leaderboard/">Leaderboard</a>
-        <a href="https://github.com/vivek378521/codex-stats" rel="noopener">GitHub</a>
+        <a href="https://github.com/vivek378521/codex-stats" rel="noopener">GitHub ↗</a>
         <a href="https://pypi.org/project/codex-stats/" rel="noopener">PyPI</a>
         <a href="/api/log">Audit log</a>
       </div>
       <p class="footer-meta muted">Made by <a href="https://peculiarvivek.com" rel="noopener">Vivek</a>.</p>
     </footer>
   </div>
+  <script src="./skyline.js" defer></script>
   <script src="./site.js" defer></script>
 </body>
 </html>

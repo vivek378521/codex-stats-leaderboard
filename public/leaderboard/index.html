@@ -6,69 +6,75 @@
   <title>Public Leaderboard — codex-stats</title>
   <meta name="description" content="Public all-time coding agent token leaderboard powered by codex-stats. See token totals across Codex, Claude Code, OpenCode, Hermes, and DeepSeek Harness, submitted voluntarily from local machines.">
   <meta name="robots" content="index,follow,max-image-preview:large">
-  <meta name="theme-color" content="#f6efe3">
+  <meta name="theme-color" content="#10152e">
   <link rel="canonical" href="https://codex-stats-leaderboard.vercel.app/leaderboard/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="codex-stats">
   <meta property="og:title" content="codex-stats Public Leaderboard">
   <meta property="og:description" content="All-time coding agent token totals, submitted voluntarily from codex-stats.">
   <meta property="og:url" content="https://codex-stats-leaderboard.vercel.app/leaderboard/">
-  <meta property="og:image" content="https://codex-stats-leaderboard.vercel.app/assets/codex-stats-week-summary-card.jpg">
+  <meta property="og:image" content="https://codex-stats-leaderboard.vercel.app/assets/usage-summary.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="codex-stats Public Leaderboard">
   <meta name="twitter:description" content="All-time coding agent token totals, submitted voluntarily from codex-stats.">
-  <meta name="twitter:image" content="https://codex-stats-leaderboard.vercel.app/assets/codex-stats-week-summary-card.jpg">
+  <meta name="twitter:image" content="https://codex-stats-leaderboard.vercel.app/assets/usage-summary.jpg">
   <link rel="icon" href="../favicon.ico" sizes="any">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../favicon.ico">
   <link rel="stylesheet" href="../styles.css">
 </head>
-<body>
+<body class="board">
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="page">
     <header class="site-header">
       <a class="brand" href="../" aria-label="codex-stats home">
-        <span class="brand-mark" aria-hidden="true">◎</span>
+        <span class="brand-mark" aria-hidden="true"></span>
         <span class="brand-name">codex-stats</span>
       </a>
       <nav class="site-nav" aria-label="Primary">
+        <a href="../demo.html">Demo</a>
         <a href="../#install">Install</a>
         <a class="nav-pill" href="./" aria-current="page">Leaderboard</a>
-        <a class="nav-gh" href="https://github.com/vivek378521/codex-stats" rel="noopener">GitHub</a>
+        <a class="nav-gh" href="https://github.com/vivek378521/codex-stats" rel="noopener">GitHub ↗</a>
       </nav>
     </header>
 
     <main id="main">
       <section class="hero hero-leaderboard">
-        <p class="eyebrow">Public leaderboard</p>
-        <h1>Every tool, one board.</h1>
-        <p class="lede">
-          All-time token totals, read from local coding-agent history by <code>codex-stats</code> and
-          published only when a user chooses to submit. One row per machine.
-        </p>
-        <div class="hero-meta">
-          <div class="stat">
-            <strong data-total-entries>—</strong>
-            <span>submissions</span>
+        <div>
+          <p class="eyebrow">Community</p>
+          <h1>Leaderboard</h1>
+          <p class="lede">All-time usage shared by choice. One entry per machine.</p>
+          <div class="hero-meta">
+            <div><strong data-total-tokens>—</strong>tokens</div>
+            <div><strong data-total-entries>—</strong>submissions</div>
+            <div><strong data-last-updated>—</strong>last submission</div>
           </div>
-          <div class="stat">
-            <strong data-total-tokens>—</strong>
-            <span>tokens tracked</span>
-          </div>
-          <div class="stat">
-            <strong data-last-updated>—</strong>
-            <span>last update</span>
-          </div>
+        </div>
+        <div class="mix">
+          <h2>Token share by agent</h2>
+          <div data-track aria-hidden="true"></div>
+          <div data-legend></div>
         </div>
       </section>
 
       <section class="panel" aria-labelledby="board-title">
         <div class="panel-head">
           <div>
-            <h2 id="board-title">All-time token totals</h2>
-            <p class="muted" data-status>Loading…</p>
+            <h2 id="board-title">Global rankings</h2>
+            <p class="muted" role="status" data-status>Loading…</p>
           </div>
-          <a class="action-link" href="../#install">Get codex-stats</a>
+          <input type="search" placeholder="Search by name" aria-label="Search by name" data-search maxlength="64">
+          <select data-agent aria-label="Filter by agent used">
+            <option value="">All agents</option>
+            <option value="codex">Codex</option>
+            <option value="claude">Claude Code</option>
+            <option value="opencode">OpenCode</option>
+            <option value="hermes">Hermes</option>
+            <option value="dsh">DeepSeek Harness</option>
+          </select>
+          <button type="button" data-reset hidden>Clear</button>
+          <a class="button-primary" href="#join">Join the board ↓</a>
         </div>
         <div class="table-wrap">
           <table>
@@ -77,7 +83,7 @@
                 <th class="col-rank">#</th>
                 <th>Name</th>
                 <th class="col-num">Tokens</th>
-                <th>CLIs used</th>
+                <th>Agents used</th>
                 <th class="col-num col-extra">Requests</th>
                 <th class="col-num col-extra">Sessions</th>
                 <th class="col-num col-cost">Est. cost</th>
@@ -89,11 +95,13 @@
         <p class="empty" data-empty hidden>No submissions yet. Be the first.</p>
         <div class="panel-foot">
           <button class="action-button" type="button" data-refresh>Refresh</button>
-          <span class="muted" data-count></span>
+          <span class="muted" data-count aria-live="polite"></span>
+          <button type="button" data-prev disabled>Previous</button>
+          <button type="button" data-next disabled>Next</button>
         </div>
       </section>
 
-      <section class="cta" aria-labelledby="join-title">
+      <section class="cta" id="join" aria-labelledby="join-title">
         <p class="eyebrow">Join the board</p>
         <h2 class="cta-title" id="join-title">Share your all-time totals.</h2>
         <p class="cta-lede">
@@ -135,7 +143,7 @@
       </div>
       <div class="footer-links">
         <a href="../">Home</a>
-        <a href="https://github.com/vivek378521/codex-stats" rel="noopener">GitHub</a>
+        <a href="https://github.com/vivek378521/codex-stats" rel="noopener">GitHub ↗</a>
         <a href="https://pypi.org/project/codex-stats/" rel="noopener">PyPI</a>
         <a href="/api/log" rel="noopener">Audit log</a>
       </div>

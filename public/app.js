@@ -77,7 +77,7 @@ function cliChips(clis) {
   td.dataset.label = "CLIs";
   const wrap = document.createElement("div");
   wrap.className = "chips";
-  const keys = Object.keys(clis ?? {}).sort();
+  const keys = Object.keys(clis ?? {}).filter(key => clis[key] > 0).sort();
   if (keys.length === 0) {
     wrap.textContent = "—";
   }
@@ -86,13 +86,7 @@ function cliChips(clis) {
     const chip = document.createElement("span");
     chip.className = "chip";
     chip.dataset.cli = key;
-    // The name lives in a child span so a narrow layout can hide it visually
-    // while leaving it in the accessibility tree, and the aria-label keeps the
-    // token count announced even once the label is clipped away.
-    const name = document.createElement("span");
-    name.className = "chip-label";
-    name.textContent = label;
-    chip.append(name);
+    chip.textContent = label;
     chip.title = `${label}: ${numberFormat.format(clis[key])} tokens`;
     chip.setAttribute("aria-label", chip.title);
     wrap.appendChild(chip);
@@ -101,88 +95,104 @@ function cliChips(clis) {
   return td;
 }
 
-function render(entries, total) {
+const search = document.querySelector("[data-search]");
+const agent = document.querySelector("[data-agent]");
+const prev = document.querySelector("[data-prev]");
+const next = document.querySelector("[data-next]");
+const reset = document.querySelector("[data-reset]");
+const limit = 10;
+let offset = 0;
+let matches = 0;
+let pending;
+let timer;
+
+function drawMix(byAgent, total) {
+  const track = document.querySelector("[data-track]");
+  const legend = document.querySelector("[data-legend]");
+  track.replaceChildren();
+  legend.replaceChildren();
+  for (const [key, tokens] of Object.entries(byAgent)) {
+    const share = total ? tokens / total * 100 : 0;
+    const bar = document.createElement("span");
+    bar.dataset.cli = key;
+    bar.style.width = share + "%";
+    track.append(bar);
+    const label = document.createElement("span");
+    label.dataset.cli = key;
+    label.textContent = `${CLI_LABELS[key] ?? key} ${share.toFixed(1)}%`;
+    label.title = `${numberFormat.format(tokens)} tokens`;
+    legend.append(label);
+  }
+  if (!track.childElementCount) legend.textContent = "No agent data yet";
+}
+
+function render(payload) {
+  const {entries, total, totalTokens: tokens, newest, byAgent} = payload;
+  matches = payload.matches;
   rowsBody.replaceChildren();
   for (const entry of entries) {
     const row = document.createElement("tr");
+    row.dataset.rank = entry.rank;
     cell(row, `#${entry.rank}`, "col-rank", "Rank");
     cell(row, entry.username, "col-name", "Name");
-    cell(row, formatTokens(entry.totalTokens), "col-num col-tokens", "Tokens");
+    const amount = cell(row, formatTokens(entry.totalTokens), "col-num col-tokens", "Tokens");
+    amount.title = numberFormat.format(entry.totalTokens);
     row.appendChild(cliChips(entry.clis));
     cell(row, numberFormat.format(entry.requests), "col-num col-extra", "Requests");
     cell(row, numberFormat.format(entry.sessions), "col-num col-extra", "Sessions");
     cell(row, formatCost(entry.costUsd), "col-num col-cost", "Est. cost");
     rowsBody.appendChild(row);
   }
-
   emptyNote.hidden = entries.length > 0;
-  const shown = Math.min(entries.length, total);
-  countLine.textContent = total > 0 ? `Showing ${shown} of ${total}` : "";
+  emptyNote.textContent = total ? "No matching names or agents. Try clearing your filters." : "No submissions yet. Be the first.";
+  countLine.textContent = matches ? `${offset+1}–${offset+entries.length} of ${numberFormat.format(matches)}` : "0 results";
   totalEntries.textContent = numberFormat.format(total);
-  totalTokens.textContent = formatTokens(entries.reduce((sum, entry) => sum + entry.totalTokens, 0));
-  const newest = entries.reduce((latest, entry) => (entry.updatedAt > latest ? entry.updatedAt : latest), "");
+  totalTokens.textContent = formatTokens(tokens);
+  totalTokens.title = numberFormat.format(tokens);
   lastUpdated.textContent = newest ? relativeTime(newest) : "—";
+  drawMix(byAgent, tokens);
+  statusLine.textContent = "Ranked by all-time tokens";
 }
 
-async function load() {
-  statusLine.textContent = "Loading…";
-  refreshButton.disabled = true;
+async function load(target = offset) {
+  pending?.abort();
+  const request = new AbortController();
+  pending = request;
+  statusLine.textContent = "Updating…";
+  refreshButton.disabled = next.disabled = prev.disabled = true;
   try {
-    const response = await fetch("/api/leaderboard?limit=100", { cache: "no-store" });
+    const params = new URLSearchParams({limit, offset:target, q:search.value.trim(), agent:agent.value});
+    const response = await fetch("/api/leaderboard?" + params, {cache:"no-store", signal:request.signal});
     const payload = await response.json();
-    if (!response.ok || !payload.ok) {
-      throw new Error(payload.error || `Request failed with ${response.status}`);
-    }
-    render(payload.entries, payload.total);
-    statusLine.textContent = "Live from every submission.";
+    if (!response.ok || !payload.ok) throw new Error(payload.error || "Please try again.");
+    if (request.signal.aborted) return;
+    if (target && !payload.entries.length) return load(0);
+    offset = target;
+    render(payload);
   } catch (error) {
-    statusLine.textContent = `Could not load: ${error.message}`;
+    if (!request.signal.aborted) statusLine.textContent = "Could not update. " + error.message;
   } finally {
-    refreshButton.disabled = false;
-  }
-}
-
-if (refreshButton && rowsBody) {
-  refreshButton.addEventListener("click", load);
-  load();
-  setInterval(load, 30000);
-}
-
-// Copy-to-clipboard for the runner commands. navigator.clipboard needs a secure
-// context, which plain http on a LAN address is not, so fall back to a hidden
-// textarea and execCommand rather than leaving the button silently dead.
-async function copyText(text) {
-  if (navigator.clipboard?.writeText) {
-    await navigator.clipboard.writeText(text);
-    return;
-  }
-  const scratch = document.createElement("textarea");
-  scratch.value = text;
-  scratch.setAttribute("readonly", "");
-  scratch.style.position = "fixed";
-  scratch.style.opacity = "0";
-  document.body.append(scratch);
-  scratch.select();
-  const copied = document.execCommand("copy");
-  scratch.remove();
-  if (!copied) {
-    throw new Error("copy rejected");
-  }
-}
-
-// Legacy copy buttons (home used to have data-copy; keep for safety).
-for (const copyButton of document.querySelectorAll("[data-copy]")) {
-  const command = document.querySelector(`[data-install="${copyButton.dataset.copy}"]`);
-  if (!command) continue;
-  copyButton.addEventListener("click", async () => {
-    const text = command.textContent.trim();
-    const original = copyButton.textContent;
-    try {
-      await copyText(text);
-      copyButton.textContent = "Copied";
-    } catch {
-      copyButton.textContent = "Press ⌘C";
+    if (request === pending) {
+      pending = null;
+      refreshButton.disabled = false;
+      prev.disabled = offset === 0;
+      next.disabled = offset + limit >= matches;
     }
-    setTimeout(() => { copyButton.textContent = original; }, 1800);
-  });
+  }
 }
+
+function filter(delay = 0) {
+  clearTimeout(timer);
+  pending?.abort();
+  offset = 0;
+  reset.hidden = !search.value && !agent.value;
+  timer = setTimeout(() => load(0), delay);
+}
+search.addEventListener("input", () => filter(200));
+agent.addEventListener("change", () => filter());
+reset.onclick = () => { search.value = agent.value = ""; filter(); search.focus(); };
+refreshButton.onclick = () => load();
+prev.onclick = () => load(Math.max(0,offset-limit));
+next.onclick = () => load(offset+limit);
+load();
+setInterval(() => { if (!document.hidden && !pending) load(); }, 30000);

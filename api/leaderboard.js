@@ -1,4 +1,4 @@
-import { countEntries, ensureSchema, topEntries } from "../lib/db.js";
+import { ensureSchema, readBoard } from "../lib/db.js";
 
 export const config = { runtime: "nodejs" };
 
@@ -23,20 +23,26 @@ export default async function handler(req, res) {
   const rawLimit = Number.parseInt(String(req.query?.limit ?? ""), 10);
   const limit = Number.isFinite(rawLimit) ? Math.min(Math.max(rawLimit, 1), MAX_LIMIT) : DEFAULT_LIMIT;
   const rawOffset = Number.parseInt(String(req.query?.offset ?? ""), 10);
-  const offset = Number.isFinite(rawOffset) && rawOffset > 0 ? rawOffset : 0;
+  const offset = Number.isSafeInteger(rawOffset) && rawOffset > 0 ? rawOffset : 0;
 
   res.setHeader("Cache-Control", "no-store");
 
   try {
     await ensureSchema();
-    const [rows, total] = await Promise.all([topEntries(limit, offset), countEntries()]);
+    const query = String(req.query?.q ?? "").trim().slice(0, 64);
+    const agent = String(req.query?.agent ?? "").trim().slice(0, 32);
+    const { summary, mix, rows } = await readBoard(limit, offset, query, agent);
     return res.status(200).json({
       ok: true,
-      total,
+      total: Number(summary.total),
+      matches: Number(summary.matches),
+      totalTokens: Number(summary.tokens),
+      newest: summary.newest,
+      byAgent: Object.fromEntries(mix.map(row => [row.agent, Number(row.tokens)])),
       limit,
       offset,
-      entries: rows.map((row, index) => ({
-        rank: offset + index + 1,
+      entries: rows.map(row => ({
+        rank: Number(row.rank),
         username: String(row.username),
         totalTokens: Number(row.total_tokens),
         requests: Number(row.requests),

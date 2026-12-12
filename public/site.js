@@ -70,3 +70,33 @@ if (downloadLinks.length && primaryDownload) {
   }
   for (const l of downloadLinks) l.classList.toggle("is-recommended", l.dataset.download === key);
 }
+
+// Keep native playback, scrubbing and fullscreen available without JavaScript.
+const tour = document.querySelector("#tour video");
+if (tour) {
+  const playButton = document.querySelector(".play-tour");
+  const heroLink = document.querySelector("[data-watch]");
+  const supported = Array.from(tour.querySelectorAll("source")).some(source => tour.canPlayType(source.type));
+  if (supported) {
+    tour.controls = false;
+    playButton.hidden = false;
+    async function playTour() {
+      playButton.hidden = true;
+      tour.controls = true;
+      tour.focus({preventScroll:true});
+      try {
+        await tour.play();
+      } catch {
+        // A browser may require a direct click on the native controls.
+        tour.controls = true;
+      }
+    }
+    heroLink.addEventListener("click", playTour);
+    playButton.addEventListener("click", playTour);
+    tour.addEventListener("ended", () => {
+      tour.controls = false;
+      playButton.hidden = false;
+      playButton.focus({preventScroll:true});
+    });
+  }
+}

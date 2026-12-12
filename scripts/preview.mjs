@@ -10,7 +10,7 @@
  * browser reads still comes through the real api/leaderboard.js.
  */
 import { createServer } from "node:http";
-import { existsSync, readFileSync, rmSync } from "node:fs";
+import { createReadStream, existsSync, readFileSync, rmSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
 import { dirname, extname, join, resolve } from "node:path";
@@ -33,6 +33,9 @@ const CONTENT_TYPES = {
   ".js": "text/javascript; charset=utf-8",
   ".json": "application/json; charset=utf-8",
   ".svg": "image/svg+xml",
+  ".jpg": "image/jpeg",
+  ".mp4": "video/mp4",
+  ".webm": "video/webm",
   ".ico": "image/x-icon",
   ".sh": "text/x-shellscript; charset=utf-8",
 };
@@ -158,9 +161,14 @@ const server = createServer(async (req, res) => {
     return;
   }
 
-  const requested = url.pathname === "/" ? "/index.html" : url.pathname;
+  const requested = url.pathname.endsWith("/") ? url.pathname + "index.html" : url.pathname;
+  if (requested === "/leaderboard") {
+    res.writeHead(301, { Location: "/leaderboard/" });
+    res.end();
+    return;
+  }
   const filePath = join(PUBLIC_DIR, requested);
-  if (!filePath.startsWith(PUBLIC_DIR) || !existsSync(filePath)) {
+  if (!filePath.startsWith(PUBLIC_DIR) || !existsSync(filePath) || !statSync(filePath).isFile()) {
     res.statusCode = 404;
     res.end("Not found");
     return;
@@ -169,6 +177,26 @@ const server = createServer(async (req, res) => {
   // Without this the browser heuristically caches CSS and you end up staring at
   // a stale layout after every edit and wrongly concluding nothing changed.
   res.setHeader("Cache-Control", "no-store, must-revalidate");
+  // Video players seek by requesting byte ranges, including on mobile Safari.
+  if ([".webm", ".mp4"].includes(extname(filePath))) {
+    const { size } = statSync(filePath);
+    res.setHeader("Accept-Ranges", "bytes");
+    const range = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range || "");
+    const start = range ? Number(range[1]) : 0;
+    const end = range?.[2] ? Math.min(size - 1, Number(range[2])) : size - 1;
+    if (start > end) {
+      res.writeHead(416, { "Content-Range": `bytes */${size}` });
+      res.end();
+      return;
+    }
+    if (range) {
+      res.statusCode = 206;
+      res.setHeader("Content-Range", `bytes ${start}-${end}/${size}`);
+    }
+    res.setHeader("Content-Length", end - start + 1);
+    createReadStream(filePath, { start, end }).pipe(res);
+    return;
+  }
   res.end(readFileSync(filePath));
 });
 
