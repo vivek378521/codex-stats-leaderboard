@@ -186,3 +186,34 @@ tbody tr:hover { background:#f7f8ff; }
   .site-nav { width:100%; justify-content:space-between; gap:8px; }
   .site-nav a:last-child { padding:5px 8px; }
 }
+
+/* Standalone, shareable tour */
+.tour-intro { display:flex; align-items:baseline; gap:6px 24px; flex-wrap:wrap; margin:42px 0 24px; }
+.tour-intro h1 { margin:0; font-size:clamp(32px,4vw,48px); }
+.tour-intro p { color:var(--muted); }
+.tour-layout { display:grid; grid-template-columns:minmax(0,1fr) 290px; gap:24px; align-items:center; }
+.tour-layout .player { border:0; }
+.tour-layout .player:only-child, .tour-layout .player:has(+ [hidden]) { grid-column:1/-1; }
+.chapters { padding:20px; border:1px solid var(--line); border-radius:18px; background:white; }
+.chapters h2 { font-size:20px; margin-bottom:16px; }
+.chapter-list { display:grid; gap:4px; margin-bottom:18px; }
+.chapter-list button { padding:10px; display:flex; align-items:center; gap:12px; text-align:left; border-color:transparent; }
+.chapter-list time { font:13px ui-monospace,monospace; color:var(--muted); }
+.chapter-list [aria-current] { color:#3441c4; border-color:#c3caff; background:#edf0ff; }
+.chapter-list [aria-current] time { color:inherit; font-weight:700; }
+.chapters .button-primary { width:100%; }
+.chapters .button-primary:hover { background:#3341d3; }
+.share-result { color:var(--muted); font-size:13px; text-align:center; overflow-wrap:anywhere; }
+.share-result:not(:empty) { margin-top:10px; }
+.tour-page .tour-links { margin:32px 0 60px; }
+@media(max-width:960px) {
+  .tour-layout { grid-template-columns:minmax(0,1fr); }
+  .chapter-list { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .tour-intro { margin:24px 0 18px; }
+  .tour-intro p { font-size:14px; }
+}
+@media(max-width:560px) {
+  .chapters { padding:14px; }
+  .chapter-list button { display:grid; padding:8px; gap:4px; font-size:13px; }
+  .chapter-list time { font-size:12px; }
+}

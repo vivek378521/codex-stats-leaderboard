@@ -19,7 +19,13 @@ The homepage links to `public/demo.html`, a standalone report with fictional ses
 
 ```bash
 PYTHONPATH=src python3 scripts/build_demo.py > ../codex-stats-leaderboard/public/demo.html
+cd ../codex-stats-leaderboard
+npm run build:social
 ```
+
+### Social previews
+
+After regenerating the demo or updating the branding, run `npm run build:social` with Playwright and Chromium installed. This renders the cards from `scripts/social.html`, hashes their contents into the filenames and writes static Open Graph and X tags into the homepage, leaderboard, demo and tour. Commit the updated HTML and PNGs together. Run `node scripts/social.mjs` to check the cards without a browser.
 
 ### Homepage tour
 

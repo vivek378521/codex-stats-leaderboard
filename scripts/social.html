@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>codex-stats social card template</title>
+<style>
+  * {box-sizing:border-box}
+  body {margin:0; width:1200px; height:630px; overflow:hidden; background:radial-gradient(ellipse 580px 440px at 79% 55%,#293577,transparent),#10152e; color:white; font-family:system-ui,sans-serif}
+  header {position:absolute; top:72px; left:57px; display:flex; align-items:center; gap:10px; font-size:42px; font-weight:720; letter-spacing:-2px}
+  img {width:62px}
+  section, .play {display:none}
+  .home #home,.tour #tour,.tour .play,.demo #demo,.board #board {display:block}
+  section {position:absolute; left:66px; top:201px; z-index:1}
+  h1 {margin:0; font-size:82px; line-height:1.05; letter-spacing:-.055em}
+  em {color:#9aa7ff; font-style:normal}
+  p {font-size:29px; font-weight:500; line-height:1.4; color:#cad2ee; letter-spacing:-.6px; margin:32px 0 0}
+  .art {position:absolute; left:554px; top:55px; width:686px; height:520px}
+  canvas {width:100%; mask-image:radial-gradient(ellipse closest-side,black 79%,transparent)}
+  .play {position:absolute; left:281px; top:213px; width:122px; height:122px; background:#10152ef2; border:5px solid white; border-radius:50%; box-shadow:0 14px 40px #10152ea1}
+  .play::after {content:"";display:block;margin:28px 0 0 41px;border:28px solid transparent;border-left:43px solid #62e4dc}
+  .demo .art,.board .art {display:none}
+  .podium {display:flex; position:absolute; left:625px; bottom:4px; align-items:end; gap:14px; transform:skewY(-6deg)}
+  .podium b {font-size:62px; color:white; width:140px; text-align:center; padding:26px 0; height:215px; border-radius:20px 20px 0 0; background:linear-gradient(#21bab2,#176387); box-shadow:inset 0 3px #ffffff40}
+  .podium b:nth-child(2){height:341px; background:linear-gradient(#8294ff,#3845d0)}
+  .podium b:nth-child(3){height:145px; background:linear-gradient(#b382ff,#7244ce)}
+  .chart {background:white; color:#131b34; position:absolute; width:498px; left:575px; top:-55px; padding:34px; border-radius:30px; transform:rotate(-4deg); box-shadow:0 25px 70px #02041260}
+  .chart span {font-size:24px; color:#596684}
+  .chart strong {display:block; font-size:52px; letter-spacing:-2px; margin:4px 0 24px}
+  .chart svg {display:block; width:100%}
+</style>
+<header><img src="../public/favicon.svg" alt="">codex-stats</header>
+<div class="art"><canvas width="1320" height="1000"></canvas><div class="play"></div></div>
+<section id="home">
+  <h1>Where did your<br><em>tokens go?</em></h1>
+  <p>Track coding agent usage and<br>costs on your own machine.</p>
+</section>
+<section id="tour">
+  <h1>Where did your<br><em>tokens go?</em></h1>
+  <p>Watch the 24-second tour.</p>
+</section>
+<section id="board">
+  <h1>Community<br><em>leaderboard</em></h1>
+  <p>All-time token rankings<br>across five coding agents.</p>
+  <div class="podium"><b>2</b><b>1</b><b>3</b></div>
+</section>
+<section id="demo">
+  <h1>Explore the<br><em>dashboard</em></h1>
+  <p>Try a week of sample data.<br>No installation required.</p>
+  <div class="chart"><span>Tokens · Last 7 days</span><strong>1,168,000</strong>
+    <svg viewBox="0 0 430 175">
+      <defs><linearGradient id="wash" x2="0" y2="1"><stop stop-color="#5260f5" stop-opacity=".38"/><stop offset="1" stop-color="#5260f5" stop-opacity="0"/></linearGradient></defs>
+      <path d="M5 15h420M5 63h420M5 111h420M5 159h420" stroke="#dee2ef" stroke-dasharray="5 6"/>
+      <path id="curve" d="M5 111 C36 111 44 71 75 71 S114 11 145 11 S184 131 215 131 S254 15 285 15 S324 47 355 47 S394 123 425 123" fill="none" stroke="#5260f5" stroke-width="6"/>
+      <path d="M5 111 C36 111 44 71 75 71 S114 11 145 11 S184 131 215 131 S254 15 285 15 S324 47 355 47 S394 123 425 123 V170 H5Z" fill="url(#wash)"/>
+      <circle cx="145" cy="11" r="8" fill="white" stroke="#5260f5" stroke-width="5"/>
+    </svg>
+  </div>
+</section>
+<script src="../public/skyline.js"></script>
+</html>

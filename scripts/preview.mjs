@@ -161,7 +161,8 @@ const server = createServer(async (req, res) => {
     return;
   }
 
-  const requested = url.pathname.endsWith("/") ? url.pathname + "index.html" : url.pathname;
+  const requested = ["/tour", "/demo"].includes(url.pathname) ? url.pathname + ".html"
+    : url.pathname.endsWith("/") ? url.pathname + "index.html" : url.pathname;
   if (requested === "/leaderboard") {
     res.writeHead(301, { Location: "/leaderboard/" });
     res.end();

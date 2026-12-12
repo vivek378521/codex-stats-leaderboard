@@ -80,19 +80,70 @@ if (tour) {
   if (supported) {
     tour.controls = false;
     playButton.hidden = false;
-    async function playTour() {
+    const list = document.querySelector(".chapters");
+    const chapters = Array.from(document.querySelectorAll("[data-chapter]"));
+    const id = new URLSearchParams(location.search).get("chapter");
+    const start = chapters.find(button => button.dataset.chapter === id) || chapters[0];
+    let current = start;
+
+    function highlight(active) {
+      current = active;
+      for (const button of chapters) {
+        if (button === active) button.setAttribute("aria-current", "step");
+        else button.removeAttribute("aria-current");
+      }
+    }
+
+    async function playTour(chapter) {
+      const moveFocus = !chapter || document.activeElement === playButton;
       playButton.hidden = true;
       tour.controls = true;
-      tour.focus({preventScroll:true});
+      if (chapter) {
+        highlight(chapter);
+        tour.currentTime = Number(chapter.dataset.time);
+      }
+      if (moveFocus) {
+        tour.focus({preventScroll:true});
+      }
       try {
         await tour.play();
       } catch {
-        // A browser may require a direct click on the native controls.
+        // Native controls remain available if the browser blocks playback.
         tour.controls = true;
       }
     }
-    heroLink.addEventListener("click", playTour);
-    playButton.addEventListener("click", playTour);
+    if (list) {
+      list.hidden = false;
+      highlight(start);
+      if (start !== chapters[0]) {
+        playButton.querySelector("span").textContent = "from " + start.querySelector("time").textContent;
+      }
+      for (const chapter of chapters) {
+        chapter.addEventListener("click", () => playTour(chapter));
+      }
+      tour.addEventListener("timeupdate", () => {
+        const active = chapters.findLast(button => Number(button.dataset.time) <= tour.currentTime);
+        if (active && current !== active) highlight(active);
+      });
+      const feedback = list.querySelector(".share-result");
+      const copy = list.querySelector("[data-copy-chapter]");
+      let timeout;
+      copy.addEventListener("click", async () => {
+        const url = new URL(document.querySelector('link[rel="canonical"]').href);
+        const chapter = current;
+        url.searchParams.set("chapter", chapter.dataset.chapter);
+        clearTimeout(timeout);
+        try {
+          await copyText(url.href);
+          feedback.textContent = "Link copied for " + chapter.querySelector("time").textContent;
+          timeout = setTimeout(() => { feedback.textContent = ""; }, 2800);
+        } catch {
+          feedback.textContent = url.href;
+        }
+      });
+    }
+    heroLink?.addEventListener("click", () => playTour());
+    playButton.addEventListener("click", () => playTour(start));
     tour.addEventListener("ended", () => {
       tour.controls = false;
       playButton.hidden = false;

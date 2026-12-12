@@ -10,7 +10,8 @@
     "dev": "vercel dev",
     "deploy": "vercel --prod",
     "init-db": "node --env-file-if-exists=.env scripts/init-db.mjs",
-    "test": "node scripts/e2e-check.mjs",
+    "test": "node scripts/social.mjs && node scripts/e2e-check.mjs",
+    "build:social": "node scripts/build-social.cjs",
     "preview": "node scripts/preview.mjs",
     "mock": "MOCK_FRESH=1 node scripts/mock-server.mjs"
   },
