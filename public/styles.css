@@ -217,3 +217,22 @@ tbody tr:hover { background:#f7f8ff; }
   .chapter-list button { display:grid; padding:8px; gap:4px; font-size:13px; }
   .chapter-list time { font-size:12px; }
 }
+
+/* A card uses only the public row the visitor picked. */
+.col-share button { color:var(--blue); font-size:13px; padding:6px 11px; min-height:36px; }
+[data-rank-card] { width:min(690px,calc(100% - 24px)); padding:clamp(14px,3vw,26px); border:none; border-radius:20px; color:var(--ink); box-shadow:0 25px 70px #10152e44; }
+[data-rank-card]::backdrop { background:#060b24b8; }
+[data-rank-card] canvas { display:block; width:100%; border-radius:13px; margin:16px 0; }
+[data-rank-card] p { color:var(--muted); font-size:14px; margin-bottom:16px; }
+[data-rank-card] form,[data-rank-card] > div { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+[data-rank-card] h2 { font-size:clamp(17px,4vw,23px); flex:1; }
+[data-rank-card] [data-open-x] { margin-left:auto; }
+[data-rank-card] [data-save-card] { color:var(--ink); background:white; border-color:var(--line); }
+[data-rank-card] [data-save-card]:hover { background:#e9edff; }
+@media(max-width:760px) {
+  .col-share { grid-column:1/-1; }
+  .col-share button { width:100%; }
+}
+@media(max-width:560px) {
+  [data-rank-card] > div > * { flex:auto; padding:7px; font-size:13px; }
+}

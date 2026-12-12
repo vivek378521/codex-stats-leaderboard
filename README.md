@@ -13,6 +13,12 @@ codex-stats (local Python)            this app                     Turso
   GET /api/leaderboard  ◀──  renders the board
 ```
 
+## Rank cards
+
+Choose **Share** on any row to preview a snapshot of that entry's global rank and usage. The browser builds the PNG from the public leaderboard response. Copy it or download it, then add it to the draft opened by **Open X draft**. The draft links to the leaderboard filtered by the public name. Multiple entries can use the same name.
+
+With the sample preview running and Playwright installed, run `node scripts/check-cards.cjs` to check filtered ranks, downloads and pagination on desktop and mobile.
+
 ## Dashboard demo
 
 The homepage links to `public/demo.html`, a standalone report with fictional sessions. To refresh it, use the two repositories side by side and run the following from the codex-stats checkout.
@@ -35,7 +41,7 @@ The silent 24-second walkthrough uses only the generated demo. The player loads 
 node scripts/build-tour.cjs
 ```
 
-Check the six scenes and the text description in `public/index.html` when the demo data or layout changes.
+Check the six scenes and the text description in `public/index.html` and `public/tour.html` when the demo data or layout changes.
 
 ## One-line runner
 

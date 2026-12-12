@@ -141,6 +141,13 @@ function render(payload) {
     cell(row, numberFormat.format(entry.requests), "col-num col-extra", "Requests");
     cell(row, numberFormat.format(entry.sessions), "col-num col-extra", "Sessions");
     cell(row, formatCost(entry.costUsd), "col-num col-cost", "Est. cost");
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = "Share";
+    button.setAttribute("aria-label", "Share rank card for " + entry.username);
+    button.setAttribute("aria-haspopup", "dialog");
+    button.onclick = () => rankCard.show(entry,total);
+    cell(row, "", "col-share", "Card").append(button);
     rowsBody.appendChild(row);
   }
   emptyNote.hidden = entries.length > 0;
@@ -194,5 +201,7 @@ reset.onclick = () => { search.value = agent.value = ""; filter(); search.focus(
 refreshButton.onclick = () => load();
 prev.onclick = () => load(Math.max(0,offset-limit));
 next.onclick = () => load(offset+limit);
+search.value = (new URLSearchParams(location.search).get("q") || "").slice(0,64);
+reset.hidden = !search.value;
 load();
-setInterval(() => { if (!document.hidden && !pending) load(); }, 30000);
+setInterval(() => { if (!document.hidden && !pending && !rankCard.open) load(); }, 30000);

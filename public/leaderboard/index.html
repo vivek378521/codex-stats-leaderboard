@@ -94,6 +94,7 @@
                 <th class="col-num col-extra">Requests</th>
                 <th class="col-num col-extra">Sessions</th>
                 <th class="col-num col-cost">Est. cost</th>
+                <th>Card</th>
               </tr>
             </thead>
             <tbody data-rows></tbody>
@@ -157,6 +158,20 @@
       <p class="footer-meta muted">Made by <a href="https://peculiarvivek.com" rel="noopener">Vivek</a>. Not affiliated with OpenAI, Anthropic, or other tool vendors.</p>
     </footer>
   </div>
+  <dialog data-rank-card aria-labelledby="card-title">
+    <form method="dialog">
+      <h2 id="card-title">Share a rank card</h2>
+      <button aria-label="Close" autofocus>✕</button>
+    </form>
+    <canvas width="1200" height="630" role="img"></canvas>
+    <p role="status"></p>
+    <div>
+      <button type="button" data-copy-card>Copy image</button>
+      <a class="button-primary" data-save-card download="codex-stats-rank.png">Download PNG</a>
+      <a class="button-primary" data-open-x target="_blank" rel="noopener noreferrer">Open X draft ↗</a>
+    </div>
+  </dialog>
+  <script src="../rank-card.js" defer></script>
   <script src="../app.js" defer></script>
   <script src="../site.js" defer></script>
 </body>

@@ -33,11 +33,14 @@ async function capture(browser) {
   await panel.locator('button[aria-label="Bar chart"]').click();
   await shot("bars");
   await panel.locator(".cost-change summary").click();
-  await page.evaluate(() => scrollTo(0,document.body.scrollHeight));
+  await panel.locator(".cost-change").evaluate(el => scrollBy(0,el.getBoundingClientRect().bottom-816));
   await page.mouse.move(0,0);
   await shot("project");
-  await page.keyboard.press("g");
-  await page.evaluate(() => scrollTo(0,0));
+  await page.locator("[data-theme-switch]").click();
+  await page.locator(".personal:visible input").fill("10");
+  await page.locator(".personal:visible input").blur();
+  await page.mouse.move(0,0);
+  await page.evaluate(() => scrollTo(0,document.body.scrollHeight));
   await shot("graphs");
   await page.locator('[data-action="open-wrapped"]').click();
   await page.locator("[data-wrapped-go]").click();
@@ -70,8 +73,8 @@ async function setup(frames) {
     "Find the day your tokens peaked.",
     "Switch to cost and compare days.",
     "See which project drove the increase.",
-    "Compare token mix and spending.",
-    "Save your all-time Token Wrapped."
+    "Check your streak and monthly forecast.",
+    "Discover your coding style in Wrapped."
   ];
   const backdrop = ctx.createLinearGradient(0,0,1440,900);
   backdrop.addColorStop(0,"#10152e");
@@ -129,7 +132,7 @@ async function setup(frames) {
       zoom=1.07;
     } else if (step===4) {
       name="graphs";
-      cy=mix(523,552,ease(u/3));
+      cy=mix(521,564,ease(u/3));
       zoom=1.07;
     } else {
       name="wrapped";
