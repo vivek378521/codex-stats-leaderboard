@@ -9,7 +9,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="codex-stats">
   <meta property="og:title" content="Where did your tokens go? · codex-stats">
-  <meta property="og:description" content="Track coding agent usage, see estimated costs and find the projects behind spending spikes. Your session history stays on your machine.">
+  <meta property="og:description" content="Track coding agent costs and preview Agent Canvas to see multiple sessions and subagents at work. Your history stays local.">
   <meta property="og:url" content="https://codex-stats-leaderboard.vercel.app/">
   <meta property="og:image" content="https://codex-stats-leaderboard.vercel.app/assets/share-home-9db4f383bd.png">
   <meta property="og:image:type" content="image/png">
@@ -18,11 +18,11 @@
   <meta property="og:image:alt" content="Where did your tokens go? The codex-stats logo beside a skyline of blue, purple and mint token stacks.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Where did your tokens go? · codex-stats">
-  <meta name="twitter:description" content="Track coding agent usage, see estimated costs and find the projects behind spending spikes. Your session history stays on your machine.">
+  <meta name="twitter:description" content="Track coding agent costs and preview Agent Canvas to see multiple sessions and subagents at work. Your history stays local.">
   <meta name="twitter:image" content="https://codex-stats-leaderboard.vercel.app/assets/share-home-9db4f383bd.png">
   <meta name="twitter:image:alt" content="Where did your tokens go? The codex-stats logo beside a skyline of blue, purple and mint token stacks.">
   <!-- /social -->
-  <meta name="description" content="codex-stats reads local session history from Codex, Claude Code, OpenCode, Hermes, and DeepSeek Harness and turns it into a private dashboard.">
+  <meta name="description" content="Track token usage and costs on your machine. Preview Agent Canvas and follow Codex and Claude Code sessions across projects.">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <meta name="theme-color" content="#10152e">
   <link rel="icon" href="./favicon.ico" sizes="any">
@@ -50,36 +50,36 @@
         <div class="hero-copy">
           <p class="eyebrow">Local analytics for coding agents</p>
           <h1>Where did your<br><em>tokens go?</em></h1>
-          <p class="lede">See what your agents cost, which projects drive spend, and how your usage changes over time. Your session history stays on your machine.</p>
+          <p class="lede">See which projects drive spend and how your usage changes. Preview Agent Canvas to follow coding sessions and subagents as they work. Your history stays on your machine.</p>
           <div class="hero-actions">
             <a class="button-primary" href="#install">Get codex-stats ↓</a>
-            <a class="button-ghost" href="#tour" data-watch>▶ &nbsp;Watch tour</a>
+            <a class="button-ghost" href="#tour" data-watch>▶ &nbsp;Watch Canvas</a>
           </div>
         </div>
         <div class="art" aria-hidden="true"><canvas width="1320" height="1000"></canvas></div>
       </section>
       <section class="preview" id="features" aria-label="Dashboard preview">
         <div class="agents"><span>Codex</span><span>Claude Code</span><span>OpenCode</span><span>Hermes</span><span>DeepSeek Harness</span></div>
-        <div class="player" id="tour">
+        <div class="player canvas-player" id="tour">
           <video controls playsinline muted preload="none" width="1440" height="900"
-                 aria-label="A 24-second silent tour of codex-stats using fictional activity"
-                 aria-describedby="tour-description" poster="./assets/usage-summary.jpg">
-            <source src="./assets/tour.mp4" type="video/mp4">
-            <source src="./assets/tour.webm" type="video/webm">
-            <a href="./assets/tour.mp4">Download the dashboard tour</a>
+                 aria-label="An 18-second silent preview of Agent Canvas with fictional sessions"
+                 aria-describedby="tour-description" poster="./assets/agent-canvas.jpg">
+            <source src="./assets/agent-canvas.mp4" type="video/mp4">
+            <source src="./assets/agent-canvas.webm" type="video/webm">
+            <a href="./assets/agent-canvas.mp4">Download the Agent Canvas preview</a>
           </video>
           <button type="button" class="play-tour" hidden>
             <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M6 3L21 12 6 21Z"/></svg>
-            Play tour <span>0:24</span>
+            Play Canvas <span>0:18</span>
           </button>
         </div>
         <div class="tour-links">
           <details>
-            <summary>Tour description</summary>
-            <p id="tour-description">In this fictional week, 18 sessions used 1,168,000 tokens. The line chart peaks at 296,000 tokens on April 19. Switching to cost and then bars shows daily spend. Expanding the comparison shows that trail-map accounts for $1.96 of the $3.20 increase. Dark mode shows a year of activity and an estimated month-end cost of $8.10. Token Wrapped reveals a coding style based on an eight-day streak.</p>
+            <summary>Video description</summary>
+            <p id="tour-description">Codex works on reading list sync while Claude Code updates a trail map. Two connected Codex subagents check for duplicate bookmarks and test offline sync. One needs input. The inspector shows its token usage and tools. After a reply in Codex, the agent resumes and both checks finish.</p>
           </details>
-          <a href="./tour">Chapters &amp; sharing ↗</a>
-          <a href="./demo.html">Try the interactive demo ↗</a>
+          <a href="./tour">Watch the dashboard tour · 24s ↗</a>
+          <a class="canvas-try" href="./demo#canvas">Try Agent Canvas ↗</a>
         </div>
       </section>
 
@@ -128,6 +128,11 @@ codex-stats</code>
             <h2 id="faq-title">Common questions</h2>
           </div>
           <div class="faq-list">
+            <details class="faq-item">
+              <summary>Can I watch several coding agents at once?</summary>
+              <p>Yes. <a href="./demo#canvas">Try Agent Canvas</a> with fictional sessions. Select Next event to see a subagent resume, then inspect its tools or drag its card. The hosted demo never connects to your computer.</p>
+              <p>Live monitoring is available in the <a href="https://github.com/vivek378521/codex-stats/blob/main/docs/agent-canvas.md">source preview</a>. Run <code>codex-stats --live</code> with that build. Canvas reads local activity through a private server on your machine. It connects children when a harness records a parent and shows Unknown when the status is unclear.</p>
+            </details>
             <details class="faq-item">
               <summary>Does it upload my code or prompts?</summary>
               <p>No. It reads local session files and writes a local HTML dashboard. If you publish to the leaderboard, only aggregate totals are sent.</p>

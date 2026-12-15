@@ -21,27 +21,32 @@ With the sample preview running and Playwright installed, run `node scripts/chec
 
 ## Dashboard demo
 
-The homepage links to `public/demo.html`, a standalone report with fictional sessions. To refresh it, use the two repositories side by side and run the following from the codex-stats checkout.
+The hosted report uses fictional sessions. Open `/demo#canvas` to see a parent, two subagents and another project. **Next event** advances a scripted sequence using the dashboard's snapshot update hook. It never connects to a local worker. The default demo still opens Summary.
+
+With the codex_stats checkout alongside this repository, run the following from this repository. Override `CODEX_STATS_CHECKOUT` and `PYTHON` for another checkout or Python 3.11+ interpreter. The media and browser checks need Playwright with Chromium and FFmpeg with libx264 and libvpx-vp9. If Playwright is installed in the sibling frontend, use `export NODE_PATH="$PWD/../codex_stats/frontend/canvas/node_modules"`.
 
 ```bash
-PYTHONPATH=src python3 scripts/build_demo.py > ../codex-stats-leaderboard/public/demo.html
-cd ../codex-stats-leaderboard
-npm run build:social
+npm run build:demo
+npm run build:canvas
+npm run test:canvas
+npm test
 ```
+
+The homepage plays an 18-second silent Canvas preview on demand. The build captures the actual dashboard with fictional data and generates the poster, MP4 and WebM in `public/assets`. Commit the generated report and media with their sources. The source preview link in the FAQ should be updated when Canvas ships in release builds.
 
 ### Social previews
 
 After regenerating the demo or updating the branding, run `npm run build:social` with Playwright and Chromium installed. This renders the cards from `scripts/social.html`, hashes their contents into the filenames and writes static Open Graph and X tags into the homepage, leaderboard, demo and tour. Commit the updated HTML and PNGs together. Run `node scripts/social.mjs` to check the cards without a browser.
 
-### Homepage tour
+### Dashboard tour
 
-The silent 24-second walkthrough uses only the generated demo. The player loads media on demand. After refreshing the demo, use Node 20+, Playwright with Chromium, and FFmpeg with libx264 and libvpx-vp9 to regenerate both formats.
+The silent 24-second walkthrough at `/tour` uses only the generated demo. The player loads media on demand. After refreshing the demo, use Node 20+, Playwright with Chromium, and FFmpeg with libx264 and libvpx-vp9 to regenerate both formats.
 
 ```sh
 node scripts/build-tour.cjs
 ```
 
-Check the six scenes and the text description in `public/index.html` and `public/tour.html` when the demo data or layout changes.
+Check the six scenes and the text description in `public/tour.html` when the demo data or layout changes.
 
 ## One-line runner
 

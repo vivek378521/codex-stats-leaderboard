@@ -20,6 +20,8 @@ codex-stats is a local-first CLI/desktop app. It does not require an account and
 
 - Reads local coding-agent session data already on the user's machine.
 - Builds a standalone local HTML dashboard (no server required to view).
+- The Agent Canvas source preview monitors multiple sessions through a private loopback server. It uses recorded parent links for subagents and marks uncertain states as Unknown.
+- Interactive Canvas demo with fictional sessions at https://codex-stats-leaderboard.vercel.app/demo#canvas
 - Shows token totals, estimated cost, model/project/branch breakdowns, trends, efficiency/waste signals, and session outcomes.
 - Generates an all-time "Token Wrapped" share card.
 - Can optionally submit aggregate all-time totals to the public leaderboard after explicit user confirmation.

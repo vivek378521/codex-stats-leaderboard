@@ -1,0 +1,107 @@
+<style>
+  .sample-strip {
+    display:flex; align-items:center; flex-wrap:wrap; gap:6px 14px;
+    margin:0 0 12px; padding:0 4px; font-size:14px; color:var(--muted);
+  }
+  .sample-strip strong {color:var(--accent); font-size:12px; letter-spacing:.08em; text-transform:uppercase}
+  .sample-strip button {margin-left:auto; background:var(--accent); color:var(--panel); border:0;
+    cursor:pointer; border-radius:9px; padding:9px 16px; font:600 13px system-ui}
+  .sample-strip button:focus-visible {outline:3px solid var(--accent); outline-offset:3px}
+  .canvas-shell {height:calc(100dvh - 182px)}
+  @media(max-width:760px) {
+    .sample-strip [role=status] {order:3; width:100%; font-size:13px}
+    .canvas-shell {height:calc(100dvh - 250px)}
+  }
+</style>
+<div class="sample-strip">
+  <strong>Fictional sessions</strong>
+  <span role="status"></span>
+  <button type="button">Next event →</button>
+</div>
+<script>
+(() => {
+  // On a narrow screen the first column alone hides both child cards.
+  // Fit once on first visit, leaving returning visitors' saved viewport intact.
+  let fit = matchMedia("(max-width:820px)").matches;
+  try {
+    if (localStorage.getItem("codex-stats-canvas-layout-v1")) fit = false;
+  } catch {}
+  const strip = document.querySelector(".sample-strip");
+  document.querySelector(".canvas-surface").prepend(strip);
+  const next = strip.querySelector("button");
+  const captions = [
+    "Codex and Claude Code are working on two projects.",
+    "Codex delegates a duplicate check to a subagent.",
+    "A second subagent starts testing offline sync.",
+    "One agent needs your input. Select “1 needs you” to find it.",
+    "You replied in Codex. The duplicate check resumes.",
+    "Both subagents finished. Inspect their tools and usage."
+  ];
+  const parent = canvasSnapshot.sessions.find(s => s.id === "codex:demo-00-0");
+  const child = canvasSnapshot.sessions.find(s => s.id === "codex:demo-00-2");
+  const claude = canvasSnapshot.sessions.find(s => s.id === "claude:demo-00-1");
+  const history = canvasSnapshot.sessions.filter(s => ![parent, child, claude].includes(s));
+  const second = { ...child, id:"codex:sample-offline", title:"Test offline sync", requests:2 };
+  // Match the Today filter in every time zone by setting the sample clock to local noon.
+  const now = new Date(2026, 3, 23, 12);
+  const shift = now - Date.parse(canvasSnapshot.generated_at);
+  const shifted = history.map(s => ({ ...s, updated_at:new Date(Date.parse(s.updated_at)+shift).toISOString(),
+    created_at:new Date(Date.parse(s.created_at)+shift).toISOString() }));
+  let stage = 3;
+  let previous = new Map();
+  function render() {
+    const at = new Date(+now + stage * 15000).toISOString();
+    function card(seed, state, tools, minutes, units) {
+      const reason = {working:"running", waiting:"input_requested", done:"task_complete"}[state];
+      const last = previous.get(seed.id);
+      if (last && last.status.state === state && last.total_tokens === units * 1000) return last;
+      const recent_tools = tools.map(name => [name, "completed"]);
+      if (state !== "done") recent_tools.at(-1)[1] = "pending";
+      return {
+        ...seed, revision:last ? last.revision + 1 : 1, updated_at:at,
+        created_at:new Date(+now - minutes*60000).toISOString(), duration_seconds:minutes*60+stage*15,
+        status:{state, reason, at, evidence:{type:"turn_signal",event:reason}},
+        latest_action:tools.at(-1).replaceAll("_"," "), tool_count:tools.length, recent_tools,
+        total_tokens:units*1000, input_tokens:units*800, cached_input_tokens:units*400, output_tokens:units*200,
+        cost_usd:null, cost_basis:"unknown"
+      };
+    }
+    const done = stage === 5;
+    const cards = [
+      card(parent, done ? "done" : "working", ["read_file", stage ? "spawn_agent" : "edit_file"], 18, 24+stage),
+      card(claude, stage >= 3 ? "done" : "working", ["Read","Edit","Bash"], 12, 16)
+    ];
+    if (stage >= 1) cards.push(card(child, done ? "done" : stage === 3 ? "waiting" : "working",
+      ["read_file", stage === 3 ? "request_user_input" : "run_tests"], 4, 3+stage));
+    if (stage >= 2) cards.push(card(second, done ? "done" : "working", ["read_file","run_tests"], 2, 2+stage));
+    previous = new Map(cards.map(s => [s.id,s]));
+    const snapshot = {...canvasSnapshot, generated_at:at, sessions:[...cards, ...shifted]};
+    window.__codexStatsCanvasApi?.updateSnapshot(snapshot);
+    if (fit) {
+      fit = false;
+      const mount = document.querySelector("[data-canvas-mount]");
+      const sizing = new MutationObserver(() => {
+        if (!mount.querySelector(".session-card")) return;
+        sizing.disconnect();
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          const buttons = mount.querySelectorAll(".canvas-toolbar-secondary button");
+          Array.from(buttons).find(b => b.textContent === "Fit")?.click();
+        }));
+      });
+      sizing.observe(mount, {childList:true, subtree:true});
+    }
+    strip.querySelector("[role=status]").textContent = captions[stage];
+    next.textContent = done ? "Restart demo ↻" : "Next event →";
+  }
+  next.addEventListener("click", () => {stage = (stage+1) % captions.length; render();});
+  const open = () => {if (location.hash === "#canvas") setActiveView("canvas")};
+  window.addEventListener("hashchange", open);
+  open();
+  // Use the app's public update hook only when this tab is actually mounted.
+  const view = new MutationObserver(() => {
+    if (document.body.dataset.view === "canvas") render();
+  });
+  view.observe(document.body, {attributes:true, attributeFilter:["data-view"]});
+  if (document.body.dataset.view === "canvas") render();
+})();
+</script>

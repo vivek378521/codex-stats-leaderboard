@@ -9,13 +9,13 @@ export const pages = {
   home: {
     file:"index.html", path:"/",
     title:"Where did your tokens go? · codex-stats",
-    description:"Track coding agent usage, see estimated costs and find the projects behind spending spikes. Your session history stays on your machine.",
+    description:"Track coding agent costs and preview Agent Canvas to see multiple sessions and subagents at work. Your history stays local.",
     alt:"Where did your tokens go? The codex-stats logo beside a skyline of blue, purple and mint token stacks."
   },
   demo: {
     file:"demo.html", path:"/demo",
     title:"Try the interactive dashboard · codex-stats",
-    description:"Explore fictional coding sessions, compare costs by project and try Token Wrapped without installing anything.",
+    description:"Explore Agent Canvas with fictional sessions, inspect a subagent and compare project costs without installing anything.",
     alt:"The codex-stats interactive demo showing a week of fictional token usage."
   },
   board: {
