@@ -72,25 +72,6 @@ h3 { font-size:25px; }
 .tour-links details { max-width:64ch; color:var(--muted); }
 .tour-links p { margin-top:10px; }
 .tour-links a { font-weight:600; }
-.canvas-player .play-tour:not([hidden]) {
-  top:12%; left:auto; right:3.4%; transform:translateY(-50%);
-  font-size:clamp(14px,1.6vw,18px); padding:11px 21px; gap:9px;
-  background:var(--aqua); color:var(--navy); border:0;
-}
-.canvas-player .play-tour:hover:not([hidden]) { background:white; }
-.canvas-player .play-tour :is(svg,span) { color:inherit; }
-.canvas-player .play-tour span { border-left:1px solid #10152e33; padding-left:10px; }
-.tour-links .canvas-try {
-  display:inline-flex; align-items:center; justify-content:center; min-height:44px;
-  padding:10px 20px; border-radius:10px; background:var(--blue); color:white;
-}
-.tour-links .canvas-try:hover { text-decoration:none; background:#3644dc; }
-@media(max-width:760px) {
-  .canvas-player .play-tour:not([hidden]) { top:88%; right:50%; transform:translate(50%,-50%); padding:9px 16px; }
-  .canvas-player .play-tour svg { width:16px; height:16px; }
-  .preview .tour-links { flex-direction:column-reverse; align-items:center; gap:14px; }
-  .preview .tour-links .canvas-try { width:100%; }
-}
 .install-section,.faq-section { padding:86px 0; }
 .install-split { grid-template-columns:1.35fr 1fr; }
 .install-split > * { min-width:0; }

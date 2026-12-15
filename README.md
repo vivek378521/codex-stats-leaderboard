@@ -21,7 +21,7 @@ With the sample preview running and Playwright installed, run `node scripts/chec
 
 ## Dashboard demo
 
-The hosted report uses fictional sessions. Open `/demo#canvas` to see a parent, two subagents and another project. **Next event** advances a scripted sequence using the dashboard's snapshot update hook. It never connects to a local worker. The default demo still opens Summary.
+The hosted report uses fictional sessions. Open `/demo#canvas` to see a parent, two subagents and another project. **Play** replays six scripted events through the dashboard's snapshot update hook. Pause or move between events to inspect a session. It never connects to a local worker. The default demo still opens Summary.
 
 With the codex_stats checkout alongside this repository, run the following from this repository. Override `CODEX_STATS_CHECKOUT` and `PYTHON` for another checkout or Python 3.11+ interpreter. The media and browser checks need Playwright with Chromium and FFmpeg with libx264 and libvpx-vp9. If Playwright is installed in the sibling frontend, use `export NODE_PATH="$PWD/../codex_stats/frontend/canvas/node_modules"`.
 
@@ -32,7 +32,9 @@ npm run test:canvas
 npm test
 ```
 
-The homepage plays an 18-second silent Canvas preview on demand. The build captures the actual dashboard with fictional data and generates the poster, MP4 and WebM in `public/assets`. Commit the generated report and media with their sources. The source preview link in the FAQ should be updated when Canvas ships in release builds.
+The homepage shows a linked Canvas sample and interactive usage, cost, activity and Wrapped previews. The values in `public/home.js` and `public/index.html` match the April 17–23 sample and its activity history. Check these against the fixture if the sample week changes.
+
+The 32-second silent walkthrough opens on demand or at `/#walkthrough`. Visitors can seek to any of six topics. The demo supports direct links for Canvas cards (`#parent`, `#waiting`, `#offline`) and dashboard sections (`#usage`, `#cost`, `#projects`, `#activity`, `#wrapped`, `#graphs`, `#stats`). The build captures the actual dashboard with fictional data and generates the poster, MP4 and WebM in `public/assets`. Commit the generated report and media with their sources. The source preview link in the FAQ should be updated when Canvas ships in release builds.
 
 ### Social previews
 

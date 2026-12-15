@@ -8,9 +8,9 @@ const origin = "https://codex-stats-leaderboard.vercel.app";
 export const pages = {
   home: {
     file:"index.html", path:"/",
-    title:"Where did your tokens go? · codex-stats",
+    title:"All your agents. One dashboard. · codex-stats",
     description:"Track coding agent costs and preview Agent Canvas to see multiple sessions and subagents at work. Your history stays local.",
-    alt:"Where did your tokens go? The codex-stats logo beside a skyline of blue, purple and mint token stacks."
+    alt:"All your agents. One dashboard. A skyline of blue, purple and mint token stacks."
   },
   demo: {
     file:"demo.html", path:"/demo",

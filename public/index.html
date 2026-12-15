@@ -8,19 +8,19 @@
   <link rel="canonical" href="https://codex-stats-leaderboard.vercel.app/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="codex-stats">
-  <meta property="og:title" content="Where did your tokens go? · codex-stats">
+  <meta property="og:title" content="All your agents. One dashboard. · codex-stats">
   <meta property="og:description" content="Track coding agent costs and preview Agent Canvas to see multiple sessions and subagents at work. Your history stays local.">
   <meta property="og:url" content="https://codex-stats-leaderboard.vercel.app/">
-  <meta property="og:image" content="https://codex-stats-leaderboard.vercel.app/assets/share-home-9db4f383bd.png">
+  <meta property="og:image" content="https://codex-stats-leaderboard.vercel.app/assets/share-home-a18462bc1d.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Where did your tokens go? The codex-stats logo beside a skyline of blue, purple and mint token stacks.">
+  <meta property="og:image:alt" content="All your agents. One dashboard. A skyline of blue, purple and mint token stacks.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Where did your tokens go? · codex-stats">
+  <meta name="twitter:title" content="All your agents. One dashboard. · codex-stats">
   <meta name="twitter:description" content="Track coding agent costs and preview Agent Canvas to see multiple sessions and subagents at work. Your history stays local.">
-  <meta name="twitter:image" content="https://codex-stats-leaderboard.vercel.app/assets/share-home-9db4f383bd.png">
-  <meta name="twitter:image:alt" content="Where did your tokens go? The codex-stats logo beside a skyline of blue, purple and mint token stacks.">
+  <meta name="twitter:image" content="https://codex-stats-leaderboard.vercel.app/assets/share-home-a18462bc1d.png">
+  <meta name="twitter:image:alt" content="All your agents. One dashboard. A skyline of blue, purple and mint token stacks.">
   <!-- /social -->
   <meta name="description" content="Track token usage and costs on your machine. Preview Agent Canvas and follow Codex and Claude Code sessions across projects.">
   <meta name="robots" content="index,follow,max-image-preview:large">
@@ -28,8 +28,9 @@
   <link rel="icon" href="./favicon.ico" sizes="any">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./home.css">
 </head>
-<body>
+<body class="home">
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="page">
     <header class="site-header">
@@ -38,7 +39,8 @@
         <span class="brand-name">codex-stats</span>
       </a>
       <nav class="site-nav" aria-label="Primary">
-        <a href="./demo.html">Demo</a>
+        <a href="#features">Features</a>
+        <a href="./demo">Demo</a>
         <a href="#install">Install</a>
         <a href="./leaderboard/">Leaderboard</a>
         <a href="https://github.com/vivek378521/codex-stats" rel="noopener">GitHub ↗</a>
@@ -46,43 +48,119 @@
     </header>
 
     <main id="main">
-      <section class="hero-split">
+      <section class="hero-split" aria-labelledby="hero-title">
         <div class="hero-copy">
           <p class="eyebrow">Local analytics for coding agents</p>
-          <h1>Where did your<br><em>tokens go?</em></h1>
-          <p class="lede">See which projects drive spend and how your usage changes. Preview Agent Canvas to follow coding sessions and subagents as they work. Your history stays on your machine.</p>
+          <h1 id="hero-title">All your agents.<br><em>One dashboard.</em></h1>
+          <p class="lede">Follow active sessions, see which projects use the most tokens, and track costs across five coding tools. Your history stays on your machine.</p>
           <div class="hero-actions">
-            <a class="button-primary" href="#install">Get codex-stats ↓</a>
-            <a class="button-ghost" href="#tour" data-watch>▶ &nbsp;Watch Canvas</a>
+            <a class="button-primary" href="./demo">Try the demo <span aria-hidden="true">↗</span></a>
+            <a class="button-ghost" href="#install">Get codex-stats ↓</a>
           </div>
+          <a class="film-link" href="./assets/agent-canvas.mp4" data-film><span aria-hidden="true">▶</span> Watch the walkthrough <time>0:32</time></a>
         </div>
-        <div class="art" aria-hidden="true"><canvas width="1320" height="1000"></canvas></div>
+        <div id="tour" class="branch">
+          <div class="branch-heading"><strong>Agent Canvas</strong><span>Sample run</span></div>
+          <div class="branch-graph">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M42 50 C53 50 47 24 58 24 M42 50 C53 50 47 76 58 76"/>
+              <path class="travel" d="M42 50 C53 50 47 24 58 24 M42 50 C53 50 47 76 58 76"/>
+            </svg>
+            <a class="run parent" href="./demo#parent">
+              <div><i class="robot" aria-hidden="true"></i><strong>Codex</strong></div>
+              <b>Add reading list sync</b>
+              <div><span>Working</span><small>27k tokens</small></div>
+            </a>
+            <a class="run waiting" href="./demo#waiting">
+              <div><i class="robot" aria-hidden="true"></i><strong>Subagent</strong></div>
+              <b>Check duplicates</b>
+              <div><span>Needs you</span><small>6k tokens</small></div>
+            </a>
+            <a class="run offline" href="./demo#offline">
+              <div><i class="robot" aria-hidden="true"></i><strong>Subagent</strong></div>
+              <b>Test offline sync</b>
+              <div><span>Working</span><small>5k tokens</small></div>
+            </a>
+          </div>
+          <div class="branch-footer"><span>Choose a card to inspect it</span><a class="canvas-try" href="./demo#canvas">Open Canvas ↗</a></div>
+        </div>
       </section>
-      <section class="preview" id="features" aria-label="Dashboard preview">
-        <div class="agents"><span>Codex</span><span>Claude Code</span><span>OpenCode</span><span>Hermes</span><span>DeepSeek Harness</span></div>
-        <div class="player canvas-player" id="tour">
-          <video controls playsinline muted preload="none" width="1440" height="900"
-                 aria-label="An 18-second silent preview of Agent Canvas with fictional sessions"
-                 aria-describedby="tour-description" poster="./assets/agent-canvas.jpg">
-            <source src="./assets/agent-canvas.mp4" type="video/mp4">
-            <source src="./assets/agent-canvas.webm" type="video/webm">
-            <a href="./assets/agent-canvas.mp4">Download the Agent Canvas preview</a>
-          </video>
-          <button type="button" class="play-tour" hidden>
-            <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M6 3L21 12 6 21Z"/></svg>
-            Play Canvas <span>0:18</span>
-          </button>
-        </div>
-        <div class="tour-links">
-          <details>
-            <summary>Video description</summary>
-            <p id="tour-description">Codex works on reading list sync while Claude Code updates a trail map. Two connected Codex subagents check for duplicate bookmarks and test offline sync. One needs input. The inspector shows its token usage and tools. After a reply in Codex, the agent resumes and both checks finish.</p>
-          </details>
-          <a href="./tour">Watch the dashboard tour · 24s ↗</a>
-          <a class="canvas-try" href="./demo#canvas">Try Agent Canvas ↗</a>
-        </div>
-      </section>
+      <div class="agents" aria-label="Supported tools"><span>Codex</span><span>Claude Code</span><span>OpenCode</span><span>Hermes</span><span>DeepSeek Harness</span></div>
 
+      <dialog id="film" aria-label="Product walkthrough">
+        <div class="film-bar"><strong>Product walkthrough</strong><button type="button" aria-label="Close video">×</button></div>
+        <video controls playsinline muted preload="none" width="1440" height="900" poster="./assets/agent-canvas.jpg"
+               aria-label="A 32-second silent product walkthrough" aria-describedby="film-description">
+          <source src="./assets/agent-canvas.mp4" type="video/mp4">
+          <source src="./assets/agent-canvas.webm" type="video/webm">
+          <a href="./assets/agent-canvas.mp4">Download the walkthrough</a>
+        </video>
+        <div class="film-steps" aria-label="Jump to a scene">
+          <button data-seek="0">Canvas</button><button data-seek="6">Input requests</button>
+          <button data-seek="18">Tokens</button><button data-seek="21.5">Projects</button>
+          <button data-seek="25">Activity</button><button data-seek="28.5">Wrapped</button>
+        </div>
+        <details><summary>Video description</summary>
+          <p id="film-description">Codex delegates two checks while Claude Code updates a map. A subagent needs input. Its inspector shows a pending tool call. After a reply in Codex both checks finish. A week of sample history shows a 296,000-token peak, two projects’ estimated costs, an eight-day streak, and a Token Wrapped card.</p>
+        </details>
+      </dialog>
+
+      <section class="explore" id="features" aria-labelledby="explore-title">
+        <div class="explore-heading">
+          <div><p class="eyebrow">Explore sample data</p><h2 id="explore-title">Where did your tokens go?</h2></div>
+          <a href="./tour">Dashboard tour · 24s ↗</a>
+        </div>
+        <div class="feature-grid">
+          <article class="feature usage">
+            <h3><a href="./demo#usage">Daily usage <span>↗</span></a></h3>
+            <p>Compare tokens, estimated cost and requests.</p>
+            <div class="metrics" aria-label="Chart metric" role="group" hidden>
+              <button data-metric="tokens" aria-pressed="true">Tokens</button>
+              <button data-metric="cost" aria-pressed="false">Est. cost</button>
+              <button data-metric="requests" aria-pressed="false">Requests</button>
+            </div>
+            <div class="metric-value"><strong>1,168,000</strong><span>Apr 17 – 23</span></div>
+            <div class="spark">
+              <svg aria-hidden="true" viewBox="0 0 600 130" preserveAspectRatio="none">
+                <defs><linearGradient id="wash" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#6677ff" stop-opacity=".36"/><stop offset="1" stop-color="#6677ff" stop-opacity=".02"/></linearGradient></defs>
+                <path stroke="#e3e7f2" stroke-dasharray="5 6" d="M0 12H600 M0 66H600 M0 120H600"/>
+                <path fill="url(#wash)" data-area d="M0 88L100 57L200 12L300 106L400 15L500 51L600 97V130H0Z"/>
+                <path fill="none" stroke="#5363ee" stroke-width="3" vector-effect="non-scaling-stroke" data-curve d="M0 88L100 57L200 12L300 106L400 15L500 51L600 97"/>
+              </svg>
+              <div class="points"></div>
+            </div>
+            <div class="dates" aria-hidden="true"><span>Fri</span><span>Sat</span><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span></div>
+          </article>
+          <article class="feature projects">
+            <h3><a href="./demo#projects">Project costs <span>↗</span></a></h3>
+            <p>See where the week’s estimated $3.55 went.</p>
+            <div class="split-key" aria-hidden="true"><i></i><i></i><i></i></div>
+            <dl>
+              <div><dt>trail-map</dt><dd>760k tokens</dd><dd>$2.31</dd></div>
+              <div><dt>notebook</dt><dd>248k tokens</dd><dd>$0.75</dd></div>
+              <div><dt>book-club</dt><dd>160k tokens</dd><dd>$0.49</dd></div>
+            </dl>
+            <a href="./demo#cost">See daily spend ↗</a>
+          </article>
+          <article class="feature rhythm">
+            <h3><a href="./demo#activity">Activity &amp; forecast <span>↗</span></a></h3>
+            <p>Explore your streak and monthly spending pace.</p>
+            <div class="year-sample" aria-label="Last 24 weeks of sample activity" role="img">
+              <i></i><i data-level="1"></i><i></i><i data-level="4"></i><i data-level="1"></i><i></i><i data-level="1"></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i data-level="3"></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i data-level="1"></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="3"></i><i></i><i data-level="1"></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i></i><i data-level="1"></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i data-level="1"></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i></i><i data-level="1"></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="4"></i><i></i><i></i><i data-level="1"></i><i data-level="1"></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i></i><i data-level="4"></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i data-level="2"></i><i></i><i data-level="1"></i><i data-level="1"></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i></i><i data-level="1"></i><i data-level="2"></i><i></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i data-level="1"></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i></i><i data-level="1"></i><i data-level="1"></i><i data-level="4"></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="4"></i><i data-level="1"></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i></i><i data-level="1"></i><i data-level="1"></i><i></i><i data-level="2"></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i data-level="1"></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i></i><i data-level="1"></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i data-level="3"></i><i data-level="2"></i><i data-level="3"></i><i data-level="1"></i><i data-level="4"></i><i data-level="2"></i><i data-level="3"></i>
+            </div>
+            <div class="rhythm-foot"><div><strong>8 days</strong>Current streak</div><div><strong>$8.10</strong>April forecast</div></div>
+          </article>
+          <article class="feature personality">
+            <h3><a href="./demo#wrapped">Token Wrapped <span>↗</span></a></h3>
+            <p>Get a shareable card from your all-time stats.</p>
+            <div class="wrapped-art art">
+              <canvas width="1320" height="1000" aria-hidden="true"></canvas>
+              <div><small>Coding style</small><strong>The Regular</strong><span>10.28M tokens · 234 sessions</span></div>
+            </div>
+          </article>
+        </div>
+        <div class="more-reports"><a href="./demo#graphs">Charts &amp; trends ↗</a><a href="./demo#stats">Session stats ↗</a><a href="./leaderboard/">Public leaderboard ↗</a></div>
+      </section>
       <section class="install-section" id="install" aria-labelledby="install-title">
         <div class="install-split">
           <div class="install-copy">
@@ -130,7 +208,7 @@ codex-stats</code>
           <div class="faq-list">
             <details class="faq-item">
               <summary>Can I watch several coding agents at once?</summary>
-              <p>Yes. <a href="./demo#canvas">Try Agent Canvas</a> with fictional sessions. Select Next event to see a subagent resume, then inspect its tools or drag its card. The hosted demo never connects to your computer.</p>
+              <p>Yes. <a href="./demo#canvas">Try Agent Canvas</a> with fictional sessions. Press Play to advance through the sample run, inspect a tool call or drag a card. The hosted demo never connects to your computer.</p>
               <p>Live monitoring is available in the <a href="https://github.com/vivek378521/codex-stats/blob/main/docs/agent-canvas.md">source preview</a>. Run <code>codex-stats --live</code> with that build. Canvas reads local activity through a private server on your machine. It connects children when a harness records a parent and shows Unknown when the status is unclear.</p>
             </details>
             <details class="faq-item">
@@ -170,5 +248,6 @@ codex-stats</code>
   </div>
   <script src="./skyline.js" defer></script>
   <script src="./site.js" defer></script>
+  <script src="./home.js" defer></script>
 </body>
 </html>

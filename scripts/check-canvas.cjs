@@ -11,7 +11,7 @@ async function main() {
   for (const type of ["mp4","webm"]) {
     const length = execFileSync("ffprobe",["-v","error","-show_entries","format=duration",
       "-of","csv=p=0",resolve(root,"assets/agent-canvas."+type)]);
-    assert(Math.abs(Number(length)-18)<.1);
+    assert(Math.abs(Number(length)-32)<.1);
   }
   const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
   try {
@@ -29,9 +29,33 @@ async function main() {
       await fits();
       const link=page.locator(".canvas-try");
       assert.equal(await link.getAttribute("href"),"./demo#canvas");
-      await page.locator(width===390?".play-tour":"[data-watch]").click();
+      await page.locator('[data-metric="cost"]').click();
+      assert.equal(await page.locator(".metric-value strong").innerText(),"$3.55");
+      await page.locator('[data-metric="requests"]').click();
+      assert.equal(await page.locator(".metric-value strong").innerText(),"202");
+      await page.locator(".points button").nth(2).focus();
+      assert.equal(await page.locator(".metric-value strong").innerText(),"52");
+      await page.locator("[data-film]").click();
       await page.waitForFunction(()=>document.querySelector("video").currentTime>0);
-      assert.equal(Math.round(await page.locator("video").evaluate(v=>v.duration)),18);
+      assert.equal(Math.round(await page.locator("video").evaluate(v=>v.duration)),32);
+      await page.locator('[data-seek="25"]').click();
+      await page.waitForFunction(()=>document.querySelector("video").currentTime>=25);
+      await page.keyboard.press("Escape");
+      await page.waitForFunction(()=>document.querySelector("video").paused);
+      const samples = await page.locator("main a[href^='./demo#']").evaluateAll(links=>links.map(a=>a.hash));
+      for (const hash of samples.filter(hash=>hash!=="#canvas")) {
+        await page.goto(url("demo.html")+"?view="+hash.slice(1)+hash);
+        const selector = {
+          "#parent":".canvas-inspector", "#waiting":".canvas-inspector", "#offline":".canvas-inspector",
+          "#cost":".window.is-active .trend", "#usage":".window.is-active .trend",
+          "#projects":".window.is-active .compare", "#activity":".personal:not([hidden]) .calendar",
+          "#wrapped":"[data-wrapped-reveal]", "#graphs":'body[data-view="visual"]', "#stats":'body[data-view="stats"]'
+        }[hash];
+        await page.locator(selector).first().waitFor();
+        if(hash === "#cost") assert.equal(await page.locator(".window.is-active .trend select").inputValue(),"estimated_cost_usd");
+        if(hash === "#offline") assert.match(await page.locator(".inspector-head").innerText(), /Test offline sync/);
+        if(hash === "#waiting") assert.match(await page.locator(".inspector-head").innerText(), /Check duplicate bookmarks/);
+      }
       await page.goto(url("demo.html")+"#canvas");
       await page.locator(".canvas-attention").waitFor();
       await fits();
@@ -41,7 +65,7 @@ async function main() {
       await page.getByRole("tab",{name:"Tools"}).click();
       await page.getByText("request_user_input",{exact:false}).first().waitFor();
       await page.keyboard.press("Escape");
-      const next=page.locator(".sample-strip button");
+      const next=page.locator(".sample-strip .next");
       await next.click();
       await page.locator(".canvas-attention").waitFor({state:"detached"});
       await next.click();
@@ -52,6 +76,11 @@ async function main() {
       }
       await next.click();
       assert.equal(await page.locator(".canvas-session-list option").count(),3);
+      await page.locator(".sample-strip .play").click();
+      await page.waitForFunction(()=>document.querySelector(".sample-strip .position").textContent==="2 / 6");
+      await page.locator(".sample-strip .play").click();
+      await page.locator(".sample-strip .back").click();
+      assert.equal(await page.locator(".sample-strip .position").innerText(),"1 / 6");
       await page.goto(url("demo.html")+"?overview");
       assert.equal(await page.locator("body").getAttribute("data-view"),"summary");
       await page.locator('[data-view-button="canvas"]').click();
@@ -62,6 +91,14 @@ async function main() {
       assert.deepEqual(errors,[]);
       console.log("Passed homepage, video, simulated sessions and tour at",width);
       await page.close();
+    }
+    const probe = await browser.newPage();
+    for(const width of [320,560,768,900,1060,1440]) {
+      await probe.setViewportSize({width,height:900});
+      await probe.goto(url("index.html"));
+      assert(await probe.evaluate(()=>document.documentElement.scrollWidth <= innerWidth), "Overflow at "+width);
+      const bounds = await probe.locator(".run").evaluateAll(cards=>cards.map(c=>c.getBoundingClientRect().toJSON()));
+      assert(bounds[1].bottom < bounds[2].top && bounds[0].right < bounds[1].left, "Overlapping nodes at "+width);
     }
   } finally {
     await browser.close();

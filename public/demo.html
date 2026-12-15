@@ -20320,10 +20320,28 @@ Error generating stack: `+i.message+`
     margin:0 0 12px; padding:0 4px; font-size:14px; color:var(--muted);
   }
   .sample-strip strong {color:var(--accent); font-size:12px; letter-spacing:.08em; text-transform:uppercase}
-  .sample-strip button {margin-left:auto; background:var(--accent); color:var(--panel); border:0;
+  .sample-strip .steps {display:flex; align-items:center; gap:6px; margin-left:auto}
+  .sample-strip button { background:var(--accent); color:var(--panel); border:0;
     cursor:pointer; border-radius:9px; padding:9px 16px; font:600 13px system-ui}
+  .sample-strip .back, .sample-strip .play {background:var(--panel); box-shadow:inset 0 0 0 1px var(--line); color:var(--ink)}
+  .sample-strip .back {font-size:16px; line-height:16px; padding-inline:12px}
+  .sample-strip :disabled {opacity:.5; cursor:default}
+  .sample-strip [role=status] {flex:1; min-width:170px}
+  .sample-strip .position {font:600 12px ui-monospace,monospace; margin-right:4px}
   .sample-strip button:focus-visible {outline:3px solid var(--accent); outline-offset:3px}
   .canvas-shell {height:calc(100dvh - 182px)}
+  @media(max-width:830px) {
+    .sample-strip {gap:8px; font-size:13px}
+    .sample-strip strong {font-size:10px}
+    .sample-strip .steps {gap:5px}
+    .sample-strip button {padding:9px 10px}
+    .sample-strip [role=status] {flex-basis:100%}
+  }
+  @media(max-width:465px) {
+    .sample-strip strong {width:100%}
+    .sample-strip .steps {margin:0; width:100%}
+    .sample-strip .position {margin-right:auto}
+  }
   @media(max-width:760px) {
     .sample-strip [role=status] {order:3; width:100%; font-size:13px}
     .canvas-shell {height:calc(100dvh - 250px)}
@@ -20332,7 +20350,12 @@ Error generating stack: `+i.message+`
 <div class="sample-strip">
   <strong>Fictional sessions</strong>
   <span role="status"></span>
-  <button type="button">Next event →</button>
+  <div class="steps">
+    <span class="position"></span>
+    <button type="button" class="back" aria-label="Previous event">←</button>
+    <button type="button" class="play">Play</button>
+    <button type="button" class="next">Next event →</button>
+  </div>
 </div>
 <script>
 (() => {
@@ -20344,7 +20367,15 @@ Error generating stack: `+i.message+`
   } catch {}
   const strip = document.querySelector(".sample-strip");
   document.querySelector(".canvas-surface").prepend(strip);
-  const next = strip.querySelector("button");
+  const next = strip.querySelector(".next");
+  const back = strip.querySelector(".back");
+  const play = strip.querySelector(".play");
+  let timer;
+  function pause() {
+    clearInterval(timer);
+    timer = null;
+    play.textContent = "Play";
+  }
   const captions = [
     "Codex and Claude Code are working on two projects.",
     "Codex delegates a duplicate check to a subagent.",
@@ -20363,7 +20394,8 @@ Error generating stack: `+i.message+`
   const shift = now - Date.parse(canvasSnapshot.generated_at);
   const shifted = history.map(s => ({ ...s, updated_at:new Date(Date.parse(s.updated_at)+shift).toISOString(),
     created_at:new Date(Date.parse(s.created_at)+shift).toISOString() }));
-  let stage = 3;
+  let stage = location.hash === "#story" ? 0 : 3;
+  let fresh = true;
   let previous = new Map();
   function render() {
     const at = new Date(+now + stage * 15000).toISOString();
@@ -20407,15 +20439,63 @@ Error generating stack: `+i.message+`
       sizing.observe(mount, {childList:true, subtree:true});
     }
     strip.querySelector("[role=status]").textContent = captions[stage];
+    strip.querySelector(".position").textContent = (stage+1)+" / "+captions.length;
+    back.disabled = !stage;
+    if (done) pause();
     next.textContent = done ? "Restart demo ↻" : "Next event →";
   }
-  next.addEventListener("click", () => {stage = (stage+1) % captions.length; render();});
-  const open = () => {if (location.hash === "#canvas") setActiveView("canvas")};
+  next.addEventListener("click", () => { pause(); fresh=false; stage = (stage+1) % captions.length; render(); });
+  back.addEventListener("click", () => { pause(); fresh=false; stage--; render(); });
+  play.addEventListener("click", () => {
+    if (timer) { pause(); return; }
+    if (fresh || stage === captions.length-1) {stage=0; render();}
+    fresh=false;
+    play.textContent = "Pause";
+    timer = setInterval(() => {stage++; render()}, 3400);
+  });
+  document.addEventListener("visibilitychange", () => {if (document.hidden) pause()});
+  const open = () => {
+    const id = location.hash.slice(1);
+    if (["canvas","story","waiting","offline","parent"].includes(id)) {
+      setActiveView("canvas");
+      if (["waiting","offline","parent"].includes(id)) {
+        const pick = id === "waiting" ? child : id === "offline" ? second : parent;
+        const select = () => {
+          const list = document.querySelector(".canvas-session-list select");
+          if (!list || !Array.from(list.options).some(o=>o.value===pick.id)) return false;
+          list.value = pick.id;
+          list.dispatchEvent(new Event("change", {bubbles:true}));
+          return true;
+        };
+        const watcher = new MutationObserver(() => { if (select()) watcher.disconnect(); });
+        watcher.observe(document.querySelector("[data-canvas-mount]"),{childList:true,subtree:true});
+        setTimeout(() => watcher.disconnect(),3500);
+        if (select()) watcher.disconnect();
+      }
+      return;
+    }
+    if (!["usage","cost","projects","activity","wrapped","graphs","stats"].includes(id)) return;
+    setActiveView(id==="graphs"?"visual":id==="stats"?"stats":"summary");
+    if (id==="wrapped") {
+      document.querySelector('[data-action="open-wrapped"]').click();
+      document.querySelector("[data-wrapped-go]").click();
+      return;
+    }
+    if (id==="graphs" || id==="stats") return;
+    const active = document.querySelector(".window.is-active");
+    const metric = active.querySelector(".trend select");
+    metric.value = id === "cost" ? "estimated_cost_usd" : "total_tokens";
+    metric.dispatchEvent(new Event("change", {bubbles:true}));
+    const target = id==="activity" ? document.querySelector(".personal:not([hidden]) .calendar")
+      : active.querySelector(id==="projects"?".compare":".trend");
+    requestAnimationFrame(()=>target?.scrollIntoView({block:"center"}));
+  };
   window.addEventListener("hashchange", open);
   open();
   // Use the app's public update hook only when this tab is actually mounted.
   const view = new MutationObserver(() => {
     if (document.body.dataset.view === "canvas") render();
+    else pause();
   });
   view.observe(document.body, {attributes:true, attributeFilter:["data-view"]});
   if (document.body.dataset.view === "canvas") render();
