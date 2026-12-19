@@ -233,6 +233,8 @@ check("offset respected", paged.body?.entries?.[0]?.rank === 2, JSON.stringify(p
 check("token total includes every page", paged.body?.totalTokens === 30000);
 check("agent mix includes every page", paged.body?.byAgent?.opencode === 20100 && paged.body?.byAgent?.claude === 9000);
 const filtered = await callLeaderboard({ q: "BO", agent: "claude" });
+check("global thresholds ignore filters", filtered.body?.thresholds?.p50 === 9000 &&
+  filtered.body?.thresholds?.p90 === 21000 && filtered.body?.thresholds?.p99 === 21000);
 check("filtered result keeps global rank", filtered.body?.matches === 1 && filtered.body?.entries[0]?.rank === 2);
 check("search preserves board totals", filtered.body?.total === 2 && filtered.body?.totalTokens === 30000);
 const absent = await callLeaderboard({ q: "bob", agent: "codex" });

@@ -126,7 +126,38 @@ function drawMix(byAgent, total) {
   if (!track.childElementCount) legend.textContent = "No agent data yet";
 }
 
+const benchmark = document.querySelector("[data-benchmark]");
+const privateTotal = document.querySelector("#private-total");
+const result = benchmark.querySelector("output");
+let cutoffs;
+function compareUsage() {
+  const text = privateTotal.value.trim();
+  result.textContent = "";
+  if (!cutoffs || !text) return;
+  const total = Number(text.replaceAll(",", ""));
+  if (!/^(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)$/.test(text) || !Number.isSafeInteger(total)) {
+    result.textContent = "Enter a whole number of tokens.";
+    return;
+  }
+  const bands = [["p99","99th percentile"],["p90","90th percentile"],["p50","median"]];
+  const match = bands.find(([key]) => total >= cutoffs[key]);
+  result.textContent = match ? "At or above the " + match[1] + "." : "Below the median.";
+}
+privateTotal.addEventListener("input", compareUsage);
+benchmark.addEventListener("toggle", () => {
+  if (!benchmark.open) { privateTotal.value = ""; compareUsage(); }
+});
+
 function render(payload) {
+  cutoffs = payload.thresholds;
+  benchmark.hidden = !cutoffs;
+  if (cutoffs) {
+    for (const node of benchmark.querySelectorAll("[data-cut]")) {
+      node.textContent = formatTokens(cutoffs[node.dataset.cut]);
+      node.title = numberFormat.format(cutoffs[node.dataset.cut]);
+    }
+    compareUsage();
+  }
   const {entries, total, totalTokens: tokens, newest, byAgent} = payload;
   matches = payload.matches;
   rowsBody.replaceChildren();
@@ -201,7 +232,28 @@ reset.onclick = () => { search.value = agent.value = ""; filter(); search.focus(
 refreshButton.onclick = () => load();
 prev.onclick = () => load(Math.max(0,offset-limit));
 next.onclick = () => load(offset+limit);
-search.value = (new URLSearchParams(location.search).get("q") || "").slice(0,64);
-reset.hidden = !search.value;
+const params = new URLSearchParams(location.search);
+search.value = (params.get("q") || "").slice(0,64);
+if (Object.hasOwn(CLI_LABELS,params.get("agent"))) agent.value = params.get("agent");
+const initialPage = Number(params.get("page"));
+if (Number.isSafeInteger(initialPage * limit) && Number.isInteger(initialPage) && initialPage > 0)
+  offset = (initialPage-1)*limit;
+reset.hidden = !search.value && !agent.value;
+const copyView = document.querySelector("[data-copy-view]");
+let copyTimer;
+copyView.onclick = async () => {
+  const url = new URL(location.pathname,location.origin);
+  if (search.value.trim()) url.searchParams.set("q",search.value.trim());
+  if (agent.value) url.searchParams.set("agent",agent.value);
+  if (offset) url.searchParams.set("page",String(1+offset/limit));
+  try {
+    await navigator.clipboard.writeText(url.href);
+    copyView.textContent = "Link copied";
+  } catch {
+    window.prompt("Copy this leaderboard link",url.href);
+  }
+  clearTimeout(copyTimer);
+  copyTimer = setTimeout(() => {copyView.textContent = "Copy view link";},2000);
+};
 load();
-setInterval(() => { if (!document.hidden && !pending && !rankCard.open) load(); }, 30000);
+setInterval(() => { if (!document.hidden && !pending && !rankCard.open && !rowsBody.contains(document.activeElement)) load(); }, 30000);

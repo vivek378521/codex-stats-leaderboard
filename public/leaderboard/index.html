@@ -83,6 +83,22 @@
           <button type="button" data-reset hidden>Clear</button>
           <a class="button-primary" href="#join">Join the board ↓</a>
         </div>
+        <details class="benchmark" data-benchmark hidden>
+          <summary>Compare your usage privately</summary>
+          <div class="benchmark-grid">
+            <div>
+              <label for="private-total">Your all-time tokens</label>
+              <input id="private-total" type="text" autocomplete="off" inputmode="numeric" placeholder="e.g. 12,500,000">
+              <output for="private-total" aria-live="polite"></output>
+            </div>
+            <div class="thresholds">
+              <div>Median<strong data-cut="p50"></strong></div>
+              <div>90th percentile<strong data-cut="p90"></strong></div>
+              <div>99th percentile<strong data-cut="p99"></strong></div>
+            </div>
+          </div>
+          <p>Your number stays in this tab. Benchmarks cover all voluntary submissions, regardless of filters. Token volume measures usage, not quality.</p>
+        </details>
         <div class="table-wrap">
           <table>
             <thead>
@@ -104,6 +120,7 @@
         <div class="panel-foot">
           <button class="action-button" type="button" data-refresh>Refresh</button>
           <span class="muted" data-count aria-live="polite"></span>
+          <button type="button" data-copy-view>Copy view link</button>
           <button type="button" data-prev disabled>Previous</button>
           <button type="button" data-next disabled>Next</button>
         </div>

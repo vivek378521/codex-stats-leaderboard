@@ -46,7 +46,7 @@ async function main() {
       for (const hash of samples.filter(hash=>hash!=="#canvas")) {
         await page.goto(url("demo.html")+"?view="+hash.slice(1)+hash);
         const selector = {
-          "#parent":".canvas-inspector", "#waiting":".canvas-inspector", "#offline":".canvas-inspector",
+          "#insights":"#findings table", "#parent":".canvas-inspector", "#waiting":".canvas-inspector", "#offline":".canvas-inspector",
           "#cost":".window.is-active .trend", "#usage":".window.is-active .trend",
           "#projects":".window.is-active .compare", "#activity":".personal:not([hidden]) .calendar",
           "#wrapped":"[data-wrapped-reveal]", "#graphs":'body[data-view="visual"]', "#stats":'body[data-view="stats"]'

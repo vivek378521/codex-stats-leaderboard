@@ -236,3 +236,19 @@ tbody tr:hover { background:#f7f8ff; }
 @media(max-width:560px) {
   [data-rank-card] > div > * { flex:auto; padding:7px; font-size:13px; }
 }
+
+.benchmark { border-block:1px solid var(--line); background:#f5f7ff; padding:14px clamp(16px,3vw,26px); }
+.benchmark summary { color:#3749c1; cursor:pointer; font-size:15px; font-weight:650; }
+.benchmark-grid { display:grid; grid-template-columns:1fr 2fr; gap:24px; margin:18px 0 12px; align-items:center; }
+.benchmark label, .benchmark output { display:block; font-size:14px; font-weight:600; }
+.benchmark input { margin:6px 0; width:100%; cursor:text; }
+.benchmark output { color:#3749c1; }
+.thresholds { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.thresholds div { border-left:2px solid #9da8ff; padding-left:12px; }
+.thresholds, .benchmark p { color:var(--muted); font-size:13px; }
+.thresholds strong { color:var(--ink); font-size:clamp(17px,2vw,26px); display:block; }
+@media(max-width:720px) {
+  .benchmark-grid { grid-template-columns:1fr; gap:12px; }
+  .thresholds { gap:5px; font-size:12px; }
+  .thresholds div { padding-left:5px; }
+}

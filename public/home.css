@@ -192,3 +192,7 @@ body:has(#film[open]) { overflow:hidden; }
   .projects dl div { gap:5px; }
   .feature { padding:17px; }
 }
+
+.insight-preview { display:flex; align-items:center; justify-content:space-between; gap:18px; flex-wrap:wrap; padding:24px; border-radius:16px; margin-top:20px; background:#e8edff; color:#131b34; }
+.insight-preview p { font-size:15px; color:#4b5774; margin-top:5px; }
+.insight-preview a { padding:10px 15px; background:white; border-radius:9px; color:#3848c8; }

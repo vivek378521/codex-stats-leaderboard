@@ -31,10 +31,13 @@ export default async function handler(req, res) {
     await ensureSchema();
     const query = String(req.query?.q ?? "").trim().slice(0, 64);
     const agent = String(req.query?.agent ?? "").trim().slice(0, 32);
-    const { summary, mix, rows } = await readBoard(limit, offset, query, agent);
+    const { summary, mix, rows, thresholds } = await readBoard(limit, offset, query, agent);
     return res.status(200).json({
       ok: true,
       total: Number(summary.total),
+      thresholds: Number(summary.total) ? {
+        p50: Number(thresholds.p50), p90: Number(thresholds.p90), p99: Number(thresholds.p99)
+      } : null,
       matches: Number(summary.matches),
       totalTokens: Number(summary.tokens),
       newest: summary.newest,
