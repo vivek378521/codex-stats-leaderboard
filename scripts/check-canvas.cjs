@@ -27,6 +27,7 @@ async function main() {
       const fits = async () => assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
       await page.goto(url("index.html"));
       await fits();
+      assert.equal(await page.locator(".hero-actions a").first().getAttribute("href"), "./demo?launch=1#canvas");
       const link=page.locator(".canvas-try");
       assert.equal(await link.getAttribute("href"),"./demo#canvas");
       await page.locator('[data-metric="cost"]').click();
@@ -85,6 +86,17 @@ async function main() {
       assert.equal(await page.locator("body").getAttribute("data-view"),"summary");
       await page.locator('[data-view-button="canvas"]').click();
       await page.locator(".canvas-attention").waitFor();
+      await page.goto(url("demo.html")+"?launch=1#canvas");
+      await page.locator("#launcher select[name=harness]").selectOption("Claude Code");
+      await page.locator("#launcher select[name=model]").selectOption({index:1});
+      await page.getByRole("button",{name:"Launch agent"}).click();
+      await page.getByRole("button",{name:"Send sample instruction"}).click();
+      await page.getByText("12 tests passed",{exact:false}).first().waitFor();
+      await page.getByRole("button",{name:"Inspect session"}).click();
+      await page.locator(".inspector-head").filter({hasText:"Run the test suite"}).waitFor();
+      await fits();
+      await page.keyboard.press("Escape");
+      await page.locator(".canvas-inspector").waitFor({state:"hidden"});
       await page.goto(url("tour.html")+"?chapter=cost");
       await page.locator('[data-chapter="cost"]').click();
       await page.waitForFunction(()=>document.querySelector("video").currentTime>8);

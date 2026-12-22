@@ -9,7 +9,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="codex-stats">
   <meta property="og:title" content="All your agents. One dashboard. · codex-stats">
-  <meta property="og:description" content="Track coding agent costs and preview Agent Canvas to see multiple sessions and subagents at work. Your history stays local.">
+  <meta property="og:description" content="Track coding agent costs and launch agents in embedded terminals with Agent Canvas. Your history stays local.">
   <meta property="og:url" content="https://codex-stats-leaderboard.vercel.app/">
   <meta property="og:image" content="https://codex-stats-leaderboard.vercel.app/assets/share-home-a18462bc1d.png">
   <meta property="og:image:type" content="image/png">
@@ -18,7 +18,7 @@
   <meta property="og:image:alt" content="All your agents. One dashboard. A skyline of blue, purple and mint token stacks.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="All your agents. One dashboard. · codex-stats">
-  <meta name="twitter:description" content="Track coding agent costs and preview Agent Canvas to see multiple sessions and subagents at work. Your history stays local.">
+  <meta name="twitter:description" content="Track coding agent costs and launch agents in embedded terminals with Agent Canvas. Your history stays local.">
   <meta name="twitter:image" content="https://codex-stats-leaderboard.vercel.app/assets/share-home-a18462bc1d.png">
   <meta name="twitter:image:alt" content="All your agents. One dashboard. A skyline of blue, purple and mint token stacks.">
   <!-- /social -->
@@ -52,9 +52,9 @@
         <div class="hero-copy">
           <p class="eyebrow">Local analytics for coding agents</p>
           <h1 id="hero-title">All your agents.<br><em>One dashboard.</em></h1>
-          <p class="lede">Follow active sessions, see which projects use the most tokens, and track costs across five coding tools. Your history stays on your machine.</p>
+          <p class="lede">Start agents in Canvas, give them instructions in embedded terminals, and track tokens and costs across five coding tools. Your history stays on your machine.</p>
           <div class="hero-actions">
-            <a class="button-primary" href="./demo">Try the demo <span aria-hidden="true">↗</span></a>
+            <a class="button-primary" href="./demo?launch=1#canvas">Try starting an agent <span aria-hidden="true">↗</span></a>
             <a class="button-ghost" href="#install">Get codex-stats ↓</a>
           </div>
           <a class="film-link" href="./assets/agent-canvas.mp4" data-film><span aria-hidden="true">▶</span> Watch the walkthrough <time>0:32</time></a>
@@ -212,9 +212,9 @@ codex-stats</code>
           </div>
           <div class="faq-list">
             <details class="faq-item">
-              <summary>Can I watch several coding agents at once?</summary>
-              <p>Yes. <a href="./demo#canvas">Try Agent Canvas</a> with fictional sessions. Press Play to advance through the sample run, inspect a tool call or drag a card. The hosted demo never connects to your computer.</p>
-              <p>Live monitoring is available in the <a href="https://github.com/vivek378521/codex-stats/blob/main/docs/agent-canvas.md">source preview</a>. Run <code>codex-stats --live</code> with that build. Canvas reads local activity through a private server on your machine. It connects children when a harness records a parent and shows Unknown when the status is unclear.</p>
+              <summary>Can I start and manage agents in Canvas?</summary>
+              <p>Yes. <a href="./demo#canvas">Try Agent Canvas</a> with fictional sessions. Choose <b>＋ New agent</b> to try a simulated terminal, or press Play to follow a team of agents. The hosted demo never connects to your computer.</p>
+              <p>On macOS or Linux, run <code>codex-stats --live</code>, choose an installed harness and a trusted project folder, then launch. Type directly in the terminal, tile several windows or reopen a minimized terminal from its card. <a href="https://github.com/vivek378521/codex-stats/blob/main/docs/usage.md#interactive-agent-windows">Read the setup guide ↗</a></p>
             </details>
             <details class="faq-item">
               <summary>Does it upload my code or prompts?</summary>

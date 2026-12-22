@@ -9,7 +9,7 @@ export const pages = {
   home: {
     file:"index.html", path:"/",
     title:"All your agents. One dashboard. · codex-stats",
-    description:"Track coding agent costs and preview Agent Canvas to see multiple sessions and subagents at work. Your history stays local.",
+    description:"Track coding agent costs and launch agents in embedded terminals with Agent Canvas. Your history stays local.",
     alt:"All your agents. One dashboard. A skyline of blue, purple and mint token stacks."
   },
   demo: {

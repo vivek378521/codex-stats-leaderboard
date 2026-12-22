@@ -30,9 +30,37 @@
     .sample-strip [role=status] {order:3; width:100%; font-size:13px}
     .canvas-shell {height:calc(100dvh - 250px)}
   }
+
+  .sample-strip strong {width:auto}
+  #launcher {width:min(430px,90vw); padding:22px; box-sizing:border-box; background:var(--panel);
+    color:var(--ink); border:1px solid var(--line); border-radius:18px; box-shadow:0 18px 80px #0004}
+  #launcher::backdrop {background:#10141d88}
+  #launcher header {display:flex; align-items:center; justify-content:space-between; font-size:19px}
+  #launcher p {font-size:14px; color:var(--muted); line-height:1.5}
+  #launcher label {display:grid; gap:6px; margin:16px 0; font-size:14px}
+  #launcher select, #launcher button {font:inherit; padding:10px; border-radius:8px; cursor:pointer;
+    background:var(--panel); color:var(--ink); border:1px solid var(--line)}
+  #launcher .primary {width:100%; background:var(--accent); color:var(--panel); font-weight:600}
+  #launcher pre {padding:16px; border-radius:10px; background:#111820; color:#b1efd2;
+    white-space:pre-wrap; font:14px/1.7 ui-monospace,monospace}
 </style>
+<dialog id="launcher" aria-labelledby="launch-title">
+  <header><b id="launch-title">New agent</b><button aria-label="Close demo">×</button></header>
+  <p>Simulation only. No files are accessed or commands run.</p>
+  <form>
+    <label>Harness<select name="harness"><option>Codex</option><option>Claude Code</option></select></label>
+    <label>Project folder<select name="folder"></select></label>
+    <label>Model<select name="model"></select></label>
+    <button class="primary">Launch agent</button>
+  </form>
+  <section hidden>
+    <pre role="status"></pre>
+    <button class="primary"></button>
+  </section>
+</dialog>
 <div class="sample-strip">
   <strong>Fictional sessions</strong>
+  <button class="launch">＋ New agent</button>
   <span role="status"></span>
   <div class="steps">
     <span class="position"></span>
@@ -75,6 +103,53 @@
   const parent = canvasSnapshot.sessions.find(s => s.id === "codex:demo-00-0");
   const child = canvasSnapshot.sessions.find(s => s.id === "codex:demo-00-2");
   const claude = canvasSnapshot.sessions.find(s => s.id === "claude:demo-00-1");
+  const launcher = document.querySelector("#launcher");
+  const form = launcher.querySelector("form");
+  const terminal = launcher.querySelector("section");
+  const action = terminal.querySelector("button");
+  const output = terminal.querySelector("pre");
+  const {harness, folder, model} = form.elements;
+  const seeds = [parent, claude];
+  for (const seed of seeds) folder.add(new Option("~/projects/" + seed.project_name));
+  const agent = () => seeds[harness.selectedIndex];
+  function models() {
+    model.replaceChildren(new Option("Harness default"), new Option(agent().model));
+  }
+  harness.onchange = models;
+  models();
+  const launches = [];
+  function launch() {
+    pause();
+    form.hidden = false;
+    terminal.hidden = true;
+    launcher.showModal();
+    harness.focus();
+  }
+  strip.querySelector(".launch").onclick = launch;
+  launcher.querySelector("header button").onclick = () => launcher.close();
+  form.onsubmit = event => {
+    event.preventDefault();
+    const project = seeds[folder.selectedIndex];
+    const seed = agent();
+    const title = "Run the test suite";
+    const session = {...seed, id:seed.source+":launch-"+launches.length,
+      project_key:project.project_key, project_name:project.project_name, requests:1, title};
+    form.hidden = true;
+    terminal.hidden = false;
+    output.textContent = harness.value+" · "+session.model+"\n"+folder.value+"\n\n› "+title;
+    action.textContent = "Send sample instruction";
+    action.focus();
+    action.onclick = () => {
+      launches.push(session);
+      render();
+      output.textContent += "\n\n$ npm test\n✓ 12 tests passed";
+      action.textContent = "Inspect session ↗";
+      action.onclick = () => {
+        launcher.close();
+        inspect(session);
+      };
+    };
+  };
   const history = canvasSnapshot.sessions.filter(s => ![parent, child, claude].includes(s));
   const second = { ...child, id:"codex:sample-offline", title:"Test offline sync", requests:2 };
   // Match the Today filter in every time zone by setting the sample clock to local noon.
@@ -110,6 +185,7 @@
     if (stage >= 1) cards.push(card(child, done ? "done" : stage === 3 ? "waiting" : "working",
       ["read_file", stage === 3 ? "request_user_input" : "run_tests"], 4, 3+stage));
     if (stage >= 2) cards.push(card(second, done ? "done" : "working", ["read_file","run_tests"], 2, 2+stage));
+    for (const session of launches) cards.push(card(session, "done", [session.source==="codex"?"run_tests":"Bash"], 1, 2));
     previous = new Map(cards.map(s => [s.id,s]));
     const snapshot = {...canvasSnapshot, generated_at:at, sessions:[...cards, ...shifted]};
     window.__codexStatsCanvasApi?.updateSnapshot(snapshot);
@@ -142,6 +218,19 @@
     timer = setInterval(() => {stage++; render()}, 3400);
   });
   document.addEventListener("visibilitychange", () => {if (document.hidden) pause()});
+  function inspect(pick) {
+    const select = () => {
+      const list = document.querySelector(".canvas-session-list select");
+      if (!list || !Array.from(list.options).some(o=>o.value===pick.id)) return false;
+      list.value = pick.id;
+      list.dispatchEvent(new Event("change", {bubbles:true}));
+      return true;
+    };
+    const watcher = new MutationObserver(() => { if (select()) watcher.disconnect(); });
+    watcher.observe(document.querySelector("[data-canvas-mount]"),{childList:true,subtree:true});
+    setTimeout(() => watcher.disconnect(),3500);
+    if (select()) watcher.disconnect();
+  }
   const open = () => {
     const id = location.hash.slice(1);
     if (id === "insights") {
@@ -152,17 +241,7 @@
       setActiveView("canvas");
       if (["waiting","offline","parent"].includes(id)) {
         const pick = id === "waiting" ? child : id === "offline" ? second : parent;
-        const select = () => {
-          const list = document.querySelector(".canvas-session-list select");
-          if (!list || !Array.from(list.options).some(o=>o.value===pick.id)) return false;
-          list.value = pick.id;
-          list.dispatchEvent(new Event("change", {bubbles:true}));
-          return true;
-        };
-        const watcher = new MutationObserver(() => { if (select()) watcher.disconnect(); });
-        watcher.observe(document.querySelector("[data-canvas-mount]"),{childList:true,subtree:true});
-        setTimeout(() => watcher.disconnect(),3500);
-        if (select()) watcher.disconnect();
+        inspect(pick);
       }
       return;
     }
@@ -184,6 +263,7 @@
   };
   window.addEventListener("hashchange", open);
   open();
+  if (location.hash === "#canvas" && new URLSearchParams(location.search).has("launch")) launch();
   // Use the app's public update hook only when this tab is actually mounted.
   const view = new MutationObserver(() => {
     if (document.body.dataset.view === "canvas") render();
