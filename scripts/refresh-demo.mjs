@@ -16,5 +16,8 @@ if (!html.includes('"mode":"demo"') || !html.includes("const canvasSnapshot =") 
   throw Error("Expected a fictional Canvas snapshot from scripts/build_demo.py");
 }
 const sample = readFileSync(resolve(root, "scripts/canvas-sample.html"), "utf8");
-writeFileSync(file, html.replace(/<\/body>\s*<\/html>\s*$/, end => sample + end));
+const wordmark = '<div class="wordmark"><span aria-hidden="true"></span>codex-stats</div>';
+if (!html.includes(wordmark)) throw Error("Missing demo header for home link");
+const linked = html.replace(wordmark, '<a class="wordmark demo-home" href="./" aria-label="Back to codex-stats home"><span aria-hidden="true"></span>codex-stats <small>← Home</small></a>');
+writeFileSync(file, linked.replace(/<\/body>\s*<\/html>\s*$/, end => sample + end));
 sync("demo", image, true);

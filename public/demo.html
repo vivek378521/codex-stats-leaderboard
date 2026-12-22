@@ -2104,7 +2104,7 @@ body:not([data-view="summary"]) .personal { display:none; }
 <body data-default-scope="overview" data-default-window="week" data-default-view="summary" data-view="summary">
   <header class="mast">
     <div class="mast-inner">
-      <div class="wordmark"><span aria-hidden="true"></span>codex-stats</div>
+      <a class="wordmark demo-home" href="./" aria-label="Back to codex-stats home"><span aria-hidden="true"></span>codex-stats <small>← Home</small></a>
             <div class="view-tabs" role="group" aria-label="View mode">
               <button class="view-button is-active" type="button" data-view-button="summary" aria-pressed="true" aria-keyshortcuts="H"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Summary</button>
               <button class="view-button" type="button" data-view-button="visual" aria-pressed="false" aria-keyshortcuts="G"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M6 15l5-6 4 3 6-8"/></svg>Graphs</button>
@@ -20618,6 +20618,10 @@ dialog.onclose=()=>{
     })();
   </script>
 <style>
+  .demo-home {color:inherit; text-decoration:none}
+  .demo-home small {font:600 13px system-ui; letter-spacing:normal; color:#c8d1ff}
+  .demo-home:hover small, .demo-home:focus-visible small {text-decoration:underline}
+  #launcher .demo-home {display:inline-block; margin-top:16px; color:var(--accent); font-size:14px; text-decoration:underline}
   .sample-strip {
     display:flex; align-items:center; flex-wrap:wrap; gap:6px 14px;
     margin:0 0 12px; padding:0 4px; font-size:14px; color:var(--muted);
@@ -20676,6 +20680,7 @@ dialog.onclose=()=>{
     <pre role="status"></pre>
     <button class="primary"></button>
   </section>
+  <a class="demo-home" href="./">← Back to homepage</a>
 </dialog>
 <div class="sample-strip">
   <strong>Fictional sessions</strong>
@@ -20690,6 +20695,9 @@ dialog.onclose=()=>{
 </div>
 <script>
 (() => {
+  if (location.protocol === "file:") {
+    document.querySelectorAll(".demo-home").forEach(link => link.href = "./index.html");
+  }
   // On a narrow screen the first column alone hides both child cards.
   // Direct mobile tours start with the whole example visible, even after
   // another demo link saved a viewport centered on one session.

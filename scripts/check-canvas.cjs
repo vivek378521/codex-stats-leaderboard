@@ -61,8 +61,9 @@ async function main() {
       await page.locator(".canvas-attention").waitFor();
       await fits();
       assert.equal(await page.locator(".canvas-session-list option").count(),5);
-      await page.locator(".session-card.status-waiting").waitFor();
+      // Focus the waiting card before checking it on small viewports.
       await page.locator(".canvas-attention").click();
+      await page.locator(".session-card.status-waiting").waitFor();
       await page.getByRole("tab",{name:"Tools"}).click();
       await page.getByText("request_user_input",{exact:false}).first().waitFor();
       await page.keyboard.press("Escape");
@@ -97,6 +98,16 @@ async function main() {
       await fits();
       await page.keyboard.press("Escape");
       await page.locator(".canvas-inspector").waitFor({state:"hidden"});
+      for (const [suffix, selector] of [
+        ["#canvas", ".mast .demo-home"],
+        ["?overview", ".mast .demo-home"],
+        ["?launch=1#canvas", "#launcher .demo-home"]
+      ]) {
+        await page.goto(url("demo.html")+suffix);
+        await fits();
+        await page.locator(selector).click();
+        await page.locator("#hero-title").waitFor();
+      }
       await page.goto(url("tour.html")+"?chapter=cost");
       await page.locator('[data-chapter="cost"]').click();
       await page.waitForFunction(()=>document.querySelector("video").currentTime>8);
