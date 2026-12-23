@@ -9,7 +9,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="codex-stats">
   <meta property="og:title" content="All your agents. One dashboard. · codex-stats">
-  <meta property="og:description" content="Track coding agent costs and launch agents in embedded terminals with Agent Canvas. Your history stays local.">
+  <meta property="og:description" content="Follow running agents, inspect requests and compare project costs. Explore a fictional dashboard or run codex-stats locally.">
   <meta property="og:url" content="https://codex-stats-leaderboard.vercel.app/">
   <meta property="og:image" content="https://codex-stats-leaderboard.vercel.app/assets/share-home-a18462bc1d.png">
   <meta property="og:image:type" content="image/png">
@@ -18,11 +18,11 @@
   <meta property="og:image:alt" content="All your agents. One dashboard. A skyline of blue, purple and mint token stacks.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="All your agents. One dashboard. · codex-stats">
-  <meta name="twitter:description" content="Track coding agent costs and launch agents in embedded terminals with Agent Canvas. Your history stays local.">
+  <meta name="twitter:description" content="Follow running agents, inspect requests and compare project costs. Explore a fictional dashboard or run codex-stats locally.">
   <meta name="twitter:image" content="https://codex-stats-leaderboard.vercel.app/assets/share-home-a18462bc1d.png">
   <meta name="twitter:image:alt" content="All your agents. One dashboard. A skyline of blue, purple and mint token stacks.">
   <!-- /social -->
-  <meta name="description" content="Track token usage and costs on your machine. Preview Agent Canvas and follow Codex and Claude Code sessions across projects.">
+  <meta name="description" content="Monitor coding agents locally, find sessions that need input and understand project costs. Try the interactive dashboard with fictional data.">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <meta name="theme-color" content="#10152e">
   <link rel="icon" href="./favicon.ico" sizes="any">
@@ -50,9 +50,9 @@
     <main id="main">
       <section class="hero-split" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <p class="eyebrow">Local analytics for coding agents</p>
+          <p class="eyebrow">Local monitoring and analytics</p>
           <h1 id="hero-title">All your agents.<br><em>One dashboard.</em></h1>
-          <p class="lede">Start agents in Canvas, give them instructions in embedded terminals, and track tokens and costs across five coding tools. Your history stays on your machine.</p>
+          <p class="lede">See which agents are working, which need a reply, and what each project costs. Start agents in embedded terminals and keep your session history on your machine.</p>
           <div class="hero-actions">
             <a class="button-primary" href="./demo?launch=1#canvas">Try starting an agent <span aria-hidden="true">↗</span></a>
             <a class="button-ghost" href="#install">Get codex-stats ↓</a>
@@ -105,7 +105,39 @@
         </details>
       </dialog>
 
-      <section class="explore" id="features" aria-labelledby="explore-title">
+      <section class="product-preview" id="features" aria-labelledby="product-heading">
+        <p class="eyebrow">New in the interactive demo</p>
+        <h2 id="product-heading">See which agent needs a reply</h2>
+        <div class="preview-layout">
+          <div class="view-picker" role="group" aria-label="Dashboard preview">
+            <button type="button" data-screen="board" aria-pressed="true">
+              <strong>Agents</strong><span>Group sessions by status on the Board. Open the waiting card to inspect the pending tool call.</span>
+            </button>
+            <button type="button" data-screen="workspace" aria-pressed="false">
+              <strong>Projects</strong><span>Pin a repository, check model costs and reopen a session’s details without losing your place.</span>
+            </button>
+            <button type="button" data-screen="timeline" aria-pressed="false">
+              <strong>Request timeline</strong><span>Compare 15-minute intervals across tools. Select a mark to inspect a session behind it.</span>
+            </button>
+            <button type="button" data-screen="home" aria-pressed="false">
+              <strong>Home</strong><span>Check today’s tokens, compare the week and review usage recommendations.</span>
+            </button>
+          </div>
+          <div class="product-screen">
+            <a href="./demo#board" id="screen-link">
+              <img width="1280" height="800" src="./assets/preview-board.jpg" alt="Board grouping fictional agents by status, including one waiting for input" loading="lazy">
+              <div class="screen-caption"><span>Fictional sessions</span><strong aria-live="polite">Try the Board ↗</strong></div>
+            </a>
+          </div>
+        </div>
+        <div class="demo-shortcuts">
+          <a href="./demo#list">Browse by project in List ↗</a>
+          <a href="./demo#canvas">Trace subagents in Canvas ↗</a>
+          <span>Inside the demo, press <kbd>⌘ K</kbd> or <kbd>Ctrl K</kbd> to search.</span>
+        </div>
+      </section>
+
+      <section class="explore" id="reports" aria-labelledby="explore-title">
         <div class="explore-heading">
           <div><p class="eyebrow">Explore sample data</p><h2 id="explore-title">Where did your tokens go?</h2></div>
           <a href="./tour">Dashboard tour · 24s ↗</a>
@@ -143,12 +175,12 @@
             <a href="./demo#cost">See daily spend ↗</a>
           </article>
           <article class="feature rhythm">
-            <h3><a href="./demo#activity">Activity &amp; forecast <span>↗</span></a></h3>
-            <p>Explore your streak and monthly spending pace.</p>
+            <h3><a href="./demo#activity">Activity &amp; streaks <span>↗</span></a></h3>
+            <p>See which days you worked across the past year.</p>
             <div class="year-sample" aria-label="Last 24 weeks of sample activity" role="img">
               <i></i><i data-level="1"></i><i></i><i data-level="4"></i><i data-level="1"></i><i></i><i data-level="1"></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i data-level="3"></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i data-level="1"></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="3"></i><i></i><i data-level="1"></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i></i><i data-level="1"></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i data-level="1"></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i></i><i data-level="1"></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="4"></i><i></i><i></i><i data-level="1"></i><i data-level="1"></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i></i><i data-level="4"></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i data-level="2"></i><i></i><i data-level="1"></i><i data-level="1"></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i></i><i data-level="1"></i><i data-level="2"></i><i></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i data-level="1"></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i></i><i data-level="1"></i><i data-level="1"></i><i data-level="4"></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="4"></i><i data-level="1"></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i></i><i data-level="1"></i><i data-level="1"></i><i></i><i data-level="2"></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i data-level="1"></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i></i><i data-level="1"></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i></i><i></i><i data-level="1"></i><i data-level="3"></i><i data-level="2"></i><i data-level="3"></i><i data-level="1"></i><i data-level="4"></i><i data-level="2"></i><i data-level="3"></i>
             </div>
-            <div class="rhythm-foot"><div><strong>8 days</strong>Current streak</div><div><strong>$8.10</strong>April forecast</div></div>
+            <div class="rhythm-foot"><div><strong>8 days</strong>Current streak</div><div><strong>18 sessions</strong>Sample week</div></div>
           </article>
           <article class="feature personality">
             <h3><a href="./demo#wrapped">Token Wrapped <span>↗</span></a></h3>
@@ -165,6 +197,22 @@
           <a href="./demo#insights">Compare agents ↗</a>
         </div>
         <div class="more-reports"><a href="./demo#graphs">Charts &amp; trends ↗</a><a href="./demo#stats">Session stats ↗</a><a href="./leaderboard/">Public leaderboard ↗</a></div>
+      </section>
+      <section class="companion-preview" aria-labelledby="companion-title">
+        <div>
+          <p class="eyebrow">macOS · Development preview</p>
+          <h2 id="companion-title">Check on agents from the menu bar</h2>
+          <p>See working agents, pending requests and today’s estimated spend while you stay in your editor. Open the dashboard or start a new agent from the same menu.</p>
+          <p class="companion-note">The companion runs from the project checkout with Swift and a matching CLI. Released downloads may have an earlier dashboard.</p>
+          <a href="https://github.com/vivek378521/codex-stats/blob/main/docs/usage.md#monitor-local-work">Read the macOS setup guide ↗</a>
+        </div>
+        <div class="menu-example" aria-label="Illustrative macOS menu with fictional data">
+          <div><b>2 working · 1 awaiting input</b><span>Sample</span></div>
+          <p>Today · $0.42 estimated</p><p>72,000 tokens · 3 sessions</p>
+          <p class="menu-rule">notebook · 2</p><p>trail-map · 1</p>
+          <div class="menu-rule"><a href="./demo#home">Open dashboard ↗</a></div>
+          <a href="./demo?launch=1#canvas">Simulate a new agent ↗</a>
+        </div>
       </section>
       <section class="install-section" id="install" aria-labelledby="install-title">
         <div class="install-split">
@@ -217,6 +265,15 @@ codex-stats</code>
               <p>On macOS or Linux, run <code>codex-stats --live</code>, choose an installed harness and a trusted project folder, then launch. Type directly in the terminal, tile several windows or reopen a minimized terminal from its card. <a href="https://github.com/vivek378521/codex-stats/blob/main/docs/usage.md#interactive-agent-windows">Read the setup guide ↗</a></p>
             </details>
             <details class="faq-item">
+              <summary>When does a session need my attention?</summary>
+              <p>Only a pending input request puts an agent in the queue. Long sessions stay under Working. Repeated calls and failures have separate labels. <a href="./demo#waiting">Inspect a sample request ↗</a></p>
+            </details>
+            <details class="faq-item">
+              <summary>What can I try in the dashboard preview?</summary>
+              <p>Switch between List, Board and Canvas, rename a sample session, or pin a project. The timeline shows recorded requests. Gaps can include work between requests. A context meter appears when a session reports both input size and a context limit.</p>
+              <p>On a local development build, you can also save launch presets, resume supported Codex and Claude Code sessions, and detach a small status monitor. The public demo simulates launches with fictional data.</p>
+            </details>
+            <details class="faq-item">
               <summary>Does it upload my code or prompts?</summary>
               <p>No. It reads local session files and writes a local HTML dashboard. If you publish to the leaderboard, only aggregate totals are sent.</p>
             </details>
@@ -240,7 +297,7 @@ codex-stats</code>
     <footer class="site-footer">
       <div class="footer-left">
         <div class="footer-brand"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">codex-stats</span></div>
-        <p class="muted">Local analytics for coding agents.</p>
+        <p class="muted">Local monitoring and analytics.</p>
       </div>
       <div class="footer-links">
         <a href="./leaderboard/">Leaderboard</a>

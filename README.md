@@ -21,16 +21,19 @@ With the sample preview running and Playwright installed, run `node scripts/chec
 
 ## Dashboard demo
 
-The hosted report uses fictional sessions. Open `/demo#canvas` to see a parent, two subagents and another project. **Play** replays six scripted events through the dashboard's snapshot update hook. Pause or move between events to inspect a session. It never connects to a local worker. The default demo still opens Summary.
+The hosted report uses fictional sessions. Open `/demo#canvas` to see a parent, two subagents and another project. **Play** replays six scripted events through the dashboard's snapshot update hook. Pause or move between events to inspect a session. It never connects to a local worker. The default demo opens Home. Use `/demo#list`, `/demo#board`, `/demo#workspace` and `/demo#timeline` to link to the development preview. The demo runs in offline mode. The build distributes fictional request times across each sample session and supplies illustrative Codex context readings. No local session files are used.
 
 With the codex_stats checkout alongside this repository, run the following from this repository. Override `CODEX_STATS_CHECKOUT` and `PYTHON` for another checkout or Python 3.11+ interpreter. The media and browser checks need Playwright with Chromium and FFmpeg with libx264 and libvpx-vp9. If Playwright is installed in the sibling frontend, use `export NODE_PATH="$PWD/../codex_stats/frontend/canvas/node_modules"`.
 
 ```bash
 npm run build:demo
+npm run build:previews
 npm run build:canvas
 npm run test:canvas
 npm test
 ```
+
+The homepage view picker uses screenshots captured from the local demo by `scripts/build-previews.cjs`. Rebuild and commit the four `public/assets/preview-*.jpg` files with the demo when the dashboard changes.
 
 The homepage shows a linked Canvas sample and interactive usage, cost, activity and Wrapped previews. The values in `public/home.js` and `public/index.html` match the April 17–23 sample and its activity history. Check these against the fixture if the sample week changes.
 

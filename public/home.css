@@ -196,3 +196,51 @@ body:has(#film[open]) { overflow:hidden; }
 .insight-preview { display:flex; align-items:center; justify-content:space-between; gap:18px; flex-wrap:wrap; padding:24px; border-radius:16px; margin-top:20px; background:#e8edff; color:#131b34; }
 .insight-preview p { font-size:15px; color:#4b5774; margin-top:5px; }
 .insight-preview a { padding:10px 15px; background:white; border-radius:9px; color:#3848c8; }
+
+/* Dashboard previews use the same fictional sessions as the interactive demo. */
+.product-preview {padding:68px 0 44px;border-bottom:1px solid var(--line)}
+.product-preview .eyebrow {color:#4e58c5;margin-bottom:10px}
+.preview-layout {display:grid;grid-template-columns:minmax(275px,1fr) minmax(0,2.35fr);align-items:center;gap:32px;margin:32px 0 22px}
+.view-picker {display:grid;gap:8px}
+.view-picker button {text-align:left;display:grid;gap:5px;padding:16px 18px;border-radius:14px;background:transparent;border-color:transparent}
+.view-picker strong {font-size:18px;letter-spacing:-.03em}
+.view-picker span {font-size:15px;line-height:1.5;color:#596783;font-weight:400}
+.view-picker button[aria-pressed=true] {background:white;border-color:#d2d8fc;box-shadow:inset 4px 0 var(--blue),0 6px 20px #28345d0b}
+.view-picker button[aria-pressed=true] strong {color:#3946cb}
+.product-screen {margin:0;overflow:hidden;border-radius:18px;box-shadow:0 16px 42px #1a28591a;border:1px solid #d6dcf0;background:white}
+.product-screen a {display:block;text-decoration:none}
+.product-screen a:focus-visible {outline-offset:-4px}
+.product-screen img {display:block;width:100%;height:auto}
+.product-screen .screen-caption,.demo-shortcuts {display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:14px}
+.product-screen .screen-caption {border-top:1px solid var(--line);padding:14px 20px}
+.product-screen span,.demo-shortcuts span {color:var(--muted)}
+.demo-shortcuts a,.companion-preview a {font-weight:620;text-decoration:none}
+.demo-shortcuts a:hover,.companion-preview a:hover,.product-screen a:hover strong {text-decoration:underline}
+.demo-shortcuts kbd {background:white;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:2px 5px;font-size:13px}
+.companion-preview {display:grid;grid-template-columns:minmax(0,1.3fr) minmax(288px,.8fr);align-items:center;gap:8%;padding:clamp(24px,5vw,68px);border-radius:24px;background:radial-gradient(ellipse at 98% 15%,#303d79,transparent 59%),var(--navy);color:white;margin-bottom:56px}
+.companion-preview .eyebrow,.companion-preview a {color:var(--aqua)}
+.companion-preview h2 {margin:14px 0 20px;color:white}
+.companion-preview p:not(.eyebrow) {color:#ced6ee}
+.companion-preview .companion-note {font-size:14px;margin:14px 0 20px}
+.menu-example {border-radius:18px;background:#ffffff0d;border:1px solid #ffffff38;padding:20px 24px;box-shadow:0 18px 52px #080d2466;line-height:1.9;font-size:15px}
+.menu-example>div:first-child {display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.menu-example b::before {content:"";display:inline-block;width:8px;height:8px;background:var(--aqua);border-radius:50%;margin-right:8px}
+.menu-example span {font-size:12px;color:#c4cdef}
+.menu-example .menu-rule {margin-top:12px;padding-top:12px;border-top:1px solid #ffffff2b}
+@media(max-width:900px) {
+  .preview-layout {grid-template-columns:1fr;gap:18px}
+  .view-picker {grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+  .view-picker button {padding:10px 8px;text-align:center;place-items:center;background:white;border-color:var(--line)}
+  .view-picker strong {font-size:15px}
+  .view-picker span {display:none}
+  .view-picker button[aria-pressed=true] {background:#e5e9ff;box-shadow:none}
+  .companion-preview {gap:22px;padding:28px}
+}
+@media(max-width:700px) {
+  .companion-preview {grid-template-columns:1fr;padding:22px}
+  .menu-example {padding:16px}
+  .view-picker {grid-template-columns:1fr 1fr;gap:6px}
+  .product-preview {padding:42px 0 32px}
+  .product-screen .screen-caption {padding:10px 12px;font-size:13px}
+  .demo-shortcuts {align-items:start;flex-direction:column}
+}

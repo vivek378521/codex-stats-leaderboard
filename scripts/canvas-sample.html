@@ -17,7 +17,12 @@
   .sample-strip [role=status] {flex:1; min-width:170px}
   .sample-strip .position {font:600 12px ui-monospace,monospace; margin-right:4px}
   .sample-strip button:focus-visible {outline:3px solid var(--accent); outline-offset:3px}
-  .canvas-shell {height:calc(100dvh - 182px)}
+  body[data-view="canvas"] .canvas-surface {display:flex; flex-direction:column}
+  body[data-view="canvas"] .canvas-mount {flex:1; min-height:0; height:auto}
+  .sample-strip {padding:10px 16px;margin:0;background:var(--panel);border-bottom:1px solid var(--line)}
+  .sample-strip .launch {white-space:nowrap}
+  .canvas-mode.mode-snapshot {font-size:0}
+  .canvas-mode.mode-snapshot::after {content:"Demo";font-size:12px}
   @media(max-width:830px) {
     .sample-strip {gap:8px; font-size:13px}
     .sample-strip strong {font-size:10px}
@@ -164,6 +169,7 @@
   const now = new Date(2026, 3, 23, 12);
   const shift = now - Date.parse(canvasSnapshot.generated_at);
   const shifted = history.map(s => ({ ...s, updated_at:new Date(Date.parse(s.updated_at)+shift).toISOString(),
+    request_times:s.request_times.map(t=>t+shift/1000),
     created_at:new Date(Date.parse(s.created_at)+shift).toISOString() }));
   let stage = location.hash === "#story" ? 0 : 3;
   let fresh = true;
@@ -179,6 +185,7 @@
       return {
         ...seed, revision:last ? last.revision + 1 : 1, updated_at:at,
         created_at:new Date(+now - minutes*60000).toISOString(), duration_seconds:minutes*60+stage*15,
+        request_times:Array.from({length:seed.requests},(_,i)=>Math.floor((+now-minutes*60000*(1-i/seed.requests))/1000)),
         status:{state, reason, at, evidence:{type:"turn_signal",event:reason}},
         latest_action:tools.at(-1).replaceAll("_"," "), tool_count:tools.length, recent_tools,
         total_tokens:units*1000, input_tokens:units*800, cached_input_tokens:units*400, output_tokens:units*200,
@@ -239,14 +246,31 @@
     setTimeout(() => watcher.disconnect(),3500);
     if (select()) watcher.disconnect();
   }
+  function chooseMode(label) {
+    const pick = () => {
+      const button = [...document.querySelectorAll(".agent-modes button")].find(b=>b.textContent===label);
+      if (!button) return false;
+      if (button.getAttribute("aria-pressed") !== "true") button.click();
+      return true;
+    };
+    if (pick()) return;
+    const watcher = new MutationObserver(()=>{ if(pick()) watcher.disconnect(); });
+    watcher.observe(document.querySelector("[data-canvas-mount]"), {childList:true,subtree:true});
+    setTimeout(()=>watcher.disconnect(),3500);
+  }
   const open = () => {
     const id = location.hash.slice(1);
+    if (id === "workspace") { setActiveView("projects"); return; }
+    if (id === "timeline") { setActiveView("visual"); return; }
+    if (!id || id === "home") { setActiveView("summary"); return; }
     if (id === "insights") {
+      setActiveView("visual");
       document.querySelector("[data-insights]").click();
       return;
     }
-    if (["canvas","story","waiting","offline","parent"].includes(id)) {
+    if (["canvas","list","board","story","waiting","offline","parent"].includes(id)) {
       setActiveView("canvas");
+      chooseMode(id==="board"?"Board":id==="list"?"List":"Canvas");
       if (["waiting","offline","parent"].includes(id)) {
         const pick = id === "waiting" ? child : id === "offline" ? second : parent;
         inspect(pick);
@@ -267,6 +291,7 @@
     metric.dispatchEvent(new Event("change", {bubbles:true}));
     const target = id==="activity" ? document.querySelector(".personal:not([hidden]) .calendar")
       : active.querySelector(id==="projects"?".compare":".trend");
+    if (target?.closest("details")) target.closest("details").open = true;
     requestAnimationFrame(()=>target?.scrollIntoView({block:"center"}));
   };
   window.addEventListener("hashchange", open);
@@ -275,7 +300,7 @@
   // Use the app's public update hook only when this tab is actually mounted.
   const view = new MutationObserver(() => {
     if (document.body.dataset.view === "canvas") render();
-    else pause();
+    else { pause(); window.__codexStatsCanvasApi?.updateSnapshot(canvasSnapshot); }
   });
   view.observe(document.body, {attributes:true, attributeFilter:["data-view"]});
   if (document.body.dataset.view === "canvas") render();

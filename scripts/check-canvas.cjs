@@ -43,10 +43,19 @@ async function main() {
       await page.waitForFunction(()=>document.querySelector("video").currentTime>=25);
       await page.keyboard.press("Escape");
       await page.waitForFunction(()=>document.querySelector("video").paused);
+      for (const key of ["workspace","timeline","home","board"]) {
+        await page.locator('[data-screen="'+key+'"]').click();
+        await page.locator("#screen-link img").evaluate(img=>img.decode());
+        assert.equal(await page.locator("#screen-link").getAttribute("href"), "./demo#"+key);
+        assert.equal(await page.locator('.view-picker [aria-pressed=true]').count(),1);
+        await fits();
+      }
       const samples = await page.locator("main a[href^='./demo#']").evaluateAll(links=>links.map(a=>a.hash));
-      for (const hash of samples.filter(hash=>hash!=="#canvas")) {
+      for (const hash of new Set([...samples,"#workspace","#timeline"].filter(hash=>hash!=="#canvas"))) {
         await page.goto(url("demo.html")+"?view="+hash.slice(1)+hash);
         const selector = {
+          "#board":".ws-board", "#list":".agent-rows:not(.ws-board)", "#workspace":".ws-projects",
+          "#home":".ws-home", "#timeline":".ws-activity",
           "#insights":"#findings table", "#parent":".canvas-inspector", "#waiting":".canvas-inspector", "#offline":".canvas-inspector",
           "#cost":".window.is-active .trend", "#usage":".window.is-active .trend",
           "#projects":".window.is-active .compare", "#activity":".personal:not([hidden]) .calendar",
@@ -58,6 +67,7 @@ async function main() {
         if(hash === "#waiting") assert.match(await page.locator(".inspector-head").innerText(), /Check duplicate bookmarks/);
       }
       await page.goto(url("demo.html")+"#canvas");
+      assert.equal(await page.locator(".agent-dock").count(),0);
       await page.locator(".canvas-attention").waitFor();
       await fits();
       assert.equal(await page.locator(".canvas-session-list option").count(),5);

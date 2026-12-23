@@ -12,6 +12,7 @@
     "init-db": "node --env-file-if-exists=.env scripts/init-db.mjs",
     "test": "node scripts/social.mjs && node scripts/e2e-check.mjs",
     "build:demo": "node scripts/refresh-demo.mjs",
+    "build:previews": "node scripts/build-previews.cjs",
     "build:canvas": "node scripts/build-canvas.cjs",
     "test:canvas": "node scripts/check-canvas.cjs",
     "build:social": "node scripts/build-social.cjs",

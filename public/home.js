@@ -68,3 +68,26 @@ function draw(metric) {
 for (const button of buttons) button.addEventListener("click",()=>draw(button.dataset.metric));
 metrics.hidden = false;
 draw("tokens");
+
+// Keep the selected view link usable without loading a multi-megabyte report.
+const screens = {
+  board: ["Try the Board", "Board grouping fictional agents by status, including one waiting for input"],
+  workspace: ["Explore Projects", "Project history with a breakdown of costs by model"],
+  timeline: ["Inspect the timeline", "Recorded requests by tool and time of day with 30-day trends"],
+  home: ["Explore Home", "Daily usage summary, estimated cost and token chart"]
+};
+const picker = document.querySelector(".view-picker");
+const screenLink = document.querySelector("#screen-link");
+const screenImage = screenLink.querySelector("img");
+picker.addEventListener("click", event => {
+  const button = event.target.closest("button[data-screen]");
+  if (!button) return;
+  const key = button.dataset.screen;
+  for (const item of picker.querySelectorAll("button")) {
+    item.setAttribute("aria-pressed",String(item === button));
+  }
+  screenLink.href = "./demo#" + key;
+  screenImage.src = "./assets/preview-" + key + ".jpg";
+  screenImage.alt = screens[key][1];
+  screenLink.querySelector("strong").textContent = screens[key][0] + " ↗";
+});
