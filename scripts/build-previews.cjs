@@ -15,9 +15,10 @@ async function main() {
     page.setDefaultTimeout(6000);
     await page.route(/^https?:/, route=>route.abort());
     for (const [view,selector] of Object.entries({
-      board:".ws-board .ws-row", workspace:".ws-projects .ws-row",
+      comms:"#comms-demo[open]", board:".ws-board .ws-row", workspace:".ws-projects .ws-row",
       timeline:".activity-lane button", home:".ws-home"
     })) {
+      if (process.argv[2] && view !== process.argv[2]) continue;
       await page.goto(pathToFileURL(resolve(root,"demo.html")).href+"?preview="+view+"#"+view);
       await page.locator(selector).first().waitFor().catch(async error=>{
         console.error(view,await page.locator("body").innerText().then(t=>t.slice(0,550)));

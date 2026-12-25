@@ -16,7 +16,7 @@ const html = execFileSync(process.env.PYTHON || "python3", ["-c", "from scripts.
 if (!html.includes('"mode":"demo"') || !html.includes("const canvasSnapshot =") || html.includes("data-canvas-mount data-live")) {
   throw Error("Expected a fictional Canvas snapshot from scripts/build_demo.py");
 }
-const sample = readFileSync(resolve(root, "scripts/canvas-sample.html"), "utf8");
+const sample = ["comms-sample.html", "canvas-sample.html"].map(name => readFileSync(resolve(root, "scripts", name), "utf8")).join("\n");
 const wordmark = '<div class="wordmark"><span aria-hidden="true"></span>codex-stats</div>';
 if (!html.includes(wordmark)) throw Error("Missing demo header for home link");
 // The public demo has no local terminal worker. Use the offline controller
@@ -41,7 +41,7 @@ const start = "setActiveView(initialView);";
 if (!report.includes(start)) throw Error("Missing dashboard entry point");
 const routed = report.replace(start, `
     const demoRoute = location.hash.slice(1);
-    const agentRoute = ["canvas","list","board","waiting","offline","parent","story"].includes(demoRoute);
+    const agentRoute = ["canvas","comms","list","board","waiting","offline","parent","story"].includes(demoRoute);
     if (agentRoute) {
       try { localStorage.setItem("stats.mode",({board:"Board",list:"List"})[demoRoute] || "Canvas"); } catch {}
     }

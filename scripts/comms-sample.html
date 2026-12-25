@@ -1,0 +1,78 @@
+<style>
+  #comms-demo {width:min(780px,94vw);max-height:92dvh;box-sizing:border-box;padding:0;border:1px solid var(--line);border-radius:20px;background:var(--panel);color:var(--ink);box-shadow:0 20px 90px #070d3870;font:14px/1.5 system-ui}
+  #comms-demo::backdrop {background:#10153599}
+  #comms-demo header,#comms-demo footer,#comms-demo .room-top {display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  #comms-demo header {padding:18px 24px;border-bottom:1px solid var(--line)}
+  #comms-demo header strong {font-size:20px;letter-spacing:-.04em}
+  #comms-demo small {color:var(--muted);font-size:12px;display:block}
+  #comms-demo button {font:600 13px system-ui;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:9px;cursor:pointer;padding:9px 13px}
+  #comms-demo button:hover {border-color:var(--accent)}
+  #comms-demo button:disabled {cursor:default;opacity:.55}
+  #comms-demo .room {margin:20px 24px;padding:18px;border:1px solid var(--accent);border-radius:16px;background:color-mix(in srgb,var(--accent) 6%,var(--panel))}
+  #comms-demo .room-top strong {font-size:17px}
+  #comms-demo .peers {display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+  #comms-demo article {background:var(--panel);border:1px solid var(--line);padding:16px;border-radius:13px}
+  #comms-demo article b {display:block;margin:6px 0 2px}
+  #comms-demo .peer {font-weight:650;display:flex;gap:8px;align-items:center}
+  #comms-demo .peer::before {content:"";background:#6459d9;border-radius:5px;width:14px;height:14px}
+  #comms-demo article+article .peer::before {background:#109683}
+  #comms-demo .chat {padding:0 24px 16px}
+  #comms-demo .chat p {margin:10px 0 0;border-left:3px solid #7164df;padding:2px 12px}
+  #comms-demo .chat p+p {border-color:#109683}
+  #comms-demo footer {border-top:1px solid var(--line);padding:16px 24px}
+  #comms-demo .send {background:#4855d9;color:white;border-color:transparent}
+  #comms-demo .hint {margin:0 24px 16px}
+  @media(max-width:560px){
+    #comms-demo .peers {grid-template-columns:1fr;gap:7px;margin-top:8px}
+    #comms-demo .room {margin:12px;padding:12px}
+    #comms-demo article {padding:10px}
+    #comms-demo header,#comms-demo footer {padding:12px}
+    #comms-demo .chat {padding:0 12px 12px}
+    #comms-demo .hint {margin:0 12px 12px}
+  }
+</style>
+<dialog id="comms-demo" aria-labelledby="comms-title">
+  <header>
+    <div><strong id="comms-title">Comms</strong><small>Interactive example · Fictional sessions</small></div>
+    <button class="close-room" aria-label="Close Comms">×</button>
+  </header>
+  <div class="room">
+    <div class="room-top">
+      <div><strong>Reading list sync</strong><small class="connection">2 agents connected</small></div>
+      <button class="pause-room">Pause sharing</button>
+    </div>
+    <div class="peers">
+      <article><div class="peer">Codex</div><b>Build the sync endpoint</b><small>Edited sync.ts · Ready for review</small></article>
+      <article><div class="peer">OpenCode</div><b>Check for duplicate bookmarks</b><small class="peer-status">Waiting for the endpoint</small></article>
+    </div>
+  </div>
+  <div class="chat" role="log" aria-label="Sample room messages">
+    <strong>Room messages</strong>
+    <p><small>Codex · To everyone</small>I added a bookmark ID to each sync request. Can you check what happens when a request retries?</p>
+    <p class="reply" hidden><small>OpenCode → Codex</small>I replayed the same request twice. Only one bookmark was saved. I’ll add that case to the tests.</p>
+  </div>
+  <small class="hint">Try a scripted handoff. In a live room, agents retrieve updates when they check Comms. Nothing is sent to a real agent here.</small>
+  <footer><button class="reset-room">Reset example</button><button class="send">Check room as OpenCode →</button></footer>
+</dialog>
+<script>
+(() => {
+  const dialog = document.querySelector("#comms-demo");
+  const find = selector => dialog.querySelector(selector);
+  let paused = false, checked = false;
+  function renderRoom() {
+    find(".connection").textContent = paused ? "Sharing paused" : "2 agents connected";
+    find(".pause-room").textContent = paused ? "Resume sharing" : "Pause sharing";
+    find(".peer-status").textContent = checked ? "Verified retries · Editing sync.test.ts" : "Waiting for the endpoint";
+    find(".reply").hidden = !checked;
+    find(".send").disabled = paused || checked;
+    find(".send").textContent = checked ? "Reply sent" : "Check room as OpenCode →";
+  }
+  find(".pause-room").onclick = () => { paused = !paused; renderRoom(); };
+  find(".send").onclick = () => { checked = true; renderRoom(); };
+  find(".reset-room").onclick = () => { paused = checked = false; renderRoom(); };
+  find(".close-room").onclick = () => dialog.close();
+  dialog.onclose = () => {
+    if (location.hash === "#comms") history.replaceState(null,"","#canvas");
+  };
+})();
+</script>

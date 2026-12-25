@@ -43,7 +43,7 @@ async function main() {
       await page.waitForFunction(()=>document.querySelector("video").currentTime>=25);
       await page.keyboard.press("Escape");
       await page.waitForFunction(()=>document.querySelector("video").paused);
-      for (const key of ["workspace","timeline","home","board"]) {
+      for (const key of ["workspace","timeline","home","board","comms"]) {
         await page.locator('[data-screen="'+key+'"]').click();
         await page.locator("#screen-link img").evaluate(img=>img.decode());
         assert.equal(await page.locator("#screen-link").getAttribute("href"), "./demo#"+key);
@@ -54,7 +54,7 @@ async function main() {
       for (const hash of new Set([...samples,"#workspace","#timeline"].filter(hash=>hash!=="#canvas"))) {
         await page.goto(url("demo.html")+"?view="+hash.slice(1)+hash);
         const selector = {
-          "#board":".ws-board", "#list":".agent-rows:not(.ws-board)", "#workspace":".ws-projects",
+          "#comms":"#comms-demo[open]", "#board":".ws-board", "#list":".agent-rows:not(.ws-board)", "#workspace":".ws-projects",
           "#home":".ws-home", "#timeline":".ws-activity",
           "#insights":"#findings table", "#parent":".canvas-inspector", "#waiting":".canvas-inspector", "#offline":".canvas-inspector",
           "#cost":".window.is-active .trend", "#usage":".window.is-active .trend",
@@ -62,6 +62,18 @@ async function main() {
           "#wrapped":"[data-wrapped-reveal]", "#graphs":'body[data-view="visual"]', "#stats":'body[data-view="stats"]'
         }[hash];
         await page.locator(selector).first().waitFor();
+        if(hash === "#comms") {
+          const dialog = page.locator("#comms-demo");
+          await dialog.getByText("Pause sharing").click();
+          assert(await dialog.locator(".send").isDisabled());
+          await dialog.getByText("Resume sharing").click();
+          await dialog.locator(".send").click();
+          await dialog.locator(".reply").waitFor();
+          await dialog.getByText("Reset example").click();
+          assert(await dialog.locator(".reply").isHidden());
+          assert(await dialog.evaluate(el=>el.scrollWidth<=el.clientWidth));
+          await dialog.getByLabel("Close Comms").click();
+        }
         if(hash === "#cost") assert.equal(await page.locator(".window.is-active .trend select").inputValue(),"estimated_cost_usd");
         if(hash === "#offline") assert.match(await page.locator(".inspector-head").innerText(), /Test offline sync/);
         if(hash === "#waiting") assert.match(await page.locator(".inspector-head").innerText(), /Check duplicate bookmarks/);

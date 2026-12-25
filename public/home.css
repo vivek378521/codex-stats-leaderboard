@@ -229,7 +229,7 @@ body:has(#film[open]) { overflow:hidden; }
 .menu-example .menu-rule {margin-top:12px;padding-top:12px;border-top:1px solid #ffffff2b}
 @media(max-width:900px) {
   .preview-layout {grid-template-columns:1fr;gap:18px}
-  .view-picker {grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+  .view-picker {grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
   .view-picker button {padding:10px 8px;text-align:center;place-items:center;background:white;border-color:var(--line)}
   .view-picker strong {font-size:15px}
   .view-picker span {display:none}
@@ -240,6 +240,7 @@ body:has(#film[open]) { overflow:hidden; }
   .companion-preview {grid-template-columns:1fr;padding:22px}
   .menu-example {padding:16px}
   .view-picker {grid-template-columns:1fr 1fr;gap:6px}
+  .view-picker [data-screen="comms"] {grid-column:1/-1}
   .product-preview {padding:42px 0 32px}
   .product-screen .screen-caption {padding:10px 12px;font-size:13px}
   .demo-shortcuts {align-items:start;flex-direction:column}

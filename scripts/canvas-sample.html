@@ -71,6 +71,7 @@
 <div class="sample-strip">
   <strong>Fictional sessions</strong>
   <button class="launch">＋ New agent</button>
+  <button class="try-room">Comms</button>
   <span role="status"></span>
   <div class="steps">
     <span class="position"></span>
@@ -139,6 +140,8 @@
     harness.focus();
   }
   strip.querySelector(".launch").onclick = launch;
+  const comms = document.querySelector("#comms-demo");
+  strip.querySelector(".try-room").onclick = () => { pause(); comms.showModal(); };
   launcher.querySelector("header button").onclick = () => launcher.close();
   form.onsubmit = event => {
     event.preventDefault();
@@ -260,6 +263,7 @@
   }
   const open = () => {
     const id = location.hash.slice(1);
+    if (id !== "comms" && comms.open) comms.close();
     if (id === "workspace") { setActiveView("projects"); return; }
     if (id === "timeline") { setActiveView("visual"); return; }
     if (!id || id === "home") { setActiveView("summary"); return; }
@@ -268,8 +272,9 @@
       document.querySelector("[data-insights]").click();
       return;
     }
-    if (["canvas","list","board","story","waiting","offline","parent"].includes(id)) {
+    if (["canvas","comms","list","board","story","waiting","offline","parent"].includes(id)) {
       setActiveView("canvas");
+      if (id === "comms") strip.querySelector(".try-room").click();
       chooseMode(id==="board"?"Board":id==="list"?"List":"Canvas");
       if (["waiting","offline","parent"].includes(id)) {
         const pick = id === "waiting" ? child : id === "offline" ? second : parent;

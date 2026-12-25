@@ -71,6 +71,7 @@ draw("tokens");
 
 // Keep the selected view link usable without loading a multi-megabyte report.
 const screens = {
+  comms: ["Try Comms", "Codex and OpenCode sharing a task in a fictional Comms room"],
   board: ["Try the Board", "Board grouping fictional agents by status, including one waiting for input"],
   workspace: ["Explore Projects", "Project history with a breakdown of costs by model"],
   timeline: ["Inspect the timeline", "Recorded requests by tool and time of day with 30-day trends"],

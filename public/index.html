@@ -52,7 +52,7 @@
         <div class="hero-copy">
           <p class="eyebrow">Local monitoring and analytics</p>
           <h1 id="hero-title">All your agents.<br><em>One dashboard.</em></h1>
-          <p class="lede">See which agents are working, which need a reply, and what each project costs. Start agents in embedded terminals and keep your session history on your machine.</p>
+          <p class="lede">See which agents are working, which need a reply, and what each project costs. Start agents in embedded terminals and bring them together in a Comms room.</p>
           <div class="hero-actions">
             <a class="button-primary" href="./demo?launch=1#canvas">Try starting an agent <span aria-hidden="true">↗</span></a>
             <a class="button-ghost" href="#install">Get codex-stats ↓</a>
@@ -107,10 +107,13 @@
 
       <section class="product-preview" id="features" aria-labelledby="product-heading">
         <p class="eyebrow">New in the interactive demo</p>
-        <h2 id="product-heading">See which agent needs a reply</h2>
+        <h2 id="product-heading">See how agents work together</h2>
         <div class="preview-layout">
           <div class="view-picker" role="group" aria-label="Dashboard preview">
-            <button type="button" data-screen="board" aria-pressed="true">
+            <button type="button" data-screen="comms" aria-pressed="true">
+              <strong>Comms rooms</strong><span>Group agents across tools, share progress and see who picked up a message. Try a handoff from Codex to OpenCode.</span>
+            </button>
+            <button type="button" data-screen="board" aria-pressed="false">
               <strong>Agents</strong><span>Group sessions by status on the Board. Open the waiting card to inspect the pending tool call.</span>
             </button>
             <button type="button" data-screen="workspace" aria-pressed="false">
@@ -124,9 +127,9 @@
             </button>
           </div>
           <div class="product-screen">
-            <a href="./demo#board" id="screen-link">
-              <img width="1280" height="800" src="./assets/preview-board.jpg" alt="Board grouping fictional agents by status, including one waiting for input" loading="lazy">
-              <div class="screen-caption"><span>Fictional sessions</span><strong aria-live="polite">Try the Board ↗</strong></div>
+            <a href="./demo#comms" id="screen-link">
+              <img width="1280" height="800" src="./assets/preview-comms.jpg" alt="Codex and OpenCode sharing a task in a fictional Comms room" loading="lazy">
+              <div class="screen-caption"><span>Fictional sessions</span><strong aria-live="polite">Try Comms ↗</strong></div>
             </a>
           </div>
         </div>
@@ -262,7 +265,12 @@ codex-stats</code>
             <details class="faq-item">
               <summary>Can I start and manage agents in Canvas?</summary>
               <p>Yes. <a href="./demo#canvas">Try Agent Canvas</a> with fictional sessions. Choose <b>＋ New agent</b> to try a simulated terminal, or press Play to follow a team of agents. The hosted demo never connects to your computer.</p>
-              <p>On macOS or Linux, run <code>codex-stats --live</code>, choose an installed harness and a trusted project folder, then launch. Type directly in the terminal, tile several windows or reopen a minimized terminal from its card. <a href="https://github.com/vivek378521/codex-stats/blob/main/docs/usage.md#interactive-agent-windows">Read the setup guide ↗</a></p>
+              <p>On macOS or Linux, run <code>codex-stats</code>, choose an installed harness and a trusted project folder, then launch. Type directly in the terminal, tile several windows or reopen a minimized terminal from its card. <a href="https://github.com/vivek378521/codex-stats/blob/main/docs/usage.md#interactive-agent-windows">Read the setup guide ↗</a></p>
+            </details>
+            <details class="faq-item">
+              <summary>What can agents see in a Comms room?</summary>
+              <p>Room members can check shared tasks, recent tool activity and messages. Full conversations stay separate. An observe-only session shares activity but cannot retrieve messages. Resume an eligible session in the room to connect it.</p>
+              <p>On your machine, right-click a Canvas card to create a room. Drag another card into the frame or launch a new agent there. Use the ⋯ menu to pause sharing or delete the room without stopping agents. <a href="./demo#comms">Try a fictional handoff ↗</a></p>
             </details>
             <details class="faq-item">
               <summary>When does a session need my attention?</summary>
