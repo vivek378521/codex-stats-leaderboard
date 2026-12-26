@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>codex-stats — Local analytics for your coding agents</title>
+  <title>codex-stats | Codex and Claude Code token usage, costs and agent monitoring</title>
   <!-- social -->
   <link rel="canonical" href="https://codex-stats-leaderboard.vercel.app/">
   <meta property="og:type" content="website">
@@ -22,13 +22,37 @@
   <meta name="twitter:image" content="https://codex-stats-leaderboard.vercel.app/assets/share-home-a18462bc1d.png">
   <meta name="twitter:image:alt" content="All your agents. One dashboard. A skyline of blue, purple and mint token stacks.">
   <!-- /social -->
-  <meta name="description" content="Monitor coding agents locally, find sessions that need input and understand project costs. Try the interactive dashboard with fictional data.">
+  <meta name="description" content="Track tokens, estimated costs and live sessions for Codex, Claude Code, OpenCode, Hermes and DeepSeek Harness. Try the demo or install locally for free.">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <meta name="theme-color" content="#10152e">
   <link rel="icon" href="./favicon.ico" sizes="any">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./home.css">
+  <noscript><style>[data-copy-target]{display:none}</style></noscript>
+  <link rel="help" type="text/plain" href="/llms.txt" title="Documentation for AI agents">
+  <link rel="service-desc" type="application/vnd.oai.openapi+json" href="/openapi.json">
+  <link rel="service-doc" type="text/html" href="/agents">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "name": "codex-stats",
+  "url": "https://codex-stats-leaderboard.vercel.app/",
+  "@type": "SoftwareApplication",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "macOS, Windows, Linux",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Local coding agent usage, token and cost analytics for Codex, Claude Code, OpenCode, Hermes and DeepSeek Harness.",
+  "sameAs": [
+    "https://github.com/vivek378521/codex-stats",
+    "https://pypi.org/project/codex-stats/"
+  ],
+  "downloadUrl": "https://github.com/vivek378521/codex-stats/releases/latest"
+}</script>
 </head>
 <body class="home">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -43,18 +67,18 @@
         <a href="./demo">Demo</a>
         <a href="#install">Install</a>
         <a href="./leaderboard/">Leaderboard</a>
-        <a href="https://github.com/vivek378521/codex-stats" rel="noopener">GitHub ↗</a>
+        <a href="/agents">For agents</a>
       </nav>
     </header>
 
     <main id="main">
       <section class="hero-split" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <a class="eyebrow release-link" href="https://github.com/vivek378521/codex-stats/releases/tag/v1.36.0">What’s new in v1.36.0 ↗</a>
+          <a class="eyebrow release-link" href="https://github.com/vivek378521/codex-stats/releases/tag/v1.37.0">What’s new in v1.37.0 ↗</a>
           <h1 id="hero-title">All your agents.<br><em>One dashboard.</em></h1>
-          <p class="lede">Start coding agents, see who needs a reply, and track tokens and costs by project. Your sessions stay on your machine.</p>
+          <p class="lede">See which agents need a reply and what each project costs. Track Codex, Claude Code and more in one free, local dashboard.</p>
           <div class="hero-actions">
-            <a class="button-primary" href="./demo?launch=1#canvas">Try an agent <span aria-hidden="true">↗</span></a>
+            <a class="button-primary" href="./demo?launch=1#canvas">Try the demo <span aria-hidden="true">↗</span></a>
             <a class="button-ghost" href="#install">Install ↓</a>
           </div>
           <a class="film-link" href="./assets/agent-canvas.mp4" data-film><span aria-hidden="true">▶</span> Watch the walkthrough <time>0:32</time></a>
@@ -135,7 +159,7 @@
               <strong>Projects</strong><span>Search your history, sort by cost or activity, and see which models drove spending.</span>
             </button>
             <button type="button" data-screen="home" aria-pressed="false">
-              <strong>Home</strong><span>Select a metric to chart daily tokens, cost, sessions or requests.</span>
+              <strong>Overview</strong><span>Select a metric to chart daily tokens, cost, sessions or requests.</span>
             </button>
             <button type="button" data-screen="board" aria-pressed="false">
               <strong>Board</strong><span>Group agents by status. Open a waiting card to see what needs your input.</span>
@@ -236,6 +260,16 @@
           <a href="./demo?launch=1#canvas">Simulate a new agent ↗</a>
         </div>
       </section>
+      <section class="agent-entry" aria-labelledby="agent-title">
+        <div>
+          <h2 id="agent-title">Working with an AI assistant?</h2>
+          <p>Give it the setup guide for private usage reports or a read-only API for public rankings.</p>
+        </div>
+        <a class="button-primary" href="/agents">Read the guide ↗</a>
+        <button data-copy-target="setup-prompt" type="button">Copy setup prompt</button>
+        <span hidden id="setup-prompt">Read https://codex-stats-leaderboard.vercel.app/llms-full.txt and help me check my coding agent usage locally. Ask which operating system I use if needed. Explain the commands before installation. Keep my reports private and do not publish anything.</span>
+      </section>
+
       <section class="install-section" id="install" aria-labelledby="install-title">
         <div class="install-split">
           <div class="install-copy">
@@ -307,7 +341,7 @@ codex-stats</code>
             </details>
             <details class="faq-item">
               <summary>Does it upload my code or prompts?</summary>
-              <p>No. It reads local session files and writes a local HTML dashboard. If you publish to the leaderboard, only aggregate totals are sent.</p>
+              <p>No. It reads local session files and writes a local HTML dashboard. If you publish to the leaderboard, the service receives your chosen name, aggregate usage, a device identifier and submission metadata.</p>
             </details>
             <details class="faq-item">
               <summary>Which tools are supported?</summary>
@@ -332,6 +366,9 @@ codex-stats</code>
         <p class="muted">Local monitoring and analytics.</p>
       </div>
       <div class="footer-links">
+        <a href="/agents">Agent guide</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/openapi.json">OpenAPI</a>
         <a href="./leaderboard/">Leaderboard</a>
         <a href="https://github.com/vivek378521/codex-stats" rel="noopener">GitHub ↗</a>
         <a href="https://pypi.org/project/codex-stats/" rel="noopener">PyPI</a>

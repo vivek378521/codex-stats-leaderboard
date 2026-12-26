@@ -13,6 +13,12 @@ codex-stats (local Python)            this app                     Turso
   GET /api/leaderboard  ◀──  renders the board
 ```
 
+## Agent discovery
+
+The static guide at [/agents](https://codex-stats-leaderboard.vercel.app/agents) links the local installation instructions and public API. The GET form works without JavaScript. The board links the exact JSON request for its current results. Public reads support browser clients without credentials. Submission and local dashboard behavior are unchanged.
+
+Keep `public/openapi.json`, `public/agents.html`, `public/agents.txt`, `public/llms.txt` and `public/llms-full.txt` in sync with `api/leaderboard.js` and `lib/db.js`. Run `npm test` to check static discovery and API behavior. The local preview serves the guide at `/agents`.
+
 ## Rank cards
 
 Choose **Share** on any row to preview a snapshot of that entry's global rank and usage. The browser builds the PNG from the public leaderboard response. Copy it or download it, then add it to the draft opened by **Open X draft**. The draft links to the leaderboard filtered by the public name. Multiple entries can use the same name.
@@ -21,7 +27,7 @@ With the sample preview running and Playwright installed, run `node scripts/chec
 
 ## Dashboard demo
 
-The hosted report uses fictional sessions. Open `/demo#comms` for a scripted Codex to OpenCode handoff with pause, resume and reset controls. Open `/demo#canvas` to see a parent, two subagents and another project. **Play** replays six scripted events through the dashboard's snapshot update hook. Pause or move between events to inspect a session. It never connects to a local worker. The default demo opens Home. Use `/demo#list`, `/demo#board`, `/demo#workspace` and `/demo#timeline` to open specific views. The demo runs in offline mode. The build distributes fictional request times across each sample session and supplies illustrative Codex context readings. No local session files are used.
+The hosted report uses fictional sessions. Open `/demo#comms` for a scripted Codex to OpenCode handoff with pause, resume and reset controls. Open `/demo#canvas` to see a parent, two subagents and another project. **Play** replays six scripted events through the dashboard's snapshot update hook. Pause or move between events to inspect a session. It never connects to a local worker. The default demo opens Insights → Overview. Use `/demo#list`, `/demo#board`, `/demo#workspace` and `/demo#timeline` to open specific views. The demo runs in offline mode. The build distributes fictional request times across each sample session and supplies illustrative Codex context readings. No local session files are used.
 
 With the codex_stats checkout alongside this repository, run the following from this repository. Override `CODEX_STATS_CHECKOUT` and `PYTHON` for another checkout or Python 3.11+ interpreter. The media and browser checks need Playwright with Chromium and FFmpeg with libx264 and libvpx-vp9. If Playwright is installed in the sibling frontend, use `export NODE_PATH="$PWD/../codex_stats/frontend/canvas/node_modules"`.
 

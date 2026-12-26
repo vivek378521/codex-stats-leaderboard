@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Public Leaderboard — codex-stats</title>
+  <title>Coding agent token leaderboard | codex-stats</title>
   <!-- social -->
   <link rel="canonical" href="https://codex-stats-leaderboard.vercel.app/leaderboard/">
   <meta property="og:type" content="website">
@@ -29,6 +29,23 @@
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../favicon.ico">
   <link rel="stylesheet" href="../styles.css">
+  <link rel="help" type="text/plain" href="/llms.txt" title="Documentation for AI agents">
+  <link rel="service-desc" type="application/vnd.oai.openapi+json" href="/openapi.json">
+  <link rel="service-doc" type="text/html" href="/agents">
+  <link rel="alternate" type="application/json" href="/api/leaderboard" title="Public rankings">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "name": "codex-stats public coding agent token leaderboard",
+  "url": "https://codex-stats-leaderboard.vercel.app/leaderboard/",
+  "@type": "Dataset",
+  "description": "All-time coding agent usage voluntarily submitted by machine, ranked by total tokens.",
+  "distribution": {
+    "@type": "DataDownload",
+    "contentUrl": "https://codex-stats-leaderboard.vercel.app/api/leaderboard?limit=100",
+    "encodingFormat": "application/json",
+    "description": "First page of public results. Use offset for additional pages."
+  }
+}</script>
 </head>
 <body class="board">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -39,10 +56,10 @@
         <span class="brand-name">codex-stats</span>
       </a>
       <nav class="site-nav" aria-label="Primary">
-        <a href="../demo.html">Demo</a>
+        <a href="/demo">Demo</a>
         <a href="../#install">Install</a>
         <a class="nav-pill" href="./" aria-current="page">Leaderboard</a>
-        <a class="nav-gh" href="https://github.com/vivek378521/codex-stats" rel="noopener">GitHub ↗</a>
+        <a href="/agents">For agents</a>
       </nav>
     </header>
 
@@ -51,7 +68,7 @@
         <div>
           <p class="eyebrow">Community</p>
           <h1>Leaderboard</h1>
-          <p class="lede">All-time usage shared by choice. One entry per machine.</p>
+          <p class="lede">Machines ranked by all-time tokens across tools. Participation is optional.</p>
           <div class="hero-meta">
             <div><strong data-total-tokens>—</strong>tokens</div>
             <div><strong data-total-entries>—</strong>submissions</div>
@@ -69,7 +86,8 @@
         <div class="panel-head">
           <div>
             <h2 id="board-title" tabindex="-1">Global rankings</h2>
-            <p class="muted" role="status" data-status>Loading…</p>
+            <p class="muted" role="status" data-status></p>
+            <noscript><a href="/api/leaderboard?limit=50">Read the rankings as JSON</a></noscript>
           </div>
           <input type="search" placeholder="Search by name" aria-label="Search by name" data-search maxlength="64">
           <select data-agent aria-label="Filter by agent used">
@@ -120,6 +138,7 @@
         <div class="panel-foot">
           <button class="action-button" type="button" data-refresh>Refresh</button>
           <span class="muted" data-count aria-live="polite"></span>
+          <a data-json-view href="/api/leaderboard?limit=50">View JSON ↗</a>
           <button type="button" data-copy-view>Copy view link</button>
           <button type="button" data-prev disabled>Previous</button>
           <button type="button" data-next disabled>Next</button>
@@ -167,6 +186,9 @@
         <p class="muted">Local analytics for coding agents.</p>
       </div>
       <div class="footer-links">
+        <a href="/agents">Agent guide</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/openapi.json">OpenAPI</a>
         <a href="../">Home</a>
         <a href="https://github.com/vivek378521/codex-stats" rel="noopener">GitHub ↗</a>
         <a href="https://pypi.org/project/codex-stats/" rel="noopener">PyPI</a>

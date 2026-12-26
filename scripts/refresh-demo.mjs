@@ -48,7 +48,12 @@ const routed = report.replace(start, `
     setActiveView(agentRoute ? "canvas" : demoRoute==="workspace" ? "projects" :
       ["timeline","graphs","insights"].includes(demoRoute) ? "visual" : demoRoute==="stats" ? "stats" : "summary");`);
 const linked = routed.replace(wordmark, '<a class="wordmark demo-home" href="./" aria-label="Back to codex-stats home"><span aria-hidden="true"></span>codex-stats <small>← Home</small></a>');
-const output = linked.replace(/<\/body>\s*<\/html>\s*$/, end => sample + end);
+const discoverable = linked.replace("</head>", `
+  <link rel="help" type="text/plain" href="/llms.txt" title="Documentation for AI agents">
+  <link rel="service-desc" type="application/vnd.oai.openapi+json" href="/openapi.json">
+  <link rel="service-doc" type="text/html" href="/agents">
+</head>`);
+const output = discoverable.replace(/<\/body>\s*<\/html>\s*$/, end => sample + end);
 writeFileSync(file, output.replace(/[ \t]+(?=\n)/g,"").trimEnd()+"\n");
 sync("demo", image, true);
 const home = readFileSync(resolve(root,"public/index.html"),"utf8");

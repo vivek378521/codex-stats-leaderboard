@@ -215,6 +215,7 @@ async function load(target = offset, pageChange = false) {
     if (!response.ok || !payload.ok) throw new Error(payload.error || "Please try again.");
     if (request.signal.aborted) return;
     if (target && !payload.entries.length) return load(0, pageChange);
+    document.querySelector("[data-json-view]").href = "/api/leaderboard?" + params;
     offset = target;
     render(payload);
     if (pageChange) {

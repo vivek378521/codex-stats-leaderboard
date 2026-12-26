@@ -122,7 +122,7 @@ const screens = {
   board: ["Try the Board", "Board grouping fictional agents by status, including one waiting for input"],
   workspace: ["Explore Projects", "Project history with a breakdown of costs by model"],
   timeline: ["Explore Analytics", "Analytics with fictional daily usage and a request timeline"],
-  home: ["Explore Home", "Daily usage summary, estimated cost and token chart"]
+  home: ["Explore Overview", "Daily usage summary, estimated cost and token chart"]
 };
 const picker = document.querySelector(".view-picker");
 const screenLink = document.querySelector("#screen-link");

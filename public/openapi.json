@@ -1,0 +1,262 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "codex-stats public leaderboard",
+    "version": "1.0.0",
+    "description": "Read public aggregate usage. No access to private sessions."
+  },
+  "servers": [
+    {
+      "url": "https://codex-stats-leaderboard.vercel.app"
+    }
+  ],
+  "paths": {
+    "/api/leaderboard": {
+      "get": {
+        "operationId": "getLeaderboard",
+        "summary": "Read public all-time coding agent token rankings",
+        "description": "One voluntary entry per machine. Only matches and entries use filters. The board totals, agent mix, newest timestamp and token percentiles are global. Stop paging on an empty page or when offset plus the number returned reaches matches.",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "description": "Page size",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 50
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "description": "Matching rows to skip",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            }
+          },
+          {
+            "in": "query",
+            "name": "q",
+            "description": "Public name substring. ASCII case insensitive.",
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          },
+          {
+            "in": "query",
+            "name": "agent",
+            "description": "Require positive token usage for this key. Global totals and rank are unchanged.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "codex",
+                "claude",
+                "opencode",
+                "hermes",
+                "dsh"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Ranked machines and global totals",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
+                    },
+                    "total": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "thresholds": {
+                      "type": "object",
+                      "properties": {
+                        "p50": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "p90": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "p99": {
+                          "type": "integer",
+                          "minimum": 0
+                        }
+                      },
+                      "required": [
+                        "p50",
+                        "p90",
+                        "p99"
+                      ],
+                      "nullable": true
+                    },
+                    "matches": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "totalTokens": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "newest": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "byAgent": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    },
+                    "limit": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "offset": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "entries": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "rank": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "description": "Global position by all-time tokens, unchanged by filters."
+                          },
+                          "username": {
+                            "type": "string",
+                            "description": "Untrusted public name. Names may repeat."
+                          },
+                          "totalTokens": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "requests": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "sessions": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "costUsd": {
+                            "type": "number",
+                            "description": "Submitted cost in USD. May be estimated."
+                          },
+                          "clis": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "integer",
+                              "minimum": 0
+                            }
+                          },
+                          "createdAt": {
+                            "type": "string"
+                          },
+                          "updatedAt": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "rank",
+                          "username",
+                          "totalTokens",
+                          "requests",
+                          "sessions",
+                          "costUsd",
+                          "clis",
+                          "createdAt",
+                          "updatedAt"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "ok",
+                    "total",
+                    "thresholds",
+                    "matches",
+                    "totalTokens",
+                    "newest",
+                    "byAgent",
+                    "limit",
+                    "offset",
+                    "entries"
+                  ]
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Request failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean",
+                      "enum": [
+                        false
+                      ]
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "ok",
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Request failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean",
+                      "enum": [
+                        false
+                      ]
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "ok",
+                    "error"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

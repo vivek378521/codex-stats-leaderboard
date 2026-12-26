@@ -20,6 +20,8 @@ export default async function handler(req, res) {
     return res.status(405).json({ ok: false, error: "Use GET." });
   }
 
+  res.setHeader("Link", '</openapi.json>; rel="service-desc", </agents>; rel="service-doc"');
+  res.setHeader("Access-Control-Allow-Origin", "*");
   const rawLimit = Number.parseInt(String(req.query?.limit ?? ""), 10);
   const limit = Number.isFinite(rawLimit) ? Math.min(Math.max(rawLimit, 1), MAX_LIMIT) : DEFAULT_LIMIT;
   const rawOffset = Number.parseInt(String(req.query?.offset ?? ""), 10);

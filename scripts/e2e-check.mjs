@@ -7,7 +7,7 @@
  *
  *   node scripts/e2e-check.mjs
  */
-import { rmSync, existsSync } from "node:fs";
+import { rmSync, existsSync, readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
@@ -228,6 +228,15 @@ check("no signature is exposed", !JSON.stringify(board.body).includes("signature
 
 console.log("\n11. Paging and method guards");
 const paged = await callLeaderboard({ limit: "1", offset: "1" });
+const contract = JSON.parse(readFileSync(new URL("../public/openapi.json", import.meta.url), "utf8"));
+const schema = contract.paths["/api/leaderboard"].get.responses["200"].content["application/json"].schema;
+const sameKeys = (object, expected) =>
+  JSON.stringify(Object.keys(object).sort()) === JSON.stringify(Object.keys(expected.properties).sort());
+check("OpenAPI matches the public response", sameKeys(paged.body, schema));
+check("OpenAPI matches a ranked machine", sameKeys(paged.body.entries[0], schema.properties.entries.items));
+check("OpenAPI matches percentiles", sameKeys(paged.body.thresholds, schema.properties.thresholds));
+check("API advertises the contract", paged.headers.link.includes("</openapi.json>"));
+check("public GET allows cross-origin reads", paged.headers["access-control-allow-origin"] === "*");
 check("limit respected", paged.body?.entries?.length === 1, JSON.stringify(paged.body?.entries?.length));
 check("offset respected", paged.body?.entries?.[0]?.rank === 2, JSON.stringify(paged.body?.entries?.[0]?.rank));
 check("token total includes every page", paged.body?.totalTokens === 30000);

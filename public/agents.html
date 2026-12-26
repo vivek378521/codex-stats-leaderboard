@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>codex-stats for AI agents | Local setup and leaderboard API</title>
+  <meta name="description" content="Set up local coding agent analytics or query the public token leaderboard. Build a JSON request, copy a prompt, or import the read-only OpenAPI schema.">
+  <link rel="canonical" href="https://codex-stats-leaderboard.vercel.app/agents">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/agents.css">
+  <link rel="help" type="text/plain" href="/llms.txt" title="Documentation for AI agents">
+  <link rel="service-desc" type="application/vnd.oai.openapi+json" href="/openapi.json">
+  <link rel="service-doc" type="text/html" href="/agents">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "name": "codex-stats for AI agents",
+  "url": "https://codex-stats-leaderboard.vercel.app/agents",
+  "@type": "TechArticle",
+  "about": "https://codex-stats-leaderboard.vercel.app/",
+  "description": "Local setup, privacy and a read-only API for public coding agent rankings."
+}</script>
+  <noscript><style>[data-copy-target]{display:none}</style></noscript>
+</head>
+<body class="guide">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page">
+    <header class="site-header">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">codex-stats</span></a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="/demo">Demo</a><a href="/#install">Install</a><a href="/leaderboard/">Leaderboard</a><a href="/agents" aria-current="page">For agents</a>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="hero-split">
+        <div class="hero-copy">
+          <span class="eyebrow">Agent guide</span>
+          <h1>Give your agent<br><em>the right data.</em></h1>
+          <p class="lede">Use the local app for your own sessions. Use the public API for rankings shared by the community.</p>
+          <div class="hero-actions"><a class="button-primary" href="#local">Local setup ↓</a><a class="button-ghost" href="#api">Explore the API ↓</a></div>
+        </div>
+        <div class="prompt">
+          <div class="line"><strong>Try this with your assistant</strong><button class="copy-btn" data-copy-target="agent-prompt">Copy prompt</button></div>
+          <p id="agent-prompt">Read https://codex-stats-leaderboard.vercel.app/llms-full.txt and use the public API to show the five highest-ranked machines using Claude Code. Include global rank, Claude Code tokens and all-time tokens. Cite the board and the time you checked it.</p>
+        </div>
+      </section>
+      <nav class="resources" aria-label="Machine-readable resources">
+        <a href="/llms.txt">LLM index ↗</a><a href="/llms-full.txt">Full text guide ↗</a><a href="/openapi.json">OpenAPI schema ↗</a><a href="/api/leaderboard?limit=5">Live JSON ↗</a>
+      </nav>
+      <section id="api" class="guide-grid">
+        <div>
+          <span class="eyebrow">Public data</span>
+          <h2>Build a request</h2>
+          <p>Read all-time totals for voluntarily listed machines. No account or API key required.</p>
+          <p>Filtering by agent keeps each machine’s <strong>global rank</strong>. For an individual tool’s tokens, read its key in <code>clis</code>.</p>
+          <a href="/leaderboard/">View the leaderboard ↗</a>
+        </div>
+        <form class="request" action="/api/leaderboard" method="get">
+          <label>Agent
+            <select name="agent"><option value="">All agents</option><option value="codex">Codex</option><option value="claude">Claude Code</option><option value="opencode">OpenCode</option><option value="hermes">Hermes</option><option value="dsh">DeepSeek Harness</option></select>
+          </label>
+          <label>Public name<input type="search" name="q" placeholder="Optional" maxlength="64"></label>
+          <label>Rows per page<input type="number" name="limit" min="1" max="100" value="5" required></label>
+          <label>Rows to skip<input type="number" name="offset" min="0" max="9007199254740991" value="0" required></label>
+          <div class="endpoint" hidden><b>GET</b><code id="endpoint">https://codex-stats-leaderboard.vercel.app/api/leaderboard?limit=5</code></div>
+          <div class="line"><button class="button-primary" type="submit">Open JSON ↗</button><button type="button" hidden data-copy-target="endpoint">Copy URL</button></div>
+        </form>
+      </section>
+      <section class="guide-grid">
+        <div><span class="eyebrow">Response guide</span><h2>Read the results</h2><a href="/openapi.json">Import the OpenAPI schema ↗</a></div>
+        <div class="definitions">
+          <h3>Each machine</h3>
+          <p><code>entries</code> contains global rank, public username, totalTokens, requests, sessions, costUsd, token counts by tool in clis, and submission dates. Names can repeat. Costs may be estimates.</p>
+          <h3>Next page</h3>
+          <p>Increase <code>offset</code> by <code>limit</code> until you reach <code>matches</code> or receive an empty page. The default page size is 50 and the maximum is 100.</p>
+          <h3>Whole board</h3>
+          <p><code>total</code>, <code>totalTokens</code>, <code>byAgent</code>, <code>newest</code> and the p50, p90 and p99 token thresholds cover all machines, even when filters are active.</p>
+        </div>
+      </section>
+      <section id="local" class="guide-grid">
+        <div><span class="eyebrow">Private data</span><h2>Check your own usage</h2><p>Read local history from Codex, Claude Code, OpenCode, Hermes and DeepSeek Harness. The hosted demo uses fictional sessions.</p><a href="/#install">All installation options ↗</a></div>
+        <div>
+          <p>With Python 3.11+ and pipx, install once and open the dashboard.</p>
+          <div class="line install"><code id="install-local">pipx install codex-stats
+codex-stats</code><button data-copy-target="install-local">Copy</button></div>
+          <p>For offline viewing, run <code>codex-stats --snapshot</code>. Keep reports private. Publishing to the leaderboard requires a separate confirmation in the local app.</p>
+          <a href="/demo#canvas">Explore fictional sessions ↗</a>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer"><strong>codex-stats</strong><div class="footer-links"><a href="/">Home</a><a href="/agents.txt">agents.txt</a><a href="https://github.com/vivek378521/codex-stats">GitHub ↗</a></div></footer>
+  </div>
+  <script src="/site.js" defer></script>
+  <script src="/agents.js" defer></script>
+</body>
+</html>
