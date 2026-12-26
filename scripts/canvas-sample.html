@@ -31,6 +31,7 @@
     .sample-strip [role=status] {flex-basis:100%}
   }
   @media(max-width:465px) {
+    .demo-home small {display:none}
     .sample-strip strong {width:100%}
     .sample-strip .steps {margin:0; width:100%}
     .sample-strip .position {margin-right:auto}
@@ -84,16 +85,6 @@
 (() => {
   if (location.protocol === "file:") {
     document.querySelectorAll(".demo-home").forEach(link => link.href = "./index.html");
-  }
-  // On a narrow screen the first column alone hides both child cards.
-  // Direct mobile tours start with the whole example visible, even after
-  // another demo link saved a viewport centered on one session.
-  let fit = matchMedia("(max-width:820px)").matches;
-  if (!["#canvas", "#story"].includes(location.hash)) {
-    try {
-      const saved = JSON.parse(localStorage.getItem("codex-stats-canvas-layout-v1"));
-      if (saved?.viewport) fit = false;
-    } catch {}
   }
   const strip = document.querySelector(".sample-strip");
   document.querySelector(".canvas-surface").prepend(strip);
@@ -207,19 +198,6 @@
     previous = new Map(cards.map(s => [s.id,s]));
     const snapshot = {...canvasSnapshot, generated_at:at, sessions:[...cards, ...shifted]};
     window.__codexStatsCanvasApi?.updateSnapshot(snapshot);
-    if (fit) {
-      fit = false;
-      const mount = document.querySelector("[data-canvas-mount]");
-      const sizing = new MutationObserver(() => {
-        if (!mount.querySelector(".session-card")) return;
-        sizing.disconnect();
-        requestAnimationFrame(() => requestAnimationFrame(() => {
-          const buttons = mount.querySelectorAll(".canvas-toolbar-secondary button");
-          Array.from(buttons).find(b => b.textContent === "Fit")?.click();
-        }));
-      });
-      sizing.observe(mount, {childList:true, subtree:true});
-    }
     strip.querySelector("[role=status]").textContent = captions[stage];
     strip.querySelector(".position").textContent = (stage+1)+" / "+captions.length;
     back.disabled = !stage;
@@ -282,7 +260,7 @@
       }
       return;
     }
-    if (!["usage","cost","projects","activity","wrapped","graphs","stats"].includes(id)) return;
+    if (!["usage","cost","requests","sessions","projects","activity","wrapped","graphs","stats"].includes(id)) return;
     setActiveView(id==="graphs"?"visual":id==="stats"?"stats":"summary");
     if (id==="wrapped") {
       document.querySelector('[data-action="open-wrapped"]').click();
@@ -292,7 +270,7 @@
     if (id==="graphs" || id==="stats") return;
     const active = document.querySelector(".window.is-active");
     const metric = active.querySelector(".trend select");
-    metric.value = id === "cost" ? "estimated_cost_usd" : "total_tokens";
+    metric.value = {cost:"estimated_cost_usd", requests:"requests", sessions:"sessions"}[id] || "total_tokens";
     metric.dispatchEvent(new Event("change", {bubbles:true}));
     const target = id==="activity" ? document.querySelector(".personal:not([hidden]) .calendar")
       : active.querySelector(id==="projects"?".compare":".trend");

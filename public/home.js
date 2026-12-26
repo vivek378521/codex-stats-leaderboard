@@ -36,14 +36,61 @@ video.addEventListener("timeupdate", () => {
 const series = {
   tokens: [96000,176000,296000,48000,288000,192000,72000],
   cost: [.2888,.5493,.8814,.1512,.863,.598,.2166],
+  sessions: [3,2,3,1,4,2,3],
   requests: [19,33,52,9,50,27,12]
 };
+const tourSwitch = document.querySelector(".tour-switch");
+const views = tourSwitch.querySelectorAll("button");
+for (const view of views) {
+  view.addEventListener("click", () => {
+    for (const button of views) {
+      button.setAttribute("aria-pressed", String(button === view));
+      document.getElementById(button.getAttribute("aria-controls")).hidden = button !== view;
+    }
+  });
+}
+
+const detail = document.querySelector(".day-detail");
+const bars = document.querySelector(".day-bars");
+const peak = Math.max(...series.tokens);
+function selectDay(index) {
+  const count = series.sessions[index];
+  detail.querySelector("span").textContent = "April " + (17 + index);
+  detail.querySelector("strong").textContent = series.tokens[index].toLocaleString("en-US") + " tokens";
+  detail.querySelector("small").textContent = count + (count === 1 ? " session" : " sessions")
+    + " · " + series.requests[index] + " requests · $" + series.cost[index].toFixed(2) + " est.";
+  for (const bar of bars.children) {
+    bar.setAttribute("aria-pressed", String(bar === bars.children[index]));
+    bar.tabIndex = bar === bars.children[index] ? 0 : -1;
+  }
+}
+series.tokens.forEach((tokens, i) => {
+  const bar = document.createElement("button");
+  bar.style.setProperty("--height", (tokens / peak * 100) + "%");
+  bar.textContent = 17 + i;
+  bar.setAttribute("aria-label", "April " + (17 + i) + ", " + tokens.toLocaleString("en-US") + " tokens");
+  bar.addEventListener("click", () => selectDay(i));
+  bar.addEventListener("keydown", event => {
+    const last = series.tokens.length - 1;
+    const next = {ArrowLeft:Math.max(0,i-1), ArrowRight:Math.min(last,i+1), Home:0, End:last}[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    selectDay(next);
+    bars.children[next].focus();
+  });
+  bars.append(bar);
+});
+selectDay(series.tokens.indexOf(peak));
+tourSwitch.previousElementSibling.hidden = true;
+tourSwitch.hidden = false;
+
 const metrics = document.querySelector(".metrics");
 const buttons = [...metrics.querySelectorAll("button")];
 const points = document.querySelector(".points");
 const value = document.querySelector(".metric-value");
 function draw(metric) {
   const data = series[metric];
+  document.querySelector(".usage h3 a").href = "./demo#" + (metric === "tokens" ? "usage" : metric);
   const format = n => metric === "cost" ? "$"+n.toFixed(2) : n.toLocaleString("en-US");
   const y = data.map(n=>120-108*n/Math.max(...data));
   const path = y.map((v,i)=> (i ? "L":"M")+(i*100)+" "+v).join(" ");
@@ -74,7 +121,7 @@ const screens = {
   comms: ["Try Comms", "Codex and OpenCode sharing a task in a fictional Comms room"],
   board: ["Try the Board", "Board grouping fictional agents by status, including one waiting for input"],
   workspace: ["Explore Projects", "Project history with a breakdown of costs by model"],
-  timeline: ["Inspect the timeline", "Recorded requests by tool and time of day with 30-day trends"],
+  timeline: ["Explore Analytics", "Analytics with fictional daily usage and a request timeline"],
   home: ["Explore Home", "Daily usage summary, estimated cost and token chart"]
 };
 const picker = document.querySelector(".view-picker");

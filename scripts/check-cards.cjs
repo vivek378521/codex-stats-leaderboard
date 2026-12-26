@@ -25,7 +25,15 @@ async function check() {
       await page.keyboard.press("Escape");
       await page.click("[data-reset]");
       await page.waitForSelector("[data-rank='1']");
+      const codex = page.locator('[data-legend] [data-cli="codex"]');
+      await codex.click();
+      await page.waitForSelector('[data-legend] [aria-pressed="true"]');
+      assert.equal(await page.locator("[data-agent]").inputValue(), "codex");
+      await codex.click();
+      await page.waitForSelector('[data-legend] [aria-pressed="true"]',{state:"detached"});
       await page.click("[data-next]");
+      await page.waitForSelector("[data-rank='11']");
+      assert.equal(await page.evaluate(()=>document.activeElement.id),"board-title");
       await page.click("[data-rank='11'] button");
       assert.match(await dialog.locator("canvas").getAttribute("aria-label"),/#11 of /);
       console.log("Rank cards passed at",width);

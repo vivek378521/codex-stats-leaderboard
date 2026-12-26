@@ -52,16 +52,18 @@ if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
 const downloadLinks = Array.from(document.querySelectorAll("[data-download]"));
 const primaryDownload = document.querySelector("[data-download-primary]");
 const labels = {
-  mac: "Download for macOS",
-  "mac-intel": "Download for macOS (Intel)",
   windows: "Download for Windows",
   linux: "Download for Linux",
 };
 if (downloadLinks.length && primaryDownload) {
   const platform = String(navigator.userAgentData?.platform || navigator.platform || "").toLowerCase();
-  let key = "mac";
-  if (platform.includes("win")) key = "windows";
-  else if (platform.includes("linux")) key = "linux";
+  // Keep the release chooser on phones, tablets and ambiguous CPU types.
+  const mobile = navigator.userAgentData?.mobile || /android|iphone|ipad|mobile/i.test(navigator.userAgent);
+  let key;
+  if (!mobile && !/arm|aarch/i.test(navigator.userAgent + platform)) {
+    if (platform.startsWith("win")) key = "windows";
+    else if (platform.includes("linux") && /x86_64|amd64/i.test(navigator.userAgent + platform)) key = "linux";
+  }
   const map = new Map(downloadLinks.map((l) => [l.dataset.download, l.href]));
   if (map.has(key)) {
     primaryDownload.href = map.get(key);

@@ -109,6 +109,7 @@ let timer;
 function drawMix(byAgent, total) {
   const track = document.querySelector("[data-track]");
   const legend = document.querySelector("[data-legend]");
+  const focusedAgent = legend.contains(document.activeElement) ? document.activeElement.dataset.cli : null;
   track.replaceChildren();
   legend.replaceChildren();
   for (const [key, tokens] of Object.entries(byAgent)) {
@@ -117,11 +118,18 @@ function drawMix(byAgent, total) {
     bar.dataset.cli = key;
     bar.style.width = share + "%";
     track.append(bar);
-    const label = document.createElement("span");
+    const label = document.createElement("button");
+    label.type = "button";
     label.dataset.cli = key;
+    label.setAttribute("aria-pressed", String(agent.value === key));
+    label.onclick = () => {
+      agent.value = agent.value === key ? "" : key;
+      filter();
+    };
     label.textContent = `${CLI_LABELS[key] ?? key} ${share.toFixed(1)}%`;
-    label.title = `${numberFormat.format(tokens)} tokens`;
+    label.title = `${numberFormat.format(tokens)} tokens · Filter rankings`;
     legend.append(label);
+    if (key === focusedAgent) label.focus({preventScroll:true});
   }
   if (!track.childElementCount) legend.textContent = "No agent data yet";
 }
@@ -189,10 +197,12 @@ function render(payload) {
   totalTokens.title = numberFormat.format(tokens);
   lastUpdated.textContent = newest ? relativeTime(newest) : "—";
   drawMix(byAgent, tokens);
-  statusLine.textContent = "Ranked by all-time tokens";
+  statusLine.textContent = search.value.trim() || agent.value
+    ? countLine.textContent + " · Global ranks"
+    : "Ranked by all-time tokens";
 }
 
-async function load(target = offset) {
+async function load(target = offset, pageChange = false) {
   pending?.abort();
   const request = new AbortController();
   pending = request;
@@ -204,9 +214,14 @@ async function load(target = offset) {
     const payload = await response.json();
     if (!response.ok || !payload.ok) throw new Error(payload.error || "Please try again.");
     if (request.signal.aborted) return;
-    if (target && !payload.entries.length) return load(0);
+    if (target && !payload.entries.length) return load(0, pageChange);
     offset = target;
     render(payload);
+    if (pageChange) {
+      const heading = document.querySelector("#board-title");
+      heading.focus({preventScroll:true});
+      heading.scrollIntoView({block:"start"});
+    }
   } catch (error) {
     if (!request.signal.aborted) statusLine.textContent = "Could not update. " + error.message;
   } finally {
@@ -230,8 +245,8 @@ search.addEventListener("input", () => filter(200));
 agent.addEventListener("change", () => filter());
 reset.onclick = () => { search.value = agent.value = ""; filter(); search.focus(); };
 refreshButton.onclick = () => load();
-prev.onclick = () => load(Math.max(0,offset-limit));
-next.onclick = () => load(offset+limit);
+prev.onclick = () => load(Math.max(0,offset-limit), true);
+next.onclick = () => load(offset+limit, true);
 const params = new URLSearchParams(location.search);
 search.value = (params.get("q") || "").slice(0,64);
 if (Object.hasOwn(CLI_LABELS,params.get("agent"))) agent.value = params.get("agent");

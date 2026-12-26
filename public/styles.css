@@ -113,8 +113,12 @@ summary { font-weight:600; cursor:pointer; }
 [data-cli="hermes"] { --color:#c383ff; }
 [data-cli="dsh"] { --color:#43c1ff; }
 [data-track] span { background:var(--color); }
-[data-legend] { font-size:13px; gap:9px 20px; }
-[data-legend] span::before,.chip::before { content:""; display:inline-block; width:9px; height:9px; background:var(--color); border-radius:3px; margin-right:6px; }
+[data-legend] { gap:8px; }
+[data-legend] button { color:#e4e9ff; border-color:#46537d; background:transparent; font-size:13px; padding:7px 10px; min-height:36px; }
+[data-legend] button:hover:not(:disabled) { background:#303c67; }
+[data-legend] button[aria-pressed=true] { background:#35477a; border-color:var(--aqua); }
+#board-title { scroll-margin-top:28px; }
+[data-legend] button::before,.chip::before { content:""; display:inline-block; width:9px; height:9px; background:var(--color); border-radius:3px; margin-right:6px; }
 .panel { position:relative; margin:-48px 0 44px; overflow:hidden; }
 .panel-head,.panel-foot { padding:23px 26px; gap:10px; }
 .panel-head > div { margin-right:auto; }

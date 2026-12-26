@@ -30,6 +30,19 @@ async function main() {
       assert.equal(await page.locator(".hero-actions a").first().getAttribute("href"), "./demo?launch=1#canvas");
       const link=page.locator(".canvas-try");
       assert.equal(await link.getAttribute("href"),"./demo#canvas");
+      const chartData = await page.evaluate(() => series);
+      await page.locator('[aria-controls="sample-usage"]').click();
+      assert.equal(await page.locator(".day-detail strong").innerText(),"296,000 tokens");
+      await page.locator(".day-bars button").nth(2).focus();
+      await page.keyboard.press("ArrowRight");
+      assert.equal(await page.locator(".day-detail small").innerText(),"1 session · 9 requests · $0.15 est.");
+      await page.keyboard.press("End");
+      assert.equal(await page.locator(".day-detail span").innerText(),"April 23");
+      await page.locator('[aria-controls="sample-canvas"]').click();
+      assert(await link.isVisible());
+      await page.locator('[data-metric="sessions"]').click();
+      assert.equal(await page.locator(".metric-value strong").innerText(),"18");
+      assert.equal(await page.locator(".usage h3 a").getAttribute("href"),"./demo#sessions");
       await page.locator('[data-metric="cost"]').click();
       assert.equal(await page.locator(".metric-value strong").innerText(),"$3.55");
       await page.locator('[data-metric="requests"]').click();
@@ -51,12 +64,13 @@ async function main() {
         await fits();
       }
       const samples = await page.locator("main a[href^='./demo#']").evaluateAll(links=>links.map(a=>a.hash));
-      for (const hash of new Set([...samples,"#workspace","#timeline"].filter(hash=>hash!=="#canvas"))) {
+      for (const hash of new Set([...samples,"#workspace","#timeline","#sessions","#usage","#requests"].filter(hash=>hash!=="#canvas"))) {
         await page.goto(url("demo.html")+"?view="+hash.slice(1)+hash);
         const selector = {
           "#comms":"#comms-demo[open]", "#board":".ws-board", "#list":".agent-rows:not(.ws-board)", "#workspace":".ws-projects",
           "#home":".ws-home", "#timeline":".ws-activity",
           "#insights":"#findings table", "#parent":".canvas-inspector", "#waiting":".canvas-inspector", "#offline":".canvas-inspector",
+          "#requests":".window.is-active .trend", "#sessions":".window.is-active .trend",
           "#cost":".window.is-active .trend", "#usage":".window.is-active .trend",
           "#projects":".window.is-active .compare", "#activity":".personal:not([hidden]) .calendar",
           "#wrapped":"[data-wrapped-reveal]", "#graphs":'body[data-view="visual"]', "#stats":'body[data-view="stats"]'
@@ -74,6 +88,7 @@ async function main() {
           assert(await dialog.evaluate(el=>el.scrollWidth<=el.clientWidth));
           await dialog.getByLabel("Close Comms").click();
         }
+        if(["#sessions","#requests"].includes(hash)) assert.equal(await page.locator(".window.is-active .trend select").inputValue(),hash.slice(1));
         if(hash === "#cost") assert.equal(await page.locator(".window.is-active .trend select").inputValue(),"estimated_cost_usd");
         if(hash === "#offline") assert.match(await page.locator(".inspector-head").innerText(), /Test offline sync/);
         if(hash === "#waiting") assert.match(await page.locator(".inspector-head").innerText(), /Check duplicate bookmarks/);
@@ -107,6 +122,12 @@ async function main() {
       assert.equal(await page.locator(".sample-strip .position").innerText(),"1 / 6");
       await page.goto(url("demo.html")+"?overview");
       assert.equal(await page.locator("body").getAttribute("data-view"),"summary");
+      const week = await page.locator('.window[data-scope="overview"][data-window="week"] .trend[data-series]')
+        .evaluate(el=>JSON.parse(el.dataset.series));
+      for (const [metric,values] of Object.entries(chartData)) {
+        const field = {cost:"estimated_cost_usd",tokens:"total_tokens"}[metric] || metric;
+        assert.deepEqual(values, week.map(day=>day[field]), "Homepage sample drifted from demo: "+metric);
+      }
       await page.locator('[data-view-button="canvas"]').click();
       await page.locator(".canvas-attention").waitFor();
       await page.goto(url("demo.html")+"?launch=1#canvas");
@@ -136,6 +157,19 @@ async function main() {
       assert.deepEqual(errors,[]);
       console.log("Passed homepage, video, simulated sessions and tour at",width);
       await page.close();
+    }
+    for (const [platform, ua, expected] of [
+      ["Linux armv8l", "Android Mobile", null], ["MacIntel", "iPad", null],
+      ["Win32", "Windows NT 10.0; Win64; x64", "windows"], ["Linux x86_64", "Linux x86_64", "linux"]
+    ]) {
+      const device = await browser.newPage({userAgent:ua});
+      await device.addInitScript(platform => {
+        Object.defineProperty(navigator,"platform",{value:platform});
+        Object.defineProperty(navigator,"userAgentData",{value:undefined});
+      },platform);
+      await device.goto(url("index.html"));
+      assert.equal(await device.locator("[data-download-primary]").getAttribute("data-download"),expected);
+      await device.close();
     }
     const probe = await browser.newPage();
     for(const width of [320,560,768,900,1060,1440]) {

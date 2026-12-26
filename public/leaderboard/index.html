@@ -61,14 +61,14 @@
         <div class="mix">
           <h2>Token share by agent</h2>
           <div data-track aria-hidden="true"></div>
-          <div data-legend></div>
+          <div data-legend role="group" aria-label="Filter rankings by agent"></div>
         </div>
       </section>
 
       <section class="panel" aria-labelledby="board-title">
         <div class="panel-head">
           <div>
-            <h2 id="board-title">Global rankings</h2>
+            <h2 id="board-title" tabindex="-1">Global rankings</h2>
             <p class="muted" role="status" data-status>Loading…</p>
           </div>
           <input type="search" placeholder="Search by name" aria-label="Search by name" data-search maxlength="64">
@@ -130,7 +130,7 @@
         <p class="eyebrow">Join the board</p>
         <h2 class="cta-title" id="join-title">Share your all-time totals.</h2>
         <p class="cta-lede">
-          Run this command to open your local dashboard. Choose <strong>Submit to Leaderboard</strong>, enter a name, and confirm to publish your totals.
+          Run this command to open your local dashboard. Choose <strong>Share → Submit to Leaderboard</strong>, enter a name, and confirm to publish your totals.
         </p>
         <div class="cta-commands">
           <div class="cta-command">
@@ -141,7 +141,7 @@
             </div>
           </div>
         </div>
-        <p class="cta-alt">Prefer pipx? <code>pipx install codex-stats</code> then run <code>codex-stats --calculate-total</code>.</p>
+        <p class="cta-alt">On Windows or using pipx? Run <code>pipx install codex-stats</code> then run <code>codex-stats --calculate-total</code>.</p>
         <p class="cta-links">
           <a href="https://github.com/vivek378521/codex-stats" rel="noopener">codex-stats on GitHub</a>
           <span aria-hidden="true">&middot;</span>
