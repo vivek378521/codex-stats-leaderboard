@@ -7,7 +7,18 @@
 .home .hero-actions a { gap:12px; font-size:16px; padding:13px 21px; }
 .home .hero-actions .button-primary { background:#515eed; }
 .home .hero-actions .button-primary:hover { background:#3e4bd7; }
-.film-link { display:inline-flex; align-items:center; gap:9px; margin-top:22px; color:#d9e1ff; font-size:14px; font-weight:600; text-decoration:none; }
+.hero-extras {display:flex;align-items:center;gap:10px 22px;flex-wrap:wrap;margin-top:18px}
+.quick-toggle {font-size:14px;font-weight:600;background:none;color:#d9e1ff;padding:8px 0;border:0}
+.quick-toggle:hover:not(:disabled) {background:transparent}
+#quick-install button:hover:not(:disabled) {background:#30437c}
+.quick-toggle span {font:700 16px monospace;color:var(--aqua);margin-right:5px}
+.quick-toggle:is(:hover,[aria-expanded=true]),.film-link:hover {color:var(--aqua)}
+#quick-install {padding:16px;margin-top:12px;border:1px solid #38446a;background:#171f3c;border-radius:14px;color:#c3cdea;font-size:13px}
+#quick-install div {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#quick-install code {display:block;margin:12px 0;overflow-wrap:anywhere;white-space:normal;color:white;font:14px/1.6 ui-monospace,monospace}
+#quick-install a {color:#bbc6ff}
+#quick-install button {background:#263562;color:var(--aqua);border-color:#445684;font-size:13px}
+.film-link { display:inline-flex; align-items:center; gap:9px; color:#d9e1ff; font-size:14px; font-weight:600; text-decoration:none; }
 .film-link span { font-size:11px; color:var(--aqua); }
 .film-link time { font-size:12px; color:#b4bedd; border-radius:6px; padding:1px 6px; border:1px solid #373f61; }
 .home .agents { position:relative; padding:24px 0 30px; justify-content:space-between; font-size:16px; }
@@ -219,7 +230,7 @@ body:has(#film[open]) { overflow:hidden; }
 .product-preview .eyebrow {color:#4e58c5;margin-bottom:10px}
 .preview-layout {display:grid;grid-template-columns:minmax(275px,1fr) minmax(0,2.35fr);align-items:center;gap:32px;margin:32px 0 22px}
 .view-picker {display:grid;gap:8px}
-.view-picker button {text-align:left;display:grid;gap:5px;padding:16px 18px;border-radius:14px;background:transparent;border-color:transparent}
+.view-picker button {text-align:left;display:grid;gap:3px;padding:11px 14px;border-radius:14px;background:transparent;border-color:transparent}
 .view-picker strong {font-size:18px;letter-spacing:-.03em}
 .view-picker span {font-size:15px;line-height:1.5;color:#596783;font-weight:400}
 .view-picker button[aria-pressed=true] {background:white;border-color:#d2d8fc;box-shadow:inset 4px 0 var(--blue),0 6px 20px #28345d0b}
@@ -246,7 +257,7 @@ body:has(#film[open]) { overflow:hidden; }
 .menu-example .menu-rule {margin-top:12px;padding-top:12px;border-top:1px solid #ffffff2b}
 @media(max-width:900px) {
   .preview-layout {grid-template-columns:1fr;gap:18px}
-  .view-picker {grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+  .view-picker {grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
   .view-picker button {padding:10px 8px;text-align:center;place-items:center;background:white;border-color:var(--line)}
   .view-picker strong {font-size:15px}
   .view-picker span {display:none}
@@ -257,7 +268,7 @@ body:has(#film[open]) { overflow:hidden; }
   .companion-preview {grid-template-columns:1fr;padding:22px}
   .menu-example {padding:16px}
   .view-picker {grid-template-columns:1fr 1fr;gap:6px}
-  .view-picker [data-screen="timeline"] {grid-column:1/-1}
+
   .product-preview {padding:42px 0 32px}
   .product-screen .screen-caption {padding:10px 12px;font-size:13px}
   .demo-shortcuts {align-items:start;flex-direction:column}

@@ -15,7 +15,10 @@
 .request {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;background:white;border:1px solid var(--line);box-shadow:0 14px 40px #1824550a}
 .request label {display:grid;gap:6px;font-weight:600;font-size:14px}
 .request :is(input,select) {width:100%;min-width:0;font-weight:450;cursor:auto}
-.request > div {grid-column:1/-1}
+.request-preview {font-size:14px;overflow-wrap:anywhere}
+.request-preview summary {cursor:pointer;color:var(--blue);font-weight:600}
+.request-preview p {margin:12px 0 0}
+.request > div,.request-preview {grid-column:1/-1}
 .endpoint,.guide .install {border-radius:12px;background:var(--navy);color:white;padding:18px;font-size:14px;overflow-wrap:anywhere}
 .endpoint b {color:var(--aqua);margin-right:10px}
 .guide .install {margin-bottom:18px;white-space:pre-wrap}

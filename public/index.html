@@ -74,14 +74,22 @@
     <main id="main">
       <section class="hero-split" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <a class="eyebrow release-link" href="https://github.com/vivek378521/codex-stats/releases/tag/v1.37.1">What’s new in v1.37.1 ↗</a>
+          <a class="eyebrow release-link" href="https://github.com/vivek378521/codex-stats/releases/tag/v1.38.0">What’s new in v1.38.0 ↗</a>
           <h1 id="hero-title">All your agents.<br><em>One dashboard.</em></h1>
-          <p class="lede">See which agents need a reply and what each project costs. Track Codex, Claude Code and more in one free, local dashboard.</p>
+          <p class="lede">Spot agents waiting for a reply. Trace token usage and estimated costs back to each project. Free, local, and no account required.</p>
           <div class="hero-actions">
-            <a class="button-primary" href="./demo?launch=1#canvas">Try the demo <span aria-hidden="true">↗</span></a>
+            <a class="button-primary" href="./demo#canvas">Try the demo <span aria-hidden="true">↗</span></a>
             <a class="button-ghost" href="#install">Install ↓</a>
           </div>
-          <a class="film-link" href="./assets/agent-canvas.mp4" data-film><span aria-hidden="true">▶</span> Watch the walkthrough <time>0:32</time></a>
+          <div class="hero-extras">
+            <button type="button" class="quick-toggle" aria-expanded="false" aria-controls="quick-install" hidden><span aria-hidden="true">›_</span> Terminal install</button>
+            <a class="film-link" href="./assets/agent-canvas.mp4" data-film><span aria-hidden="true">▶</span> Watch demo <time>0:32</time></a>
+          </div>
+          <div id="quick-install" hidden>
+            <div>macOS &amp; Linux <a href="./run.sh">Read installer ↗</a></div>
+            <code id="quick-command"></code>
+            <div><a href="#install">All install options ↓</a><button type="button" data-copy-target="quick-command">Copy command</button></div>
+          </div>
         </div>
         <div id="tour" class="branch">
           <div class="branch-heading">
@@ -152,32 +160,35 @@
         <h2 id="product-heading">Explore the dashboard</h2>
         <div class="preview-layout">
           <div class="view-picker" role="group" aria-label="Dashboard preview">
-            <button type="button" data-screen="timeline" aria-pressed="true">
-              <strong>Analytics</strong><span>Pick a day to find the largest session. Follow the timeline to see when each tool made requests.</span>
+            <button type="button" data-screen="canvas" aria-pressed="true">
+              <strong>Agent Canvas</strong><span>Trace tasks across subagents.</span>
+            </button>
+            <button type="button" data-screen="timeline" aria-pressed="false">
+              <strong>Analytics</strong><span>Find the busiest sessions by day.</span>
             </button>
             <button type="button" data-screen="workspace" aria-pressed="false">
-              <strong>Projects</strong><span>Search your history, sort by cost or activity, and see which models drove spending.</span>
+              <strong>Projects</strong><span>Compare costs across projects.</span>
             </button>
             <button type="button" data-screen="home" aria-pressed="false">
-              <strong>Overview</strong><span>Select a metric to chart daily tokens, cost, sessions or requests.</span>
+              <strong>Overview</strong><span>Chart daily tokens and costs.</span>
             </button>
             <button type="button" data-screen="board" aria-pressed="false">
-              <strong>Board</strong><span>Group agents by status. Open a waiting card to see what needs your input.</span>
+              <strong>Board</strong><span>See who needs your input.</span>
             </button>
             <button type="button" data-screen="comms" aria-pressed="false">
-              <strong>Comms rooms</strong><span>Share a task between Codex and OpenCode and see who picked up the message.</span>
+              <strong>Comms rooms</strong><span>Follow messages between agents.</span>
             </button>
           </div>
           <div class="product-screen">
-            <a href="./demo#timeline" id="screen-link">
-              <img width="1280" height="800" src="./assets/preview-timeline.jpg" alt="Analytics with fictional daily usage and a request timeline" loading="lazy">
-              <div class="screen-caption"><span>Fictional sessions</span><strong aria-live="polite">Explore Analytics ↗</strong></div>
+            <a href="./demo#canvas" id="screen-link">
+              <img width="1280" height="800" src="./assets/preview-canvas.jpg" alt="Agent Canvas showing connected sessions in a sample project" loading="lazy">
+              <div class="screen-caption"><span>Fictional sessions</span><strong aria-live="polite">Open Agent Canvas ↗</strong></div>
             </a>
           </div>
         </div>
         <div class="demo-shortcuts">
           <a href="./demo#list">Browse by project in List ↗</a>
-          <a href="./demo#canvas">Trace subagents in Canvas ↗</a>
+          <a href="./demo#waiting">Inspect a waiting agent ↗</a>
           <span>Inside the demo, press <kbd>⌘ K</kbd> or <kbd>Ctrl K</kbd> to search, then ↑ or ↓ to choose a result.</span>
         </div>
       </section>

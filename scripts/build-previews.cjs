@@ -15,7 +15,7 @@ async function main() {
     page.setDefaultTimeout(6000);
     await page.route(/^https?:/, route=>route.abort());
     for (const [view,selector] of Object.entries({
-      comms:"#comms-demo[open]", board:".ws-board .ws-row", workspace:".ws-projects .ws-row",
+      canvas:".react-flow__edge-path", comms:"#comms-demo[open]", board:".ws-board .ws-row", workspace:".ws-projects .ws-row",
       timeline:".activity-lane button", home:".ws-home"
     })) {
       if (process.argv[2] && view !== process.argv[2]) continue;
@@ -24,6 +24,14 @@ async function main() {
         console.error(view,await page.locator("body").innerText().then(t=>t.slice(0,550)));
         throw error;
       });
+      if(view==="canvas") {
+        await page.getByTitle("Focus mode (F)").click();
+        await page.getByRole("button",{name:"Fit",exact:true}).click();
+        await page.waitForFunction(()=>[...document.querySelectorAll(".session-card")].every(card=>{
+          const box=card.getBoundingClientRect();
+          return box.bottom<=innerHeight && box.right<=innerWidth;
+        }));
+      }
       if(view==="board") {
         await page.locator(".canvas-attention").click();
         await page.getByRole("tab",{name:"Tools"}).click();

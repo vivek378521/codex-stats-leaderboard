@@ -261,4 +261,4 @@ tbody tr:hover { background:#f7f8ff; }
 .agent-entry div {flex:1 1 420px}
 .agent-entry h2 {font-size:clamp(24px,3vw,34px)}
 .agent-entry p {margin-top:10px;color:var(--muted);max-width:56ch}
-.panel-foot [data-json-view] {font-size:14px;font-weight:600}
+.panel-foot :is([data-json-view],[data-agent-view]) {font-size:14px;font-weight:600}

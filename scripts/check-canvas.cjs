@@ -27,7 +27,13 @@ async function main() {
       const fits = async () => assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
       await page.goto(url("index.html"));
       await fits();
-      assert.equal(await page.locator(".hero-actions a").first().getAttribute("href"), "./demo?launch=1#canvas");
+      assert.equal(await page.locator(".hero-actions a").first().getAttribute("href"), "./demo#canvas");
+      await page.locator(".quick-toggle").click();
+      assert(await page.locator("#quick-install").isVisible());
+      assert.equal(await page.locator("#quick-command").textContent(),await page.locator("#cmd-run").textContent());
+      await fits();
+      await page.locator(".quick-toggle").click();
+      assert.equal(await page.locator("#screen-link strong").innerText(),"Open Agent Canvas ↗");
       const link=page.locator(".canvas-try");
       assert.equal(await link.getAttribute("href"),"./demo#canvas");
       const chartData = await page.evaluate(() => series);
@@ -56,7 +62,7 @@ async function main() {
       await page.waitForFunction(()=>document.querySelector("video").currentTime>=25);
       await page.keyboard.press("Escape");
       await page.waitForFunction(()=>document.querySelector("video").paused);
-      for (const key of ["workspace","timeline","home","board","comms"]) {
+      for (const key of ["workspace","timeline","home","board","comms","canvas"]) {
         await page.locator('[data-screen="'+key+'"]').click();
         await page.locator("#screen-link img").evaluate(img=>img.decode());
         assert.equal(await page.locator("#screen-link").getAttribute("href"), "./demo#"+key);
@@ -110,6 +116,12 @@ async function main() {
       await next.click();
       await page.getByText("Restart demo",{exact:false}).waitFor();
       if(width===1360) {
+        const folded = page.getByText("2 subagents · ended",{exact:false});
+        await folded.waitFor();
+        assert.equal(await page.locator(".session-card.status-done").count(),2);
+        await folded.click();
+        await page.locator(".session-card.status-done").nth(3).waitFor();
+        await page.locator(".react-flow__edge-path").nth(1).waitFor();
         assert.equal(await page.locator(".session-card.status-done").count(),4);
         assert.equal(await page.locator(".react-flow__edge-path").count(),2);
       }

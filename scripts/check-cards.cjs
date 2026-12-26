@@ -36,7 +36,23 @@ async function check() {
       assert.equal(await page.evaluate(()=>document.activeElement.id),"board-title");
       await page.click("[data-rank='11'] button");
       assert.match(await dialog.locator("canvas").getAttribute("aria-label"),/#11 of /);
-      console.log("Rank cards passed at",width);
+      await page.keyboard.press("Escape");
+      await page.click("[data-agent-view]");
+      await page.waitForSelector("#endpoint");
+      assert.equal(await page.locator("[name=offset]").inputValue(),"10");
+      assert.equal(await page.locator("[name=limit]").inputValue(),"10");
+      await page.locator("[name=agent]").selectOption("claude");
+      await page.locator("[name=q]").fill("A & B");
+      const endpoint = new URL(await page.locator("#endpoint").textContent());
+      assert.equal(endpoint.searchParams.get("q"),"A & B");
+      assert.equal(endpoint.searchParams.get("agent"),"claude");
+      const prompt = await page.locator("#request-prompt").textContent();
+      assert(prompt.includes(endpoint.href) && prompt.includes("clis.claude"));
+      await page.locator(".request-preview summary").click();
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+      await page.locator("[name=limit]").fill("101");
+      assert(await page.locator('[data-copy-target="request-prompt"]').isDisabled());
+      console.log("Rank cards and request builder passed at",width);
     }
     assert.deepEqual(errors,[]);
   } finally {

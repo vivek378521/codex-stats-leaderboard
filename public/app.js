@@ -216,6 +216,7 @@ async function load(target = offset, pageChange = false) {
     if (request.signal.aborted) return;
     if (target && !payload.entries.length) return load(0, pageChange);
     document.querySelector("[data-json-view]").href = "/api/leaderboard?" + params;
+    document.querySelector("[data-agent-view]").href = "/agents?" + params + "#api";
     offset = target;
     render(payload);
     if (pageChange) {

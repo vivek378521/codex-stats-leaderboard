@@ -117,7 +117,23 @@ metrics.hidden = false;
 draw("tokens");
 
 // Keep the selected view link usable without loading a multi-megabyte report.
+const quickToggle = document.querySelector(".quick-toggle");
+const quickPanel = document.querySelector("#quick-install");
+document.querySelector("#quick-command").textContent = document.querySelector("#cmd-run").textContent;
+quickToggle.hidden = false;
+quickToggle.addEventListener("click", () => {
+  quickPanel.hidden = !quickPanel.hidden;
+  quickToggle.setAttribute("aria-expanded", String(!quickPanel.hidden));
+});
+quickPanel.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    quickToggle.click();
+    quickToggle.focus();
+  }
+});
+
 const screens = {
+  canvas: ["Open Agent Canvas", "Agent Canvas showing connected sessions in a sample project"],
   comms: ["Try Comms", "Codex and OpenCode sharing a task in a fictional Comms room"],
   board: ["Try the Board", "Board grouping fictional agents by status, including one waiting for input"],
   workspace: ["Explore Projects", "Project history with a breakdown of costs by model"],

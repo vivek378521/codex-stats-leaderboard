@@ -63,7 +63,11 @@
           <label>Rows per page<input type="number" name="limit" min="1" max="100" value="5" required></label>
           <label>Rows to skip<input type="number" name="offset" min="0" max="9007199254740991" value="0" required></label>
           <div class="endpoint" hidden><b>GET</b><code id="endpoint">https://codex-stats-leaderboard.vercel.app/api/leaderboard?limit=5</code></div>
-          <div class="line"><button class="button-primary" type="submit">Open JSON ↗</button><button type="button" hidden data-copy-target="endpoint">Copy URL</button></div>
+          <div class="line"><button class="button-primary" type="submit">Open JSON ↗</button><button type="button" hidden data-copy-target="endpoint">Copy URL</button><button type="button" hidden data-copy-target="request-prompt">Copy AI prompt</button></div>
+          <details hidden class="request-preview">
+            <summary>Preview AI prompt</summary>
+            <p id="request-prompt"></p>
+          </details>
         </form>
       </section>
       <section class="guide-grid">
